@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a Quiz · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: var(--gradient-light); color: var(--dark); min-height: 100vh; }
+    .qb-field { margin-bottom: 1.1rem; }
+    .qb-field label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); margin-bottom: 0.4rem; }
+    .qb-field input, .qb-field select, .qb-field textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 0.92rem; font-family: 'Inter', sans-serif; color: var(--dark); outline: none; transition: border-color 0.2s; }
+    .qb-field input:focus, .qb-field select:focus, .qb-field textarea:focus { border-color: var(--primary); }
+    .question-block { background: var(--light); border-radius: var(--border-radius-sm); padding: 1rem; margin-bottom: 1rem; border: 1.5px solid var(--light-gray); }
+    .question-block .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .question-block .q-label { font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; }
+    .question-block .q-remove { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.85rem; }
+    .choice-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .choice-row input[type="text"] { flex: 1; padding: 0.5rem 0.75rem; border: 1.5px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 0.88rem; font-family: 'Inter', sans-serif; outline: none; }
+    .choice-row input[type="radio"] { accent-color: var(--accent-orange); width: 16px; height: 16px; flex-shrink: 0; }
+    .choice-label { font-size: 0.78rem; color: var(--gray); width: 20px; font-weight: 700; }
+    .qb-add-btn { width: 100%; padding: 0.75rem; background: var(--light); border: 2px dashed var(--light-gray); border-radius: var(--border-radius-sm); font-size: 0.88rem; font-weight: 700; color: var(--gray); cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .qb-add-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(0,51,102,0.04); }
+    .qb-save-btn { flex: 1; padding: 0.75rem; background: var(--primary); border: none; border-radius: var(--border-radius-full); font-size: 0.9rem; font-weight: 700; color: var(--white); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+    .qb-save-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .quiz-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--light-gray); }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-item-name { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .quiz-item-meta { font-size: 0.75rem; color: var(--gray); margin-top: 0.1rem; }
+    .quiz-item-actions { display: flex; gap: 0.5rem; }
+    .quiz-item-btn { padding: 0.35rem 0.75rem; border-radius: var(--border-radius-full); font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .settings-card { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(10px); background: #0f172a; color: white; padding: 0.75rem 1.5rem; border-radius: 50px; font-size: 0.9rem; opacity: 0; transition: all 0.3s ease; z-index: 500; font-family: 'Inter', sans-serif; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle" class="active" class="active">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><section style="padding:2rem 0 4rem;">
+  <div style="max-width:680px;margin:0 auto;padding:0 1.25rem;">
+
+    <!-- Back button -->
+    <button onclick="history.back()" style="
+      background:none;border:none;color:#003366;
+      font-size:0.88rem;font-weight:700;cursor:pointer;
+      font-family:'Inter',sans-serif;
+      display:flex;align-items:center;gap:0.4rem;
+      padding:0;margin-bottom:1.5rem;
+    "><i class="fas fa-arrow-left"></i> Back</button>
+
+    <!-- Page title -->
+    <div style="margin-bottom:2rem;">
+      <h1 style="font-size:1.6rem;font-weight:800;color:#0f172a;margin:0 0 0.25rem;">Create a Quiz</h1>
+      <p style="color:#64748b;font-size:0.9rem;margin:0;">Build and publish a quiz for the StudentBase community.</p>
+    </div>
+
+    <!-- STEP 1: Quiz Info -->
+    <div style="
+      background:#fff;border-radius:20px;
+      padding:1.5rem;margin-bottom:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      border:1.5px solid #f1f5f9;
+    ">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;">
+        <div style="
+          width:28px;height:28px;border-radius:50%;
+          background:#003366;color:#fff;
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:800;flex-shrink:0;
+        ">1</div>
+        <span style="font-size:1rem;font-weight:800;color:#0f172a;">Quiz Details</span>
+      </div>
+
+      <div class="qb-field">
+        <label>Quiz Title</label>
+        <input type="text" id="quizTitle" placeholder="e.g. Biology Chapter 3 Review">
+      </div>
+      <div class="qb-field">
+        <label>About this Quiz <span style="font-weight:400;color:#94a3b8;">(optional, max 150 words)</span></label>
+        <textarea id="quizBio" rows="2" maxlength="500" placeholder="What is this quiz about?"></textarea>
+      </div>
+      <div class="qb-field" style="margin-bottom:0;">
+        <label>Subject</label>
+        <select id="quizSubject">
+          <option value="">Select a subject...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- STEP 2: Add Questions — Tab switcher -->
+    <div style="
+      background:#fff;border-radius:20px;
+      padding:1.5rem;margin-bottom:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      border:1.5px solid #f1f5f9;
+    ">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;">
+        <div style="
+          width:28px;height:28px;border-radius:50%;
+          background:#003366;color:#fff;
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:800;flex-shrink:0;
+        ">2</div>
+        <span style="font-size:1rem;font-weight:800;color:#0f172a;">Add Questions</span>
+      </div>
+
+      <!-- Tab buttons -->
+      <div style="
+        display:grid;grid-template-columns:repeat(3,1fr);
+        gap:0.5rem;margin-bottom:1.5rem;
+        background:#f8fafc;border-radius:12px;padding:0.3rem;
+      ">
+        <button onclick="switchTab('ai')" id="tab-ai" style="
+          padding:0.6rem;border:none;border-radius:10px;
+          font-size:0.82rem;font-weight:700;cursor:pointer;
+          font-family:'Inter',sans-serif;transition:all 0.2s;
+          background:#003366;color:#fff;
+        ">✦ AI Generate</button>
+        <button onclick="switchTab('manual')" id="tab-manual" style="
+          padding:0.6rem;border:none;border-radius:10px;
+          font-size:0.82rem;font-weight:700;cursor:pointer;
+          font-family:'Inter',sans-serif;transition:all 0.2s;
+          background:none;color:#64748b;
+        ">✏ Manual</button>
+        <button onclick="switchTab('import')" id="tab-import" style="
+          padding:0.6rem;border:none;border-radius:10px;
+          font-size:0.82rem;font-weight:700;cursor:pointer;
+          font-family:'Inter',sans-serif;transition:all 0.2s;
+          background:none;color:#64748b;
+        ">📋 Import</button>
+      </div>
+
+      <!-- AI TAB -->
+      <div id="tab-content-ai">
+        <div style="
+          background:linear-gradient(135deg,#eef4ff,#f0f9ff);
+          border-radius:14px;padding:1.25rem;
+          border:1.5px solid #bfdbfe;margin-bottom:1rem;
+        ">
+          <div style="font-size:0.78rem;color:#64748b;margin-bottom:1rem;line-height:1.5;">
+            Select your subject above, enter a topic, pick how many questions and difficulty, then press Generate.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div>
+              <label style="font-size:0.8rem;font-weight:700;color:#374151;display:block;margin-bottom:0.3rem;">Topic</label>
+              <input id="aiTopic" type="text" placeholder="e.g. Photosynthesis, World War II, Algebra..."
+                style="
+                  width:100%;padding:0.65rem 1rem;
+                  border:1.5px solid #e2e8f0;border-radius:10px;
+                  font-size:0.88rem;font-family:'Inter',sans-serif;
+                  outline:none;box-sizing:border-box;
+                  transition:border-color 0.2s;background:#fff;
+                "
+                onfocus="this.style.borderColor='#003366'"
+                onblur="this.style.borderColor='#e2e8f0'">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div>
+                <label style="font-size:0.8rem;font-weight:700;color:#374151;display:block;margin-bottom:0.3rem;">Questions</label>
+                <select id="aiCount" style="
+                  width:100%;padding:0.65rem 1rem;
+                  border:1.5px solid #e2e8f0;border-radius:10px;
+                  font-size:0.88rem;font-family:'Inter',sans-serif;
+                  outline:none;background:#fff;box-sizing:border-box;
+                ">
+                  <option value="5">5</option>
+                  <option value="10" selected>10</option>
+                  <option value="15">15</option>
+                  <option value="20">20</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.8rem;font-weight:700;color:#374151;display:block;margin-bottom:0.3rem;">Difficulty</label>
+                <select id="aiDifficulty" style="
+                  width:100%;padding:0.65rem 1rem;
+                  border:1.5px solid #e2e8f0;border-radius:10px;
+                  font-size:0.88rem;font-family:'Inter',sans-serif;
+                  outline:none;background:#fff;box-sizing:border-box;
+                ">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="generateAIQuestions()" id="aiGenerateBtn" style="
+              width:100%;padding:0.75rem;
+              background:linear-gradient(135deg,#003366,#0ea5e9);
+              color:#fff;border:none;border-radius:12px;
+              font-size:0.9rem;font-weight:700;
+              cursor:pointer;font-family:'Inter',sans-serif;
+              display:flex;align-items:center;justify-content:center;gap:0.5rem;
+              transition:opacity 0.2s;
+            "
+            onmouseover="this.style.opacity='0.9'"
+            onmouseout="this.style.opacity='1'">
+              ✦ Generate Questions
+            </button>
+            <div id="aiStatus" style="display:none;text-align:center;font-size:0.82rem;color:#64748b;padding:0.25rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANUAL TAB -->
+      <div id="tab-content-manual" style="display:none;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <select id="questionCount" style="
+            flex:1;padding:0.6rem 1rem;border:1.5px solid #e2e8f0;
+            border-radius:10px;font-size:0.88rem;
+            font-family:'Inter',sans-serif;outline:none;min-width:120px;
+          ">
+            <option value="5">5 questions</option>
+            <option value="10">10 questions</option>
+            <option value="15">15 questions</option>
+            <option value="20">20 questions</option>
+            <option value="25">25 questions</option>
+            <option value="30">30 questions</option>
+            <option value="45">45 questions</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input type="number" id="customCount" placeholder="Number" min="1" max="100" style="
+            display:none;width:100px;padding:0.6rem 1rem;
+            border:1.5px solid #e2e8f0;border-radius:10px;
+            font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;
+          ">
+          <button onclick="generateQuestionFields()" style="
+            padding:0.6rem 1.1rem;background:#003366;color:#fff;
+            border:none;border-radius:10px;font-size:0.85rem;
+            font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+            white-space:nowrap;
+          "><i class="fas fa-bolt"></i> Generate Fields</button>
+          <button onclick="addSingleQuestion()" style="
+            padding:0.6rem 1.1rem;background:#f1f5f9;color:#003366;
+            border:none;border-radius:10px;font-size:0.85rem;
+            font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+            white-space:nowrap;
+          "><i class="fas fa-plus"></i> Add One</button>
+        </div>
+      </div>
+
+      <!-- IMPORT TAB -->
+      <div id="tab-content-import" style="display:none;">
+        <div style="
+          background:#fff8f3;border-radius:14px;
+          padding:1.25rem;border:1.5px solid #fed7aa;
+        ">
+          <p style="font-size:0.85rem;color:#64748b;margin:0 0 1rem;line-height:1.6;">
+            1. Copy the prompt below<br>
+            2. Paste it into ChatGPT and replace [SUBJECT]<br>
+            3. Paste ChatGPT's response in the box below
+          </p>
+          <button onclick="copyUserChatGPTPrompt()" style="
+            width:100%;padding:0.7rem;background:#fff;
+            border:2px dashed #fed7aa;border-radius:10px;
+font-size:0.85rem;font-weight:700;color:#f97316;
+            cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:0.75rem;
+          "><i class="fas fa-copy"></i> Copy ChatGPT Prompt</button>
+          <textarea id="userPasteInput" placeholder="Paste ChatGPT's response here..." style="
+            width:100%;height:160px;padding:0.75rem;
+            border:1.5px solid #e2e8f0;border-radius:10px;
+            font-size:0.85rem;font-family:'Inter',sans-serif;
+            resize:vertical;box-sizing:border-box;outline:none;
+          "></textarea>
+          <button onclick="importUserPastedQuestions()" style="
+            width:100%;margin-top:0.75rem;padding:0.75rem;
+            background:#ff6600;color:#fff;
+            border:none;border-radius:10px;font-size:0.88rem;
+            font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+          "><i class="fas fa-robot"></i> Import Questions</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Questions list -->
+    <div style="
+      background:#fff;border-radius:20px;
+      padding:1.5rem;margin-bottom:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      border:1.5px solid #f1f5f9;
+    ">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <div style="
+            width:28px;height:28px;border-radius:50%;
+            background:#003366;color:#fff;
+            display:flex;align-items:center;justify-content:center;
+            font-size:0.75rem;font-weight:800;flex-shrink:0;
+          ">3</div>
+          <span style="font-size:1rem;font-weight:800;color:#0f172a;">Your Questions</span>
+        </div>
+        <span id="questionCountBadge" style="
+          background:#f1f5f9;color:#64748b;
+          padding:0.25rem 0.75rem;border-radius:20px;
+          font-size:0.78rem;font-weight:700;
+        ">0 questions</span>
+      </div>
+      <div id="questionsList"></div>
+    </div>
+
+    <!-- STEP 4: Save -->
+    <div style="
+      background:#fff;border-radius:20px;
+      padding:1.5rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      border:1.5px solid #f1f5f9;
+    ">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;">
+        <div style="
+          width:28px;height:28px;border-radius:50%;
+          background:#003366;color:#fff;
+          display:flex;align-items:center;justify-content:center;
+          font-size:0.75rem;font-weight:800;flex-shrink:0;
+        ">4</div>
+        <span style="font-size:1rem;font-weight:800;color:#0f172a;">Save & Publish</span>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="qb-save-btn" onclick="saveQuiz()" style="flex:2;min-width:140px;">
+          <i class="fas fa-save"></i> Save Quiz
+        </button>
+        <button class="qb-save-btn" id="publishBtn" onclick="publishQuiz()" style="display:none;background:var(--accent-orange);flex:1;min-width:120px;">
+          <i class="fas fa-globe"></i> Publish
+        </button>
+      </div>
+    </div>
+
+    <!-- My Quizzes -->
+    <div style="
+      background:#fff;border-radius:20px;
+      padding:1.5rem;margin-top:1.25rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      border:1.5px solid #f1f5f9;
+    ">
+      <h3 style="font-size:1rem;font-weight:800;color:#0f172a;margin:0 0 1rem;">My Quizzes</h3>
+      <div id="myQuizzesList"></div>
+    </div>
+
+  </div>
+</section>
+  <div class="toast" id="toast"></div>
+
+<!-- Terms Popup Modal -->
+<div id="termsPopup" style="
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.6);z-index:9999;
+  align-items:center;justify-content:center;padding:1rem;
+">
+  <div style="background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:480px;">
+    <h3 style="font-size:1.1rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem;">
+      📋 Community Upload Rules
+    </h3>
+    <p style="font-size:0.85rem;color:#475569;line-height:1.6;margin-bottom:1rem;">
+      Before uploading content to StudentBase please confirm:
+    </p>
+    <ul style="font-size:0.85rem;color:#475569;line-height:1.8;padding-left:1.25rem;margin-bottom:1.25rem;">
+      <li>You own or have permission to share this content</li>
+      <li>The content is relevant to CSEC students</li>
+      <li>You will not upload inappropriate or copyrighted material</li>
+      <li>You understand uploads may be removed by admins</li>
+      <li>You have read our <a href="upload-rules.html" target="_blank" style="color:#003366;font-weight:700;">Upload Rules</a></li>
+    </ul>
+    <div style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:1.5rem;">
+      <input type="checkbox" id="termsPopupCheck" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;">
+      <label for="termsPopupCheck" style="font-size:0.82rem;color:#475569;line-height:1.5;cursor:pointer;">
+        I understand and agree to the upload rules and
+        <a href="terms.html" target="_blank" style="color:#003366;font-weight:700;">Terms of Service</a>
+      </label>
+    </div>
+    <div style="display:flex;gap:0.75rem;">
+      <button onclick="declineTermsPopup()" style="
+        flex:1;padding:0.75rem;background:#f1f5f9;color:#0f172a;
+        border:none;border-radius:50px;font-size:0.88rem;
+        font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+        Cancel
+      </button>
+      <button onclick="acceptTermsPopup()" style="
+        flex:2;padding:0.75rem;background:#003366;color:#fff;
+        border:none;border-radius:50px;font-size:0.88rem;
+        font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+        I Agree — Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script type="module">
+    import { supabase } from './scripts/supabase.js';
+    import { requireAuth, updateAccountBtn } from './scripts/auth.js';
+
+    let currentUser = null;
+    let questions = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await updateAccountBtn();
+      currentUser = await requireAuth();
+      if (!currentUser) return;
+      loadSubjects();
+      renderQuestions();
+      renderMyQuizzes();
+      if (currentUser.role === 'admin') {
+        document.getElementById('publishBtn').style.display = 'block';
+      }
+    });
+
+    // Terms popup — shows once per session
+    function checkUploadTerms() {
+      const accepted = sessionStorage.getItem('sb_upload_terms')
+      if (!accepted) {
+        document.getElementById('termsPopup').style.display = 'flex'
+        return false
+      }
+      return true
+    }
+
+    function acceptTermsPopup() {
+      const checked = document.getElementById('termsPopupCheck').checked
+      if (!checked) { showToast('Please check the box to continue'); return }
+      sessionStorage.setItem('sb_upload_terms', 'accepted')
+      document.getElementById('termsPopup').style.display = 'none'
+    }
+
+    function declineTermsPopup() {
+      document.getElementById('termsPopup').style.display = 'none'
+      history.back()
+    }
+
+    window.acceptTermsPopup = acceptTermsPopup
+    window.declineTermsPopup = declineTermsPopup
+
+    // Show popup on page load if not accepted
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!sessionStorage.getItem('sb_upload_terms')) {
+        document.getElementById('termsPopup').style.display = 'flex'
+      }
+    })
+
+    async function populateSubjects() {
+      const { data: subjects } = await supabase
+        .from('subjects')
+        .select('*')
+        .order('name')
+
+      const select = document.getElementById('quizSubject');
+      select.innerHTML = '<option value="">Select subject</option>' +
+        (subjects || []).map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    }
+
+    async function loadSubjects() {
+      const select = document.getElementById('quizSubject');
+      if (!select) return;
+
+      const { data: subjects, error } = await supabase
+        .from('subjects')
+        .select('*')
+        .order('name');
+
+      if (error || !subjects || subjects.length === 0) {
+        // fallback hardcoded subjects
+        const fallback = ['Mathematics','English','Biology','Physics','Chemistry','History','Geography','Spanish','Accounts','Business','Social Studies','Information Technology'];
+        select.innerHTML = '<option value="">Select a subject...</option>' +
+          fallback.map(s => `<option value="${s}">${s}</option>`).join('');
+        return;
+      }
+
+      select.innerHTML = '<option value="">Select a subject...</option>' +
+        subjects.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+    }
+
+    window.loadSubjects = loadSubjects;
+
+    function addQuestion(prefill = null) {
+      if (prefill) {
+        questions.push({
+          text: prefill.text || '',
+          choices: prefill.choices || ['', '', '', ''],
+          answer: prefill.answer !== undefined ? prefill.answer : 0
+        });
+      } else {
+        questions.push({ text: '', choices: ['', '', '', ''], answer: 0 });
+      }
+      renderQuestions();
+
+      // If prefill was provided, populate the newly created inputs
+      if (prefill) {
+        const idx = questions.length - 1;
+        const card = document.querySelectorAll('.question-block')[idx];
+        if (card) {
+          const textInput = card.querySelector('.qb-field input[type="text"]');
+          if (textInput) textInput.value = prefill.text || '';
+
+          const choiceInputs = card.querySelectorAll('.choice-row input[type="text"]');
+          (prefill.choices || []).forEach((choice, i) => {
+            if (choiceInputs[i]) choiceInputs[i].value = choice;
+          });
+
+          const answerInputs = card.querySelectorAll('.choice-row input[type="radio"]');
+          const answerIndex = (prefill.choices || []).indexOf(prefill.answer);
+          if (answerInputs[answerIndex]) answerInputs[answerIndex].checked = true;
+        }
+      }
+    }
+
+    function removeQuestion(idx) {
+      questions.splice(idx, 1);
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const badge = document.getElementById('questionCountBadge');
+      if (badge) badge.textContent = `${questions.length} question${questions.length !== 1 ? 's' : ''}`;
+      
+      const list = document.getElementById('questionsList');
+      if (questions.length === 0) {
+        list.innerHTML = '<p style="color:#94a3b8;font-size:0.88rem;margin-bottom:1rem;">No questions yet. Click "Add Question" to start.</p>';
+        return;
+      }
+      list.innerHTML = questions.map((q, i) => `
+        <div class="question-block">
+          <div class="q-header">
+            <span class="q-label">Question ${i + 1}</span>
+            <button class="q-remove" onclick="removeQuestion(${i})"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="qb-field">
+            <input type="text" placeholder="Enter your question" value="${q.text}"
+              oninput="questions[${i}].text = this.value">
+          </div>
+          <div style="margin-top:0.5rem;">
+            ${['A', 'B', 'C', 'D'].map((letter, ci) => `
+              <div class="choice-row">
+                <input type="radio" name="answer_${i}" value="${ci}"
+                  ${q.answer === ci ? 'checked' : ''}
+                  onchange="questions[${i}].answer = ${ci}">
+                <span class="choice-label">${letter}</span>
+                <input type="text" placeholder="Choice ${letter}" value="${q.choices[ci]}"
+                  oninput="questions[${i}].choices[${ci}] = this.value">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+async function saveQuiz() {
+      const title   = document.getElementById('quizTitle').value.trim();
+      const subject = document.getElementById('quizSubject').value;
+      const bio = document.getElementById('quizBio')?.value.trim() || '';
+
+      if (!title) { showToast('Enter a quiz title'); return; }
+      if (!subject) { showToast('Select a subject'); return; }
+      if (questions.length === 0) { showToast('Add at least one question'); return; }
+      if (questions.some(q => !q.text.trim())) { showToast('Fill in all question texts'); return; }
+
+      const { error } = await supabase.from('quizzes').insert({
+        title,
+        subject,
+        questions,
+        bio,
+        created_by: currentUser.id,
+        created_by_name: currentUser.name,
+        is_public: true
+      });
+
+      if (error) { showToast('Error saving quiz'); return; }
+
+showToast('Quiz saved!');
+      document.getElementById('quizTitle').value = '';
+      document.getElementById('quizSubject').value = '';
+      document.getElementById('quizBio').value = '';
+      questions = [];
+      renderQuestions();
+      renderMyQuizzes();
+    }
+
+    async function renderMyQuizzes() {
+      const { data: quizzes } = await supabase
+        .from('quizzes')
+        .select('*')
+        .eq('created_by', currentUser.id)
+        .order('created_at', { ascending: false });
+
+      const el = document.getElementById('myQuizzesList');
+      if (!quizzes?.length) {
+        el.innerHTML = '<p style="color:#94a3b8;font-size:0.88rem;">No quizzes yet.</p>';
+        return;
+      }
+
+      el.innerHTML = quizzes.map(q => `
+        <div class="quiz-item">
+          <div>
+            <div class="quiz-item-name">${q.title}</div>
+            <div class="quiz-item-meta">${q.subject} · ${q.questions?.length || 0} questions</div>
+          </div>
+          <div class="quiz-item-actions">
+            <button class="quiz-item-btn" style="background:#003366;color:#fff;"
+              onclick="window.location.href='practice/quiz.html?custom=${q.id}'">Play</button>
+            <button class="quiz-item-btn" style="background:#fef2f2;color:#ef4444;"
+              onclick="deleteQuiz('${q.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deleteQuiz(id) {
+      const { error } = await supabase.from('quizzes').delete().eq('id', id);
+      if (error) { showToast('Error deleting quiz'); return; }
+      showToast('Quiz deleted');
+      renderMyQuizzes();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function generateQuestionFields() {
+      const select = document.getElementById('questionCount')
+      const customInput = document.getElementById('customCount')
+      let count = select.value === 'custom' 
+        ? parseInt(customInput.value) || 5 
+        : parseInt(select.value)
+
+      count = Math.min(Math.max(count, 1), 100)
+
+      // Clear existing and generate new
+      questions = Array.from({ length: count }, () => ({
+        text: '', choices: ['', '', '', ''], answer: 0
+      }))
+      renderQuestions()
+      showToast(`${count} question fields generated`)
+    }
+
+    function addSingleQuestion() {
+      questions.push({ text: '', choices: ['', '', '', ''], answer: 0 })
+      renderQuestions()
+    }
+
+    // Show custom input when custom selected
+    document.getElementById('questionCount')?.addEventListener('change', function() {
+      const customInput = document.getElementById('customCount')
+      if (customInput) {
+        customInput.style.display = this.value === 'custom' ? 'block' : 'none'
+      }
+    })
+
+    // Expose functions to global scope for onclick handlers
+    window.populateSubjects = populateSubjects;
+    window.addQuestion = addQuestion;
+    window.removeQuestion = removeQuestion;
+    window.renderQuestions = renderQuestions;
+    window.saveQuiz = saveQuiz;
+    window.renderMyQuizzes = renderMyQuizzes;
+    window.deleteQuiz = deleteQuiz;
+    window.showToast = showToast;
+    window.generateQuestionFields = generateQuestionFields;
+    window.addSingleQuestion = addSingleQuestion;
+
+    // Tab switcher function
+    function switchTab(tab) {
+      ['ai','manual','import'].forEach(t => {
+        const content = document.getElementById(`tab-content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (content) content.style.display = t === tab ? 'block' : 'none';
+        if (btn) {
+          btn.style.background = t === tab ? '#003366' : 'none';
+          btn.style.color = t === tab ? '#fff' : '#64748b';
+        }
+      });
+    }
+    window.switchTab = switchTab;
+
+    // ChatGPT Import Functions
+    function openUserPasteImport() {
+      document.getElementById('userPasteImportModal').style.display = 'flex'
+    }
+
+    function closeUserPasteImport() {
+      document.getElementById('userPasteImportModal').style.display = 'none'
+      document.getElementById('userPasteInput').value = ''
+    }
+
+    function copyUserChatGPTPrompt() {
+      const prompt = `Generate 10 CSEC multiple choice questions for [SUBJECT] in this exact format:
+
+QUESTION: [Question text]
+A: [Choice A]
+B: [Choice B]
+C: [Choice C]
+D: [Choice D]
+ANSWER: [Correct letter A/B/C/D]
+
+QUESTION: [Next question...]
+
+Rules:
+- Always use exactly 4 choices labeled A, B, C, D
+- ANSWER must be exactly one letter: A, B, C, or D
+- Keep questions relevant to CSEC syllabus
+- No numbering before QUESTION`
+
+      navigator.clipboard.writeText(prompt).then(() => showToast('ChatGPT prompt copied!'))
+    }
+
+    function importUserPastedQuestions() {
+      const text = document.getElementById('userPasteInput').value.trim()
+      if (!text) { showToast('Paste some questions first'); return }
+
+      const blocks = text.split(/\n(?=QUESTION:)/)
+      const parsed = []
+
+      blocks.forEach(block => {
+        const qMatch   = block.match(/QUESTION:\s*(.+)/)
+        const aMatch   = block.match(/A:\s*(.+)/)
+        const bMatch   = block.match(/B:\s*(.+)/)
+        const cMatch   = block.match(/C:\s*(.+)/)
+        const dMatch   = block.match(/D:\s*(.+)/)
+        const ansMatch = block.match(/ANSWER:\s*([ABCD])/)
+
+        if (!qMatch || !aMatch || !bMatch || !cMatch || !dMatch || !ansMatch) return
+
+        const choices = [aMatch[1].trim(), bMatch[1].trim(), cMatch[1].trim(), dMatch[1].trim()]
+        const answerIndex = ['A', 'B', 'C', 'D'].indexOf(ansMatch[1].trim())
+
+        parsed.push({
+          text: qMatch[1].trim(),
+          choices,
+          answer: answerIndex
+        })
+      })
+
+      if (!parsed.length) {
+        showToast('Could not parse questions — check the format')
+        return
+      }
+
+      questions = [...questions, ...parsed]
+      renderQuestions()
+      closeUserPasteImport()
+      showToast(`Added ${parsed.length} question${parsed.length > 1 ? 's' : ''}!`)
+    }
+
+    window.openUserPasteImport = openUserPasteImport
+    window.closeUserPasteImport = closeUserPasteImport
+    window.copyUserChatGPTPrompt = copyUserChatGPTPrompt
+    window.importUserPastedQuestions = importUserPastedQuestions
+
+    // AI Question Generator Function
+    async function generateAIQuestions() {
+      const topic = document.getElementById('aiTopic').value.trim();
+      const count = document.getElementById('aiCount').value;
+      const difficulty = document.getElementById('aiDifficulty').value;
+      const subject = document.getElementById('quizSubject')?.value || '';
+      const btn = document.getElementById('aiGenerateBtn');
+      const status = document.getElementById('aiStatus');
+
+      if (!topic) {
+        status.style.display = 'block';
+        status.style.color = '#ef4444';
+        status.textContent = '⚠ Please enter a topic first.';
+        return;
+      }
+
+      if (!subject) {
+        status.style.display = 'block';
+        status.style.color = '#ef4444';
+        status.textContent = '⚠ Please select a subject first.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span style="animation:spin 1s linear infinite;display:inline-block;">⟳</span> Generating...';
+      status.style.display = 'block';
+      status.style.color = '#64748b';
+      status.textContent = `Generating ${count} questions about "${topic}"...`;
+
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch('https://bold-pine-8879studentbase-ai.httpsstudentbasepagesdev.workers.dev/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subject, topic, count: parseInt(count), difficulty }),
+          signal: controller.signal
+        });
+        clearTimeout(timeout);
+
+        const data = await response.json();
+
+        if (data.error) throw new Error(data.error);
+
+        const questions = data.questions;
+        if (!questions || !questions.length) throw new Error('No questions returned');
+
+        // Inject into existing question builder
+        questions.forEach(q => {
+          addQuestion({
+            text: q.text,
+            choices: q.choices,
+            answer: q.answer
+          });
+        });
+
+        status.style.color = '#10b981';
+        status.textContent = `✓ ${questions.length} questions added successfully!`;
+        document.getElementById('aiTopic').value = '';
+
+      } catch (err) {
+        status.style.color = '#ef4444';
+        status.textContent = '✗ Error: ' + err.message;
+        console.error('AI generate error:', err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '✦ Generate Questions';
+      }
+    }
+    window.generateAIQuestions = generateAIQuestions;
+  </script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

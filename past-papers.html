@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Past Papers · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    #particles-papers {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+    #particles-papers canvas {
+      display: block;
+      width: 100% !important; height: 100% !important;
+      pointer-events: auto;
+    }
+    body { background: #0a0f1e; -webkit-font-smoothing: antialiased; }
+    .page-header {
+      position: relative !important;
+      overflow: hidden !important;
+      background: linear-gradient(140deg, #1a0a00 0%, #3d1f00 50%, #0a0f1e 100%) !important;
+      padding: 5rem 2rem 4rem !important;
+      text-align: center !important;
+    }
+    .page-header > *:not(#particles-papers) { position: relative; z-index: 1; }
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 3rem) !important;
+      font-weight: 800 !important; color: #ffffff !important;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.4) !important;
+      margin-bottom: 0.75rem !important;
+    }
+    .page-header p { color: rgba(255,255,255,0.7) !important; font-size: 1.05rem !important; }
+    .subjects-section {
+      background: linear-gradient(180deg, #0f172a 0%, #0a0f1e 100%);
+      padding: 3rem 0 5rem; min-height: 60vh;
+    }
+    #paperSearch {
+      background: rgba(255,255,255,0.06) !important;
+      border: 1.5px solid rgba(255,255,255,0.12) !important;
+      color: #ffffff !important;
+      border-radius: 50px !important;
+      padding: 0.85rem 1rem 0.85rem 2.75rem !important;
+      font-size: 0.95rem !important;
+      width: 100%; box-sizing: border-box;
+      font-family: 'Inter', sans-serif; outline: none;
+      transition: border-color 0.2s;
+    }
+    #paperSearch::placeholder { color: rgba(255,255,255,0.35) !important; }
+    #paperSearch:focus {
+      border-color: rgba(251,191,36,0.5) !important;
+      outline: none !important;
+      box-shadow: 0 0 0 3px rgba(251,191,36,0.12) !important;
+    }
+    .subjects-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #fbbf24;
+      margin-bottom: 0.5rem; display: block; text-align: center;
+    }
+    .subjects-title {
+      font-size: 1.5rem; font-weight: 800;
+      color: #ffffff; text-align: center; margin-bottom: 0.35rem;
+    }
+    .subjects-sub {
+      font-size: 0.9rem; color: rgba(255,255,255,0.6);
+      text-align: center; margin-bottom: 2rem;
+    }
+    #subjectsGrid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+      gap: 1.25rem !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+    .subject-tile {
+      position: relative; border-radius: 22px; padding: 0; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden; aspect-ratio: 1 / 1.1;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end;
+      will-change: transform; -webkit-backface-visibility: hidden;
+    }
+    .subject-tile .tile-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, var(--tile-color, #fbbf24) 0%, transparent 70%);
+      opacity: 0.07; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .subject-tile:hover .tile-bg { opacity: 0.18; }
+    .subject-tile.active .tile-bg { opacity: 0.22; }
+    .subject-tile .tile-icon-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; padding-top: 1rem;
+    }
+    .subject-tile .tile-icon-halo {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--tile-color, #fbbf24);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+    .subject-tile .tile-icon-halo::after {
+      content: ''; position: absolute; inset: -6px; border-radius: 50%;
+      border: 1px solid var(--tile-color, #fbbf24);
+      opacity: 0; transition: opacity 0.3s, inset 0.3s;
+    }
+    .subject-tile:hover .tile-icon-halo {
+      transform: scale(1.1); background: rgba(255,255,255,0.09);
+      border-color: var(--tile-color, #fbbf24);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 20px var(--tile-color, #fbbf24);
+    }
+    .subject-tile:hover .tile-icon-halo::after { opacity: 0.3; inset: -10px; }
+    .subject-tile.active .tile-icon-halo {
+      transform: scale(1.1); border-color: var(--tile-color, #fbbf24);
+      box-shadow: 0 0 30px var(--tile-color, #fbbf24);
+    }
+    .subject-tile .tile-info {
+      position: relative; z-index: 1; padding: 0.85rem 0.9rem 1rem;
+      background: rgba(0,0,0,0.25); border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .subject-tile .tile-name {
+      font-size: 0.78rem; font-weight: 800; color: #ffffff;
+      line-height: 1.3; display: block; margin-bottom: 0.2rem;
+    }
+    .subject-tile .tile-count {
+      font-size: 0.62rem; font-weight: 600;
+      color: var(--tile-color, #fbbf24); opacity: 0.8; display: block;
+    }
+    .subject-tile:hover {
+      border-color: rgba(255,255,255,0.15); box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+    }
+    .subject-tile.active {
+      border-color: var(--tile-color, #fbbf24);
+      box-shadow: 0 0 0 2px var(--tile-color, #fbbf24), 0 20px 50px rgba(0,0,0,0.5);
+    }
+    @keyframes tileIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #papersOverlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8); z-index: 9000;
+      backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .papers-modal {
+      background: #0f1a2e; border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 20px; width: 100%; max-width: 860px;
+      max-height: 85vh; display: flex; flex-direction: column;
+      overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .modal-title {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 1.1rem; font-weight: 800; color: #fff;
+    }
+    .modal-title i { color: #fbbf24; }
+    .modal-close {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7); border-radius: 50%; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.9rem; transition: all 0.2s; flex-shrink: 0;
+    }
+    .modal-close:hover { background: rgba(251,191,36,0.2); color: #fff; border-color: #fbbf24; }
+    .modal-search-wrap {
+      position: relative; padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .modal-search {
+      width: 100%; box-sizing: border-box;
+      background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.12);
+      color: #ffffff; border-radius: 50px;
+      padding: 0.7rem 1rem 0.7rem 2.5rem;
+      font-size: 0.88rem; font-family: 'Inter', sans-serif; outline: none;
+    }
+    .modal-search::placeholder { color: rgba(255,255,255,0.3); }
+    .modal-search-icon {
+      position: absolute; left: 2.9rem; top: 50%;
+      transform: translateY(-50%); color: rgba(255,255,255,0.3);
+      font-size: 0.82rem; pointer-events: none;
+    }
+    .modal-body {
+      padding: 1.5rem 2rem; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;
+    }
+    .paper-item {
+      background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,255,255,0.09);
+      border-radius: 14px; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      cursor: pointer; transition: all 0.22s ease;
+    }
+    .paper-item:hover {
+      background: rgba(255,255,255,0.09); border-color: rgba(251,191,36,0.4);
+      transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .paper-item-title { font-size: 0.92rem; font-weight: 700; color: #fff; }
+    .paper-item-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .paper-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 50px;
+      background: rgba(251,191,36,0.15); color: #fbbf24;
+    }
+    .paper-meta-item {
+      font-size: 0.72rem; color: rgba(255,255,255,0.4);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .paper-item-footer {
+      margin-top: auto; padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.07); display: flex; gap: 0.5rem;
+    }
+    .paper-view-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #fbbf24; color: #0a0f1e;
+      padding: 0.45rem 1rem; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 800;
+      border: none; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .paper-view-btn:hover { background: #f59e0b; transform: translateY(-1px); }
+    .modal-empty {
+      grid-column: 1/-1; text-align: center; padding: 3rem 1rem;
+      color: rgba(255,255,255,0.3); font-size: 0.9rem;
+    }
+    .modal-empty i { font-size: 2rem; display: block; margin-bottom: 0.75rem; color: rgba(255,255,255,0.12); }
+    .modal-loading {
+      grid-column: 1/-1; text-align: center; padding: 2rem;
+      color: rgba(255,255,255,0.35); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/logo1.png" alt="SB">
+        <span class="header-logo-name">StudentBase</span>
+      </a>
+      <nav class="navbar" id="navbar">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="practice.html">Practice</a></li>
+          <li><a href="past-papers.html" class="active">Past Papers</a></li>
+          <li><a href="sba-library.html">SBA Library</a></li>
+          <li class="nav-dropdown">
+            <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="community.html">Community Hub</a></li>
+              <li><a href="community.html#quizzes">Quizzes</a></li>
+              <li><a href="community.html#papers">Past Papers</a></li>
+              <li><a href="community.html#sbas">SBAs</a></li>
+            </ul>
+          </li>
+          <li><a href="tutor.html">AI Tutor</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div id="accountBtn" class="account-btn"></div>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <section class="page-header">
+    <div id="particles-papers"></div>
+    <div class="container">
+      <h1>Past Papers</h1>
+      <p>Find 50+ past papers for all CSEC subjects.</p>
+    </div>
+  </section>
+
+  <section class="subjects-section">
+    <div class="container" style="max-width:1400px;">
+      <div style="max-width:520px;margin:0 auto 2rem;padding:0 1rem;position:relative;">
+        <input type="text" id="paperSearch" placeholder="Search subjects..." oninput="filterSubjects(this.value)">
+        <i class="fas fa-search" style="position:absolute;left:1.9rem;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.35);pointer-events:none;font-size:0.85rem;"></i>
+      </div>
+      <span class="subjects-label">CSEC Subjects</span>
+      <h2 class="subjects-title">Browse Past Papers</h2>
+      <p class="subjects-sub">Select a subject to view available past papers</p>
+      <div id="subjectsGrid"></div>
+    </div>
+  </section>
+
+  <div id="papersOverlay">
+    <div class="papers-modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-file-alt"></i>
+          <span id="modalSubjectName">Past Papers</span>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-search-wrap">
+        <i class="fas fa-search modal-search-icon"></i>
+        <input type="text" class="modal-search" id="modalSearch" placeholder="Search papers..." oninput="filterModalPapers(this.value)">
+      </div>
+      <div class="modal-body" id="modalBody">
+        <div class="modal-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script type="module">
+    import { supabase } from './scripts/supabase.js';
+    import { updateAccountBtn } from './scripts/auth.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await updateAccountBtn();
+      await renderSubjects();
+    });
+
+    const colorMap = {
+      science:     { icon: '#4da6ff' },
+      humanities:  { icon: '#a855f7' },
+      language:    { icon: '#10b981' },
+      business:    { icon: '#f59e0b' },
+      technical:   { icon: '#ef4444' },
+      mathematics: { icon: '#60a5fa' },
+      other:       { icon: '#94a3b8' }
+    };
+
+    let papersCache = {};
+
+const MOCK_SUBJECTS = [
+  { id:'1',  name:'Mathematics',            icon:'fa-square-root-alt',  category:'mathematics' },
+  { id:'2',  name:'English A',              icon:'fa-book-open',        category:'language' },
+  { id:'3',  name:'English B',              icon:'fa-feather-alt',      category:'language' },
+  { id:'4',  name:'Biology',                icon:'fa-dna',              category:'science' },
+  { id:'5',  name:'Human & Social Biology', icon:'fa-heartbeat',        category:'science' },
+  { id:'6',  name:'Chemistry',              icon:'fa-flask',            category:'science' },
+  { id:'7',  name:'Physics',                icon:'fa-atom',             category:'science' },
+  { id:'8',  name:'Integrated Science',     icon:'fa-microscope',       category:'science' },
+  { id:'9',  name:'Agricultural Science',   icon:'fa-seedling',         category:'science' },
+  { id:'10', name:'History',                icon:'fa-landmark',         category:'humanities' },
+  { id:'11', name:'Geography',              icon:'fa-globe-americas',   category:'humanities' },
+  { id:'12', name:'Social Studies',         icon:'fa-users',            category:'humanities' },
+  { id:'13', name:'Religious Education',    icon:'fa-place-of-worship', category:'humanities' },
+  { id:'14', name:'Visual Arts',            icon:'fa-palette',          category:'humanities' },
+  { id:'15', name:'Music',                  icon:'fa-music',            category:'humanities' },
+  { id:'16', name:'Spanish',                icon:'fa-language',         category:'language' },
+  { id:'17', name:'French',                 icon:'fa-comment',          category:'language' },
+  { id:'18', name:'Principles of Business', icon:'fa-briefcase',        category:'business' },
+  { id:'19', name:'Principles of Accounts', icon:'fa-calculator',       category:'business' },
+  { id:'20', name:'Economics',              icon:'fa-chart-line',       category:'business' },
+  { id:'21', name:'Office Administration',  icon:'fa-file-alt',         category:'business' },
+  { id:'22', name:'Information Technology', icon:'fa-laptop-code',      category:'technical' },
+  { id:'23', name:'Electronic Technology',  icon:'fa-microchip',        category:'technical' },
+  { id:'24', name:'Technical Drawing',      icon:'fa-drafting-compass', category:'technical' },
+  { id:'25', name:'Food & Nutrition',       icon:'fa-utensils',         category:'other' },
+  { id:'26', name:'Physical Education',     icon:'fa-running',          category:'other' }
+];
+
+async function renderSubjects() {
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.4);padding:2rem;"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+  let subjects = null;
+  let counts = {};
+  try {
+    const { data: s } = await supabase.from('subjects').select('*').order('name');
+    const { data: p } = await supabase.from('papers').select('subject');
+    subjects = s;
+    (p||[]).forEach(p => { counts[p.subject] = (counts[p.subject]||0) + 1; });
+  } catch(e) {}
+  if (!subjects || subjects.length === 0) subjects = MOCK_SUBJECTS;
+  grid.innerHTML = subjects.map((s, i) => {
+    const c = colorMap[s.category] || colorMap.other;
+    const count = counts[s.name] || 0;
+    return `<div class="subject-tile" id="tile-${s.id}"
+      style="--tile-color:${c.icon};animation:tileIn 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i*0.04}s both"
+      onclick="openModal('${s.id}','${s.name.replace(/'/g,"\\'")}')">
+      <div class="tile-bg"></div>
+      <div class="tile-icon-area"><div class="tile-icon-halo"><i class="fas ${s.icon||'fa-book'}"></i></div></div>
+      <div class="tile-info">
+        <span class="tile-name">${s.name}</span>
+        <span class="tile-count">${count} paper${count!==1?'s':''}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+    window.openModal = async function(subjectId, subjectName) {
+      document.getElementById('modalSubjectName').textContent = subjectName;
+      document.getElementById('modalSearch').value = '';
+      const overlay = document.getElementById('papersOverlay');
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '<div class="modal-loading"><i class="fas fa-spinner fa-spin"></i> Loading papers...</div>';
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      document.querySelectorAll('.subject-tile').forEach(t => t.classList.remove('active'));
+      const tile = document.getElementById('tile-' + subjectId);
+      if (tile) tile.classList.add('active');
+      if (!papersCache[subjectId]) {
+        const { data } = await supabase.from('papers').select('*').eq('subject_id', subjectId).order('year', { ascending: false });
+        papersCache[subjectId] = data || [];
+      }
+      renderPapers(papersCache[subjectId]);
+    }
+
+    function renderPapers(papers) {
+      const body = document.getElementById('modalBody');
+      if (!papers || papers.length === 0) {
+        body.innerHTML = '<div class="modal-empty"><i class="fas fa-inbox"></i>No papers available yet.<br>Check back soon!</div>';
+        return;
+      }
+      body.innerHTML = papers.map(p => `
+        <div class="paper-item" data-title="${(p.title||'').toLowerCase()} ${p.year||''}">
+          <div class="paper-item-title">${p.title||'Past Paper'}</div>
+          <div class="paper-item-meta">
+            ${p.year ? `<span class="paper-badge">${p.year}</span>` : ''}
+            ${p.paper_type ? `<span class="paper-meta-item"><i class="fas fa-tag"></i> ${p.paper_type}</span>` : ''}
+          </div>
+          <div class="paper-item-footer">
+            <a href="view-paper.html?id=${p.id}" class="paper-view-btn"><i class="fas fa-eye"></i> View Paper</a>
+          </div>
+        </div>`).join('');
+    }
+
+    window.closeModal = function() {
+      document.getElementById('papersOverlay').style.display = 'none';
+      document.body.style.overflow = '';
+      document.querySelectorAll('.subject-tile').forEach(t => t.classList.remove('active'));
+    }
+
+    window.filterSubjects = function(search) {
+      document.querySelectorAll('.subject-tile').forEach(tile => {
+        tile.style.display = tile.textContent.toLowerCase().includes(search.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    window.filterModalPapers = function(search) {
+      document.querySelectorAll('#modalBody .paper-item').forEach(item => {
+        item.style.display = (item.dataset.title||'').includes(search.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    document.getElementById('papersOverlay').addEventListener('click', function(e) {
+      if (e.target === this) window.closeModal();
+    });
+  </script>
+
+  <script>
+    const hdr = document.getElementById('siteHeader');
+    if (hdr) {
+      window.addEventListener('scroll', () => {
+        hdr.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+    }
+  </script>
+
+  <script src="scripts/particles.min.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if (typeof particlesJS === 'undefined') return;
+      particlesJS('particles-papers', {
+        particles: {
+          number: { value: 220, density: { enable: true, value_area: 800 } },
+          color: { value: ['#ffffff', '#fbbf24', '#f59e0b', '#fcd34d', '#f97316'] },
+          shape: { type: 'circle' },
+          opacity: { value: 1, random: true, anim: { enable: true, speed: 1, opacity_min: 0, sync: false } },
+          size: { value: 3, random: true, anim: { enable: false } },
+          line_linked: { enable: false },
+          move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+        },
+        interactivity: {
+          detect_on: 'canvas',
+          events: { onhover: { enable: true, mode: 'bubble' }, onclick: { enable: true, mode: 'repulse' }, resize: true },
+          modes: {
+            bubble: { distance: 250, size: 0, duration: 2, opacity: 0, speed: 3 },
+            repulse: { distance: 400, duration: 0.4 }
+          }
+        },
+        retina_detect: true
+      });
+    });
+  </script>
+</body>
+</html>

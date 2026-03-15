@@ -1,0 +1,56 @@
+{
+  "subject": "English",
+  "topic": "Language and Literature",
+  "questions": [
+    {
+      "question": "What is the meaning of 'Ubiquitous'?",
+      "options": ["Rare", "Present everywhere", "Hidden", "Ancient"],
+      "answer": "Present everywhere"
+    },
+    {
+      "question": "Choose the correct sentence:",
+      "options": ["She don't like apples.", "She doesn't like apples.", "She not like apples.", "She no like apples."],
+      "answer": "She doesn't like apples."
+    },
+    {
+      "question": "What is the meaning of 'Ephemeral'?",
+      "options": ["Lasting forever", "Lasting a short time", "Very important", "Extremely rare"],
+      "answer": "Lasting a short time"
+    },
+    {
+      "question": "Choose the correct plural form: 'Child'",
+      "options": ["Childs", "Children", "Childrens", "Childern"],
+      "answer": "Children"
+    },
+    {
+      "question": "What is the meaning of 'Pragmatic'?",
+      "options": ["Dealing with things sensibly", "Being very emotional", "Speaking eloquently", "Acting mysteriously"],
+      "answer": "Dealing with things sensibly"
+    },
+    {
+      "question": "Select the correct sentence:",
+      "options": ["Their going to the store.", "They're going to the store.", "There going to the store.", "Theyre going to the store."],
+      "answer": "They're going to the store."
+    },
+    {
+      "question": "What is the meaning of 'Eloquent'?",
+      "options": ["Speaking fluently or persuasively", "Being quiet", "Writing technically", "Reading quickly"],
+      "answer": "Speaking fluently or persuasively"
+    },
+    {
+      "question": "Choose the correct pronoun:",
+      "options": ["Between you and I", "Between you and me", "Between you and myself", "Between you and yours"],
+      "answer": "Between you and me"
+    },
+    {
+      "question": "What is the meaning of 'Resilient'?",
+      "options": ["Being fragile", "Able to recover quickly", "Very strong physically", "Extremely intelligent"],
+      "answer": "Able to recover quickly"
+    },
+    {
+      "question": "Choose the correct form: 'He is taller than ___'",
+      "options": ["me", "I", "myself", "mine"],
+      "answer": "I"
+    }
+  ]
+}

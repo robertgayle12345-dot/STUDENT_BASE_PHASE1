@@ -1,0 +1,56 @@
+{
+  "subject": "Spanish",
+  "topic": "Spanish Language",
+  "questions": [
+    {
+      "question": "How do you say 'Hello' in Spanish?",
+      "options": ["Adiós", "Hola", "Gracias", "Por favor"],
+      "answer": "Hola"
+    },
+    {
+      "question": "What is 'water' in Spanish?",
+      "options": ["Fuego", "Tierra", "Agua", "Aire"],
+      "answer": "Agua"
+    },
+    {
+      "question": "How do you say 'Thank you' in Spanish?",
+      "options": ["Por favor", "Gracias", "De nada", "Lo siento"],
+      "answer": "Gracias"
+    },
+    {
+      "question": "What is 'the house' in Spanish?",
+      "options": ["La casa", "El casa", "Las casas", "Los casas"],
+      "answer": "La casa"
+    },
+    {
+      "question": "How do you say 'Good morning' in Spanish?",
+      "options": ["Buenas noches", "Buenas tardes", "Buenos días", "Hola"],
+      "answer": "Buenos días"
+    },
+    {
+      "question": "What is 'Goodbye' in Spanish?",
+      "options": ["Hola", "Adiós", "Gracias", "Por favor"],
+      "answer": "Adiós"
+    },
+    {
+      "question": "How do you say 'Please' in Spanish?",
+      "options": ["Gracias", "Por favor", "De nada", "Sí"],
+      "answer": "Por favor"
+    },
+    {
+      "question": "What is 'the book' in Spanish?",
+      "options": ["El libro", "La libros", "Los libro", "Un libro"],
+      "answer": "El libro"
+    },
+    {
+      "question": "How do you say 'Yes' in Spanish?",
+      "options": ["No", "Sí", "Tal vez", "Nunca"],
+      "answer": "Sí"
+    },
+    {
+      "question": "What is 'friend' in Spanish?",
+      "options": ["Amigo", "Familia", "Maestro", "Estudiante"],
+      "answer": "Amigo"
+    }
+  ]
+}

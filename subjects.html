@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects · StudentBase</title>
+  <!-- Google Font for a modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    .subjects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        padding: 3rem 0;
+    }
+    
+    .subject-detail-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+    
+    .subject-detail-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--accent-orange);
+    }
+    
+    .subject-detail-card .subject-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .subject-detail-card h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+    }
+    
+    /* Color variations for subject icons */
+    .math-icon { background: rgba(0, 51, 102, 0.1); color: var(--primary); }
+    .english-icon { background: rgba(0, 191, 255, 0.1); color: var(--accent-light-blue); }
+    .science-icon { background: rgba(50, 205, 50, 0.1); color: var(--accent-green); }
+    .social-icon { background: rgba(255, 102, 0, 0.1); color: var(--accent-orange); }
+    .spanish-icon { background: rgba(255, 215, 0, 0.1); color: #cc9900; }
+    .chemistry-icon { background: rgba(138, 43, 226, 0.1); color: var(--accent-purple); }
+    .physics-icon { background: rgba(0, 51, 102, 0.15); color: var(--primary-dark); }
+    .biology-icon { background: rgba(50, 205, 50, 0.15); color: #228b22; }
+    .history-icon { background: rgba(139, 69, 19, 0.1); color: #8b4513; }
+    .geography-icon { background: rgba(0, 128, 128, 0.1); color: teal; }
+    .accounting-icon { background: rgba(128, 0, 128, 0.1); color: purple; }
+    .business-icon { background: rgba(0, 0, 139, 0.1); color: darkblue; }
+    .it-icon { background: rgba(0, 191, 255, 0.1); color: var(--accent-light-blue); }
+    
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+        
+        .subjects-grid {
+            grid-template-columns: 1fr;
+            padding: 2rem 0;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Explore Subjects</h1>
+      <p>Choose from our wide range of subjects for CSEC examinations</p>
+    </div>
+  </section>
+
+  <!-- Subjects Grid -->
+  <section class="subjects-section">
+    <div class="container">
+      <div class="subjects-grid">
+        <!-- Mathematics -->
+        <div class="subject-detail-card">
+          <div class="subject-icon math-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Mathematics</h3>
+          <p>Master algebraic concepts, geometry, and trigonometry for CSEC success.</p>
+          <a href="papers/math.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- English -->
+        <div class="subject-detail-card">
+          <div class="subject-icon english-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>English</h3>
+          <p>Improve your reading comprehension, writing, and communication skills.</p>
+          <a href="papers/english.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Business -->
+        <div class="subject-detail-card">
+          <div class="subject-icon business-icon">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h3>Principles of Business</h3>
+          <p>Learn about business organization, management, and economic concepts.</p>
+          <a href="papers/business.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Social Studies -->
+        <div class="subject-detail-card">
+          <div class="subject-icon social-icon">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <h3>Social Studies</h3>
+          <p>Explore Caribbean society, government, and global issues.</p>
+          <a href="papers/social.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Spanish -->
+        <div class="subject-detail-card">
+          <div class="subject-icon spanish-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Spanish</h3>
+          <p>Develop conversational and written skills in Spanish language.</p>
+          <a href="papers/spanish.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Chemistry -->
+        <div class="subject-detail-card">
+          <div class="subject-icon chemistry-icon">
+            <i class="fas fa-atom"></i>
+          </div>
+          <h3>Chemistry</h3>
+          <p>Understand chemical reactions, periodic table, and laboratory techniques.</p>
+          <a href="papers/chemistry.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Physics -->
+        <div class="subject-detail-card">
+          <div class="subject-icon physics-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3>Physics</h3>
+          <p>Explore mechanics, electricity, and waves for CSEC physics.</p>
+          <a href="papers/physics.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Biology -->
+        <div class="subject-detail-card">
+          <div class="subject-icon biology-icon">
+            <i class="fas fa-dna"></i>
+          </div>
+          <h3>Biology</h3>
+          <p>Study cell biology, ecology, and human body systems.</p>
+          <a href="papers/biology.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- History -->
+        <div class="subject-detail-card">
+          <div class="subject-icon history-icon">
+            <i class="fas fa-landmark"></i>
+          </div>
+          <h3>History</h3>
+          <p>Discover Caribbean and world history events and their impact.</p>
+          <a href="papers/history.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Geography -->
+        <div class="subject-detail-card">
+          <div class="subject-icon geography-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h3>Geography</h3>
+          <p>Learn about physical geography, map reading, and Caribbean environments.</p>
+          <a href="papers/geography.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Accounting -->
+        <div class="subject-detail-card">
+          <div class="subject-icon accounting-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Accounting</h3>
+          <p>Master financial statements, bookkeeping, and cost accounting.</p>
+          <a href="papers/accounts.html" class="btn">Learn More</a>
+        </div>
+
+        <!-- Information Technology -->
+        <div class="subject-detail-card">
+          <div class="subject-icon it-icon">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <h3>Information Technology</h3>
+          <p>Learn computer fundamentals, software applications, and programming basics.</p>
+          <a href="papers/it.html" class="btn">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- External JavaScript -->
+  <script type="module" src="scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

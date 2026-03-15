@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up · StudentBase</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="login-signup.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><!-- Auth Section -->
+  <section class="auth-section">
+    <div class="auth-container">
+      <h1 id="authTitle">Login</h1>
+
+      <!-- Auth Message Container -->
+      <div id="authMessage" class="auth-message"></div>
+
+      <!-- Login/Signup Form -->
+<form id="authForm" onsubmit='return false'>
+        <!-- Full Name -->
+        <div class="form-group" id="nameGroup" style="display:none;">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="off">
+        </div>
+
+        <!-- Username -->
+        <div class="form-group" id="usernameGroup" style="display:none;">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" 
+            placeholder="Choose a username" autocomplete="off">
+          <small style="color:#94a3b8;font-size:0.75rem;">Letters, numbers and underscores only. Min 3 characters.</small>
+        </div>
+
+        <!-- Age -->
+        <div class="form-group" id="ageGroup" style="display:none;">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" placeholder="Your age" min="13" max="100" autocomplete="off">
+          <small style="color:#94a3b8;font-size:0.75rem;">You must be at least 13 years old to register.</small>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group" id="termsGroup" style="display:none;">
+          <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+            <input type="checkbox" id="acceptTerms" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;">
+            <label for="acceptTerms" style="font-size:0.82rem;color:#475569;line-height:1.5;cursor:pointer;">
+              I agree to the
+              <a href="terms.html" target="_blank" style="color:#003366;font-weight:700;">Terms of Service</a>
+              and
+              <a href="privacy.html" target="_blank" style="color:#003366;font-weight:700;">Privacy Policy</a>.
+              I confirm I am at least 13 years old.
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="off" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div style="position:relative;">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="off" required style="width:100%;padding-right:2.5rem;box-sizing:border-box;">
+            <button type="button" onclick="togglePasswordVisibility()" style="
+              position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);
+              background:none;border:none;cursor:pointer;color:#94a3b8;padding:0;
+              font-size:1rem;
+            "><i class="fas fa-eye" id="passwordEyeIcon"></i></button>
+          </div>
+        </div>
+
+        <!-- Remember Me (Login only) -->
+        <div class="form-options" id="loginOptions">
+          <div class="remember-me">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me</label>
+          </div>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <div style="text-align:right;margin-top:0.25rem;margin-bottom:0.5rem;">
+          <a href="#" id="forgotPasswordLink" style="font-size:0.82rem;color:#003366;font-weight:700;text-decoration:none;">
+            Forgot password?
+          </a>
+        </div>
+
+<button type="button" class="btn btn-primary" id="authBtn">Login</button>
+      </form>
+
+      <!-- Toggle Text -->
+      <p class="auth-text" id="toggleText">
+        Don't have an account? <a href="#" id="toggleLink">Create Account</a>
+      </p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+const supabase = createClient(
+  'https://pfqprvcpdrgtezmlwddz.supabase.co',
+  'sb_publishable_4gylzI5P8tQkrnTJVp3Tbg_EDIYX9e2'
+)
+
+let isRegisterMode = false
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Check if already logged in
+  const { data: { session } } = await supabase.auth.getSession()
+  if (session) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('id', session.user.id)
+      .single()
+    console.log('Session found, profile:', profile)
+    window.location.href = profile?.role === 'admin' ? 'admin.html' : 'dashboard.html'
+    return
+  }
+
+  // Auth button click
+  document.getElementById('authBtn')?.addEventListener('click', () => {
+    if (isRegisterMode) {
+      handleRegister()
+    } else {
+      handleLogin()
+    }
+  })
+
+// Toggle between login and register
+const toggleLink = document.getElementById('toggleLink')
+const toggleText = document.getElementById('toggleText')
+const nameGroup  = document.getElementById('nameGroup')
+const authBtn    = document.getElementById('authBtn')
+const authTitle  = document.getElementById('authTitle')
+
+if (toggleLink) {
+  toggleLink.addEventListener('click', (e) => {
+    e.preventDefault()
+    isRegisterMode = !isRegisterMode
+
+if (isRegisterMode) {
+      document.getElementById('nameGroup').style.display = 'block'
+      document.getElementById('usernameGroup').style.display = 'block'
+      document.getElementById('ageGroup').style.display = 'block'
+      document.getElementById('termsGroup').style.display = 'block'
+      if (authBtn) authBtn.textContent = 'Create Account'
+      if (authTitle) authTitle.textContent = 'Create Account'
+      if (toggleText) toggleText.innerHTML = 'Already have an account? <a href="#" id="toggleLink">Login</a>'
+    } else {
+      document.getElementById('nameGroup').style.display = 'none'
+      document.getElementById('usernameGroup').style.display = 'none'
+      document.getElementById('ageGroup').style.display = 'none'
+      document.getElementById('termsGroup').style.display = 'none'
+      if (authBtn) authBtn.textContent = 'Login'
+      if (authTitle) authTitle.textContent = 'Login'
+      if (toggleText) toggleText.innerHTML = 'Don\'t have an account? <a href="#" id="toggleLink">Create Account</a>'
+    }
+
+    // Re-attach click listener after innerHTML change
+    document.getElementById('toggleLink')?.addEventListener('click', (e) => {
+      e.preventDefault()
+      toggleLink.click()
+    })
+
+    console.log('Mode switched to:', isRegisterMode ? 'register' : 'login')
+  })
+}
+})
+
+async function handleLogin() {
+  const emailEl    = document.getElementById('email')
+  const passwordEl = document.getElementById('password')
+  const btn        = document.getElementById('authBtn')
+
+  if (!emailEl || !passwordEl) {
+    console.error('Email or password input not found')
+    showToast('Form error - please refresh')
+    return
+  }
+
+  const email    = emailEl.value.trim()
+  const password = passwordEl.value
+
+  if (!email || !password) { showToast('Fill in all fields'); return }
+
+  btn.disabled = true
+  btn.textContent = 'Signing in...'
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+
+  if (error) {
+    console.error('Login error:', error.message)
+    showToast('Invalid email or password')
+    btn.disabled = false
+    btn.textContent = 'Login'
+    return
+  }
+
+  console.log('Login success, user:', data.user.id)
+
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', data.user.id)
+    .single()
+
+  console.log('Profile:', profile, 'Error:', profileError)
+
+  showToast('Welcome back!')
+  setTimeout(() => {
+    window.location.href = profile?.role === 'admin' ? 'admin.html' : 'dashboard.html'
+  }, 1000)
+}
+
+async function handleRegister() {
+  const name     = document.getElementById('name')?.value.trim()
+  const age      = parseInt(document.getElementById('age')?.value)
+  const email    = document.getElementById('email')?.value.trim()
+  const password = document.getElementById('password')?.value
+  const accepted = document.getElementById('acceptTerms')?.checked
+  const btn      = document.getElementById('authBtn')
+
+  if (!name) { showToast('Enter your full name'); return }
+  if (!age || age < 13) { showToast('You must be at least 13 years old'); return }
+  if (age > 100) { showToast('Please enter a valid age'); return }
+  if (!email) { showToast('Enter your email'); return }
+  if (!password || password.length < 6) { showToast('Password must be at least 6 characters'); return }
+  if (!accepted) { showToast('You must accept the Terms of Service to continue'); return }
+
+  // Validate and process username
+  const username = document.getElementById('username')?.value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '')
+  if (!username || username.length < 3) { showToast('Username must be at least 3 characters'); return }
+
+  // Check if username is already taken
+  const { data: existing } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('username', username)
+    .maybeSingle()
+
+  if (existing) { 
+    showToast('Username already taken — try another')
+    btn.disabled = false
+    btn.textContent = 'Create Account'
+    return 
+  }
+
+  btn.disabled = true
+  btn.textContent = 'Creating account...'
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { name, username, role: 'user', age }
+    }
+  })
+
+  if (error) {
+    showToast(error.message)
+    btn.disabled = false
+    btn.textContent = 'Create Account'
+    return
+  }
+
+  if (data?.user?.identities?.length === 0) {
+    showToast('Email already registered. Please login instead.')
+    btn.disabled = false
+    btn.textContent = 'Create Account'
+    return
+  }
+
+  showToast('Account created! Signing you in...')
+  setTimeout(() => { window.location.href = 'dashboard.html' }, 1500)
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast')
+  if (!t) return
+  t.textContent = msg
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500)
+}
+
+function togglePasswordVisibility() {
+  const input = document.getElementById('password')
+  const icon  = document.getElementById('passwordEyeIcon')
+  if (input.type === 'password') {
+    input.type = 'text'
+    icon.className = 'fas fa-eye-slash'
+  } else {
+    input.type = 'password'
+    icon.className = 'fas fa-eye'
+  }
+}
+window.togglePasswordVisibility = togglePasswordVisibility
+
+// Forgot Password Functions
+function showForgotPassword() {
+  document.getElementById('forgotPasswordSection').style.display = 'flex'
+  document.getElementById('authBtn').style.display = 'none'
+  document.getElementById('toggleText').style.display = 'none'
+}
+
+function hideForgotPassword() {
+  document.getElementById('forgotPasswordSection').style.display = 'none'
+  document.getElementById('authBtn').style.display = 'block'
+  document.getElementById('toggleText').style.display = 'block'
+}
+
+async function sendPasswordReset() {
+  const email = document.getElementById('resetEmail')?.value.trim()
+  if (!email) { showToast('Enter your email'); return }
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://studentbase.pages.dev/reset-password.html'
+  })
+
+  if (error) {
+    showToast('Error sending reset email')
+    return
+  }
+
+  showToast('Reset link sent! Check your email.')
+  setTimeout(() => hideForgotPassword(), 2000)
+}
+
+window.showForgotPassword = showForgotPassword
+window.hideForgotPassword = hideForgotPassword
+window.sendPasswordReset = sendPasswordReset
+
+// Attach forgot password link
+document.getElementById('forgotPasswordLink')?.addEventListener('click', (e) => {
+  e.preventDefault()
+  showForgotPassword()
+})
+</script>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPasswordSection" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:9999;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+  ">
+    <div style="
+      background:#fff;
+      border-radius:20px;
+      padding:2rem;
+      width:100%;
+      max-width:400px;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    ">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="width:56px;height:56px;background:rgba(0,51,102,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;">
+          <i class="fas fa-lock" style="font-size:1.3rem;color:#003366;"></i>
+        </div>
+        <h2 style="font-size:1.3rem;font-weight:800;color:#0f172a;margin-bottom:0.5rem;">Reset Password</h2>
+        <p style="font-size:0.85rem;color:#64748b;line-height:1.6;max-width:280px;margin:0 auto;">
+          Enter your email and we'll send you a reset link.
+        </p>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label style="font-size:0.85rem;font-weight:700;color:#0f172a;display:block;margin-bottom:0.4rem;">Email Address</label>
+        <input type="email" id="resetEmail" placeholder="Enter your email" autocomplete="off"
+          style="width:100%;padding:0.85rem 1rem;border:2px solid #e2e8f0;border-radius:12px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;box-sizing:border-box;">
+      </div>
+      <button onclick="sendPasswordReset()" style="
+        width:100%;padding:0.9rem;background:#003366;color:#fff;
+        border:none;border-radius:50px;font-size:0.95rem;font-weight:700;
+        cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:0.75rem;">
+        <i class="fas fa-paper-plane"></i> Send Reset Link
+      </button>
+      <button onclick="hideForgotPassword()" style="
+        width:100%;padding:0.9rem;background:#f1f5f9;color:#475569;
+        border:none;border-radius:50px;font-size:0.95rem;font-weight:700;
+        cursor:pointer;font-family:'Inter',sans-serif;">
+        <i class="fas fa-arrow-left"></i> Back to Login
+      </button>
+    </div>
+  </div>
+
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

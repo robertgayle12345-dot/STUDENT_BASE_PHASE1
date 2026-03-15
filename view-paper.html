@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Paper · StudentBase</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: var(--light); margin: 0; }
+    .viewer-topbar {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .viewer-topbar-left {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .viewer-back {
+      background: rgba(255,255,255,0.15);
+      border: none; border-radius: 8px;
+      color: white; padding: 0.4rem 0.85rem;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .viewer-back:hover { background: rgba(255,255,255,0.25); }
+    .viewer-title {
+      font-size: 0.95rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 280px;
+    }
+    .viewer-open-btn {
+      background: var(--accent-orange);
+      border: none; border-radius: 8px;
+      color: white; padding: 0.4rem 0.85rem;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; gap: 0.4rem;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .viewer-frame {
+      width: 100%;
+      height: calc(100vh - 54px);
+      border: none;
+      display: block;
+    }
+    .viewer-blocked {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 54px);
+      gap: 1rem;
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+    }
+    .viewer-blocked i { font-size: 3rem; opacity: 0.4; }
+    .viewer-blocked h3 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin: 0; }
+    .viewer-blocked p { font-size: 0.88rem; margin: 0; }
+  </style>
+</head>
+<body>
+<div class="viewer-topbar">
+  <div class="viewer-topbar-left">
+    <button class="viewer-back" onclick="history.back()">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+    <span class="viewer-title" id="viewerTitle">Loading...</span>
+  </div>
+  <a class="viewer-open-btn" id="viewerOpenBtn" target="_blank">
+    <i class="fas fa-external-link-alt"></i> Open
+  </a>
+</div>
+<iframe class="viewer-frame" id="viewerFrame" allow="fullscreen"></iframe>
+<div class="viewer-blocked" id="viewerBlocked">
+  <i class="fas fa-ban"></i>
+  <h3>Can't embed this page</h3>
+  <p>This site doesn't allow embedding. Use the Open button to view it in a new tab.</p>
+</div>
+<script type="module" src="scripts/main.js"></script>
+<script type="module">
+  import { supabase } from './scripts/supabase.js';
+  import { updateAccountBtn } from './scripts/auth.js';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await updateAccountBtn();
+
+    const params = new URLSearchParams(window.location.search);
+    const paperId = params.get('id');
+    const source  = params.get('source');
+
+    if (!paperId) {
+      document.getElementById('viewerTitle').textContent = 'Paper not found';
+      return;
+    }
+
+    // Check both papers and sbas tables
+    let paper = null;
+
+    if (source === 'sba') {
+      const { data } = await supabase.from('sbas').select('*').eq('id', paperId).single();
+      paper = data;
+    } else {
+      const { data } = await supabase.from('papers').select('*').eq('id', paperId).single();
+      paper = data;
+    }
+
+    if (!paper) {
+      document.getElementById('viewerTitle').textContent = 'Paper not found';
+      return;
+    }
+
+    document.title = paper.title + ' · StudentBase';
+    document.getElementById('viewerTitle').textContent = paper.title;
+
+    const frame = document.getElementById('viewerFrame');
+    const openBtn = document.getElementById('viewerOpenBtn');
+    openBtn.href = paper.url;
+
+    if (paper.type === 'pdf') {
+      // Supabase Storage PDF — convert to blob for iframe
+      const response = await fetch(paper.url);
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      frame.src = blobUrl;
+      openBtn.href = blobUrl;
+      openBtn.download = paper.file_name || 'paper.pdf';
+    } else {
+      // External link
+      frame.src = paper.url;
+
+      setTimeout(() => {
+        try {
+          const doc = frame.contentDocument || frame.contentWindow.document;
+          if (!doc || doc.title === '') showBlocked();
+        } catch(e) {
+          // Cross-origin — normal for external PDFs
+        }
+      }, 5000);
+    }
+  });
+
+  function goBack() {
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get('source');
+    if (document.referrer && document.referrer !== window.location.href) {
+      history.back();
+    } else {
+      window.location.href = source === 'sba' ? 'sba-library.html' : 'past-papers.html';
+    }
+  }
+
+  function showBlocked() {
+    document.getElementById('viewerFrame').style.display = 'none';
+    document.getElementById('viewerBlocked').style.display = 'flex';
+  }
+
+  // Expose functions to global scope for onclick handlers
+  window.goBack = goBack;
+  window.showBlocked = showBlocked;
+</script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

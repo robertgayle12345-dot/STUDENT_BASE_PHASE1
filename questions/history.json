@@ -1,0 +1,56 @@
+{
+  "subject": "History",
+  "topic": "Caribbean and World History",
+  "questions": [
+    {
+      "question": "When did Columbus first arrive in the Caribbean?",
+      "options": ["1492", "1498", "1502", "1510"],
+      "answer": "1492"
+    },
+    {
+      "question": "What was the system of forced labor in the Caribbean called?",
+      "options": ["Feudalism", "Slavery", "Indentureship", "Apprenticeship"],
+      "answer": "Slavery"
+    },
+    {
+      "question": "In what year did slavery end in the British Caribbean?",
+      "options": ["1834", "1807", "1865", "1900"],
+      "answer": "1834"
+    },
+    {
+      "question": "Who led the Haitian Revolution?",
+      "options": ["Simon Bolivar", "Toussaint Louverture", "Jose de San Martin", "Marcus Garvey"],
+      "answer": "Toussaint Louverture"
+    },
+    {
+      "question": "What was the name of the movement for Black Power in the 1960s/70s?",
+      "options": ["Pan-Africanism", "Black Power Movement", "Negritude", "Rastafarianism"],
+      "answer": "Black Power Movement"
+    },
+    {
+      "question": "Who discovered the Caribbean islands?",
+      "options": ["Vasco da Gama", "Christopher Columbus", "Amerigo Vespucci", "Ferdinand Magellan"],
+      "answer": "Christopher Columbus"
+    },
+    {
+      "question": "What was the indentureship system?",
+      "options": ["Forced labor for life", "Contract labor for a fixed period", "Owning land", "Trading goods"],
+      "answer": "Contract labor for a fixed period"
+    },
+    {
+      "question": "When did the Caribbean islands gain independence from Britain?",
+      "options": ["1950s-1980s", "1900-1920", "1940-1950", "1990-2000"],
+      "answer": "1950s-1980s"
+    },
+    {
+      "question": "What is the Haitian Revolution known for?",
+      "options": ["First successful slave revolt", "First Caribbean war", "First independence movement", "First republic"],
+      "answer": "First successful slave revolt"
+    },
+    {
+      "question": "Who was Marcus Garvey?",
+      "options": ["A politician", "A musician", "A Pan-Africanist leader", "A plantation owner"],
+      "answer": "A Pan-Africanist leader"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "subject": "Chemistry",
+  "topic": "Chemical Science",
+  "questions": [
+    {
+      "question": "What is the atomic number of Carbon?",
+      "options": ["4", "6", "8", "12"],
+      "answer": "6"
+    },
+    {
+      "question": "What type of bond involves sharing electrons?",
+      "options": ["Ionic", "Covalent", "Metallic", "Hydrogen"],
+      "answer": "Covalent"
+    },
+    {
+      "question": "What is the pH of neutral water?",
+      "options": ["0", "7", "10", "14"],
+      "answer": "7"
+    },
+    {
+      "question": "What gas is released when an acid reacts with a metal?",
+      "options": ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+      "answer": "Hydrogen"
+    },
+    {
+      "question": "What is the chemical formula for water?",
+      "options": ["H2O", "CO2", "NaCl", "O2"],
+      "answer": "H2O"
+    },
+    {
+      "question": "What is the symbol for Sodium?",
+      "options": ["So", "Sd", "Na", "S"],
+      "answer": "Na"
+    },
+    {
+      "question": "What is a catalyst?",
+      "options": ["A type of acid", "A substance that speeds up a reaction", "A type of salt", "A radioactive element"],
+      "answer": "A substance that speeds up a reaction"
+    },
+    {
+      "question": "What is the periodic table's group 1 called?",
+      "options": ["Halogens", "Noble gases", "Alkali metals", "Transition metals"],
+      "answer": "Alkali metals"
+    },
+    {
+      "question": "What type of bond involves transfer of electrons?",
+      "options": ["Covalent", "Ionic", "Metallic", "Hydrogen"],
+      "answer": "Ionic"
+    },
+    {
+      "question": "What is the chemical formula for table salt?",
+      "options": ["NaO", "NaCl", "KCl", "CaCl2"],
+      "answer": "NaCl"
+    }
+  ]
+}

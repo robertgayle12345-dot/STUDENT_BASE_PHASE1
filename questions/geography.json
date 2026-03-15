@@ -1,0 +1,56 @@
+{
+  "subject": "Geography",
+  "topic": "Physical and Human Geography",
+  "questions": [
+    {
+      "question": "What is the longest river in the Caribbean?",
+      "options": ["Orinoco", "Amazon", "Magdalena", "Rio Grande"],
+      "answer": "Orinoco"
+    },
+    {
+      "question": "What type of climate does the Caribbean have?",
+      "options": ["Temperate", "Tropical", "Arid", "Continental"],
+      "answer": "Tropical"
+    },
+    {
+      "question": "What is a hurricane?",
+      "options": ["Earthquake", "Tropical cyclone", "Volcanic eruption", "Tsunami"],
+      "answer": "Tropical cyclone"
+    },
+    {
+      "question": "What is the largest island in the Caribbean?",
+      "options": ["Jamaica", "Cuba", "Hispaniola", "Puerto Rico"],
+      "answer": "Cuba"
+    },
+    {
+      "question": "What are coral reefs made of?",
+      "options": ["Rock", "Sand", "Calcium carbonate", "Volcanic material"],
+      "answer": "Calcium carbonate"
+    },
+    {
+      "question": "What is the tallest mountain in the Caribbean?",
+      "options": ["Blue Mountain Peak", "Pico Duarte", "Mount Saint Catherine", "La Soufrière"],
+      "answer": "Pico Duarte"
+    },
+    {
+      "question": "What is deforestation?",
+      "options": ["Planting trees", "Cutting down trees", "Protecting forests", "Rainfall pattern"],
+      "answer": "Cutting down trees"
+    },
+    {
+      "question": "What type of vegetation is common in the Caribbean?",
+      "options": ["Desert", "Tundra", "Rainforest", "Taiga"],
+      "answer": "Rainforest"
+    },
+    {
+      "question": "What causes soil erosion?",
+      "options": ["Water and wind", "Earthquakes", "Volcanoes", "Tsunamis"],
+      "answer": "Water and wind"
+    },
+    {
+      "question": "What is the Great Barrier Reef famous for?",
+      "options": ["It's in the Caribbean", "Largest coral reef system", "Volcanic activity", "Shipwrecks"],
+      "answer": "Largest coral reef system"
+    }
+  ]
+}

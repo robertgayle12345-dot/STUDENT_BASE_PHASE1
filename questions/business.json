@@ -1,0 +1,56 @@
+{
+  "subject": "Principles of Business",
+  "topic": "Business Studies",
+  "questions": [
+    {
+      "question": "What is the primary function of a business?",
+      "options": ["To make profits", "To provide employment", "To serve customers", "To pay taxes"],
+      "answer": "To make profits"
+    },
+    {
+      "question": "What is the law of supply and demand?",
+      "options": ["Prices go up when supply increases", "Prices go down when demand increases", "Prices go up when demand exceeds supply", "Prices are always stable"],
+      "answer": "Prices go up when demand exceeds supply"
+    },
+    {
+      "question": "What is a sole trader?",
+      "options": ["A company with many owners", "A business owned by one person", "A government business", "A non-profit organization"],
+      "answer": "A business owned by one person"
+    },
+    {
+      "question": "What is marketing?",
+      "options": ["Selling products", "Promoting products", "Producing goods", "Managing finances"],
+      "answer": "Promoting products"
+    },
+    {
+      "question": "What is the purpose of an audit?",
+      "options": ["To make profits", "To examine financial records", "To hire employees", "To advertise products"],
+      "answer": "To examine financial records"
+    },
+    {
+      "question": "What is a partnership?",
+      "options": ["A single owner business", "Two or more owners", "A corporation", "A government entity"],
+      "answer": "Two or more owners"
+    },
+    {
+      "question": "What is inflation?",
+      "options": ["Decrease in prices", "Increase in prices", "Stable prices", "No prices"],
+      "answer": "Increase in prices"
+    },
+    {
+      "question": "What is entrepreneurship?",
+      "options": ["Working for government", "Starting and running a business", "Investing in stocks", "Working for a charity"],
+      "answer": "Starting and running a business"
+    },
+    {
+      "question": "What is competition in business?",
+      "options": ["Working together", "Rivalry between businesses", "Government regulation", "Price fixing"],
+      "answer": "Rivalry between businesses"
+    },
+    {
+      "question": "What is customer service?",
+      "options": ["Making products", "Assisting customers", "Hiring employees", "Paying taxes"],
+      "answer": "Assisting customers"
+    }
+  ]
+}

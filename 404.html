@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <title>Page Not Found · StudentBase</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .not-found {
+      min-height: 70vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .not-found-code {
+      font-size: 6rem; font-weight: 800;
+      color: var(--primary); line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .not-found-code span { color: var(--accent-orange); }
+    .not-found h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .not-found p { color: var(--gray); margin-bottom: 1.5rem; }
+    .not-found-actions { display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; }
+  </style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><div class="not-found">
+    <div class="not-found-code">4<span>0</span>4</div>
+    <h2>Page Not Found</h2>
+    <p>The page you're looking for doesn't exist or has been moved.</p>
+    <div class="not-found-actions">
+      <a href="index.html" class="active" class="btn btn-primary">
+        <i class="fas fa-home"></i> Go Home
+      </a>
+      <a href="practice.html" class="btn btn-outline">
+        <i class="fas fa-brain"></i> Start Practicing
+      </a>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script type="module" src="scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

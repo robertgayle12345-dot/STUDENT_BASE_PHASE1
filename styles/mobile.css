@@ -1,0 +1,237 @@
+@media (max-width: 900px) {
+
+  /* ── FIX 1: Slide-in hamburger nav drawer from LEFT ── */
+
+  header {
+    height: 64px !important;
+    position: fixed !important;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    overflow: visible !important;
+  }
+
+  .header-container {
+    height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 16px !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  /* Hamburger on the LEFT, fully visible */
+  .hamburger {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0 !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 6px !important;
+    margin-right: 12px !important;
+    z-index: 1100 !important;
+    order: -1 !important;  /* forces it first even if HTML order differs */
+  }
+
+  .hamburger .bar {
+    display: block !important;
+    width: 22px !important;
+    height: 2px !important;
+    background: #ffffff !important;
+    border-radius: 2px !important;
+    transition: transform 0.3s ease, opacity 0.3s ease !important;
+  }
+
+  .hamburger.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg) !important;
+  }
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0 !important;
+    transform: scaleX(0) !important;
+  }
+  .hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg) !important;
+  }
+
+  /* Logo centered / fills remaining space */
+  .logo {
+    flex: 1 !important;
+    margin: 0 !important;
+  }
+
+  /* Account button stays right */
+  .account-btn {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Nav drawer slides from LEFT now */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+  }
+  .nav-overlay.open { display: block; }
+
+  .navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 280px !important;
+    height: 100vh !important;
+    background: #002244 !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    z-index: 999 !important;
+    overflow-y: auto !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.32s cubic-bezier(0.4,0,0.2,1) !important;
+    display: flex !important;
+    box-shadow: 8px 0 32px rgba(0,0,0,0.35) !important;
+  }
+
+  .navbar.open {
+    transform: translateX(0) !important;
+  }
+
+  .navbar::before {
+    content: '';
+    display: block;
+    height: 64px;
+    background: #001a33;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .nav-menu {
+    flex-direction: column !important;
+    padding: 0.5rem 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+  }
+
+  .nav-menu li { width: 100%; }
+
+  .nav-menu li a {
+    display: flex !important;
+    padding: 0.85rem 1.5rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: rgba(255,255,255,0.88) !important;
+    border-left: 3px solid transparent !important;
+    text-decoration: none !important;
+  }
+
+  .nav-menu li a:hover {
+    color: #fff !important;
+    background: rgba(255,255,255,0.07) !important;
+    border-left-color: #ff6600 !important;
+  }
+
+  .nav-dropdown-menu {
+    display: none;
+    background: rgba(0,0,0,0.2) !important;
+    list-style: none;
+    padding: 0 !important;
+  }
+  .nav-dropdown.open .nav-dropdown-menu { display: block !important; }
+
+  .nav-dropdown-menu li a {
+    padding: 0.7rem 1.5rem 0.7rem 2.5rem !important;
+    font-size: 0.85rem !important;
+    color: rgba(255,255,255,0.65) !important;
+    border-left: none !important;
+  }
+
+  /* ── FIX 2: Tutor chat input box on mobile (nuclear option) ── */
+  .tutor-layout {
+    position: fixed !important;
+    top: 64px !important;
+    left: 0 !important; right: 0 !important; bottom: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .tutor-sidebar { display: none !important; }
+
+  .tutor-main {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+  }
+
+  .tutor-panel {
+    display: none !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .tutor-panel.active {
+    display: flex !important;
+  }
+
+  .chat-messages {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important; right: 0 !important;
+    bottom: 120px !important;  /* leave space for input */
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 1rem !important;
+  }
+
+  .chat-input-bar {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important; right: 0 !important;
+    height: auto !important;
+    min-height: 60px !important;
+    padding: 0.75rem !important;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+    background: #f8fafc !important;
+    border-top: 2px solid #e2e8f0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 20 !important;
+    box-sizing: border-box !important;
+  }
+
+  .chat-input-inner {
+    display: flex !important;
+    align-items: flex-end !important;
+    width: 100% !important;
+  }
+
+  .chat-input {
+    font-size: 16px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .mobile-tab-bar {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    z-index: 10 !important;
+  }
+}
+

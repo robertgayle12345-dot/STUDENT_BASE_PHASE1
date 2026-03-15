@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourite Quizzes · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle" class="active" class="active">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><section class="page-header">
+    <div class="container">
+      <h1>♥ Favourite Quizzes</h1>
+      <p>Quizzes you saved from the community</p>
+    </div>
+  </section>
+
+  <section style="padding:2rem 0;">
+    <div class="container" style="max-width:600px;">
+      <button onclick="history.back()" style="
+        background:none;border:none;color:#003366;
+        font-size:0.88rem;font-weight:700;cursor:pointer;
+        font-family:'Inter',sans-serif;
+        display:flex;align-items:center;gap:0.4rem;
+        margin-bottom:1.5rem;padding:0;
+      "><i class="fas fa-arrow-left"></i> Back</button>
+
+      <div id="favouritesList" style="display:flex;flex-direction:column;gap:1rem;"></div>
+    </div>
+  </section>
+
+  <script type="module">
+  import { supabase } from './scripts/supabase.js';
+  import { requireAuth } from './scripts/auth.js';
+  import { updateAccountBtn } from './scripts/auth.js';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await updateAccountBtn();
+    const user = await requireAuth();
+    if (!user) return;
+
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('favorite_quizzes')
+      .eq('id', user.id)
+      .single();
+
+    const favIds = profile?.favorite_quizzes || [];
+    const container = document.getElementById('favouritesList');
+
+    if (favIds.length === 0) {
+      container.innerHTML = `
+        <div style="text-align:center;padding:3rem 1rem;color:#94a3b8;">
+          <i class="fas fa-heart" style="font-size:2.5rem;opacity:0.3;display:block;margin-bottom:0.75rem;"></i>
+          <p style="font-size:0.95rem;">No favourites yet.</p>
+          <a href="community.html" style="color:#003366;font-weight:700;font-size:0.88rem;">Browse Community Quizzes</a>
+        </div>`;
+      return;
+    }
+
+    const { data: quizzes } = await supabase
+      .from('quizzes')
+      .select('*')
+      .in('id', favIds);
+
+    if (!quizzes || quizzes.length === 0) {
+      container.innerHTML = '<p style="color:#94a3b8;text-align:center;">No quizzes found.</p>';
+      return;
+    }
+
+    container.innerHTML = quizzes.map(q => `
+      <div style="
+        background:#fff;border-radius:16px;
+        padding:1.25rem;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06);
+        border:2px solid transparent;
+        transition:border-color 0.2s;
+      "
+      onmouseover="this.style.borderColor='#ff6600'"
+      onmouseout="this.style.borderColor='transparent'">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">
+          <div style="flex:1;">
+            <div style="font-size:0.95rem;font-weight:800;color:#0f172a;">${q.title}</div>
+            <div style="font-size:0.75rem;color:#94a3b8;margin:0.2rem 0;">
+              ${q.subject} · ${q.questions?.length || 0} questions · by ${q.created_by_name || 'Unknown'}
+            </div>
+            ${q.bio ? `<div style="font-size:0.8rem;color:#64748b;font-style:italic;margin-top:0.35rem;">${q.bio}</div>` : ''}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end;">
+            <button onclick="window.location.href='practice/quiz.html?custom=${q.id}'" style="
+              padding:0.45rem 1rem;background:#003366;color:#fff;
+              border:none;border-radius:50px;font-size:0.8rem;
+              font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+              white-space:nowrap;
+            ">Play</button>
+            <button onclick="removeFavourite('${q.id}', this)" style="
+              padding:0.35rem 0.85rem;background:none;
+              border:1.5px solid #fca5a5;color:#ef4444;
+              border-radius:50px;font-size:0.75rem;
+              font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+              white-space:nowrap;
+            ">Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    async function removeFavourite(quizId, btn) {
+      const { data: prof } = await supabase
+        .from('profiles')
+        .select('favorite_quizzes')
+        .eq('id', user.id)
+        .single();
+
+      let favs = (prof?.favorite_quizzes || []).filter(id => id !== quizId);
+
+      await supabase
+        .from('profiles')
+        .update({ favorite_quizzes: favs })
+        .eq('id', user.id);
+
+      btn.closest('div[style]').remove();
+
+      if (document.getElementById('favouritesList').children.length === 0) {
+        document.getElementById('favouritesList').innerHTML =
+          '<p style="text-align:center;color:#94a3b8;">No favourites left.</p>';
+      }
+    }
+    window.removeFavourite = removeFavourite;
+  });
+  </script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

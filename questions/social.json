@@ -1,0 +1,56 @@
+{
+  "subject": "Social Studies",
+  "topic": "Caribbean Society",
+  "questions": [
+    {
+      "question": "What is the capital of Jamaica?",
+      "options": ["Kingston", "Port of Spain", "Bridgetown", "Havana"],
+      "answer": "Kingston"
+    },
+    {
+      "question": "Who was the first Prime Minister of Trinidad and Tobago?",
+      "options": ["Eric Williams", "George Chambers", "A. N. R. Robinson", "Kamla Persad-Bissessar"],
+      "answer": "Eric Williams"
+    },
+    {
+      "question": "In what year was CARICOM established?",
+      "options": ["1973", "1960", "1985", "1990"],
+      "answer": "1973"
+    },
+    {
+      "question": "What is the main export of Caribbean islands?",
+      "options": ["Oil", "Bananas", "Sugar cane", "Coffee"],
+      "answer": "Sugar cane"
+    },
+    {
+      "question": "What is the Caribbean Community (CARICOM) primarily focused on?",
+      "options": ["Military", "Economic integration", "Religious unity", "Sports"],
+      "answer": "Economic integration"
+    },
+    {
+      "question": "What is the capital of Barbados?",
+      "options": ["Kingston", "Port of Spain", "Bridgetown", "Castries"],
+      "answer": "Bridgetown"
+    },
+    {
+      "question": "What does CARICOM stand for?",
+      "options": ["Caribbean Regional Economic Cooperation", "Caribbean Community", "Central American Republic Initiative", "Caribbean Regional Economic Commission"],
+      "answer": "Caribbean Community"
+    },
+    {
+      "question": "What type of government does most Caribbean countries have?",
+      "options": ["Monarchy", "Republic", "Dictatorship", "Communist"],
+      "answer": "Republic"
+    },
+    {
+      "question": "What is the main religion in the Caribbean?",
+      "options": ["Islam", "Hinduism", "Christianity", "Judaism"],
+      "answer": "Christianity"
+    },
+    {
+      "question": "Which Caribbean island is known as the 'Land of Six Rivers'?",
+      "options": ["Jamaica", "Barbados", "Trinidad", "Dominica"],
+      "answer": "Dominica"
+    }
+  ]
+}

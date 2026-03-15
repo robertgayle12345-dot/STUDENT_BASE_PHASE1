@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload SBA · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: var(--gradient-light); color: var(--dark); min-height: 100vh; }
+    .qb-field { margin-bottom: 1.1rem; }
+    .qb-field label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); margin-bottom: 0.4rem; }
+    .qb-field input, .qb-field select, .qb-field textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 0.92rem; font-family: 'Inter', sans-serif; color: var(--dark); outline: none; transition: border-color 0.2s; }
+    .qb-field input:focus, .qb-field select:focus, .qb-field textarea:focus { border-color: var(--primary); }
+    .qb-save-btn { flex: 1; padding: 0.75rem; background: var(--primary); border: none; border-radius: var(--border-radius-full); font-size: 0.9rem; font-weight: 700; color: var(--white); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 0.5rem; }
+    .qb-save-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .quiz-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--light-gray); }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-item-name { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .quiz-item-meta { font-size: 0.75rem; color: var(--gray); margin-top: 0.1rem; }
+    .quiz-item-actions { display: flex; gap: 0.5rem; }
+    .quiz-item-btn { padding: 0.35rem 0.75rem; border-radius: var(--border-radius-full); font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .settings-card { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(10px); background: #0f172a; color: white; padding: 0.75rem 1.5rem; border-radius: 50px; font-size: 0.9rem; opacity: 0; transition: all 0.3s ease; z-index: 500; font-family: 'Inter', sans-serif; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>  <header>
+    <div class="header-container">
+      <div class="hamburger" aria-label="Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <a href="index.html"><div class="logo"><img src="images/logo1.png" alt="SB"><span class="logo-name">StudentBase</span></div></a>
+      <nav class="navbar">
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="practice.html">Practice</a></li>
+          <li><a href="past-papers.html">Past Papers</a></li>
+          <li><a href="sba-library.html">SBA Library</a></li>
+          <li class="nav-dropdown">
+            <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.65rem;"></i></a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="community.html">All Community</a></li>
+              <li><a href="community.html#quizzes">Quizzes</a></li>
+              <li><a href="community.html#papers">Past Papers</a></li>
+              <li><a href="community.html#sbas">SBAs</a></li>
+            </ul>
+          </li>
+          <li><a href="tutor.html">AI Tutor</a></li>
+        </ul>
+      </nav>
+      <div id="accountBtn" class="account-btn"></div>
+  </header><section style="padding: 2rem 0;">
+    <div class="container" style="max-width:700px;">
+      <a href="dashboard.html" style="color:var(--gray);font-size:0.9rem;display:inline-flex;align-items:center;gap:0.4rem;margin-bottom:1.5rem;"><i class="fas fa-arrow-left"></i> Back to Profile</a>
+      <div class="settings-card">
+        <div style="padding:1.5rem;border-bottom:1px solid var(--light-gray);">
+          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:0.25rem;">Upload SBA</h2>
+          <p style="color:var(--gray);font-size:0.88rem;">Add to the SBA library.</p>
+        </div>
+        <div style="padding:1.5rem;">
+          <div class="qb-field">
+            <label>Subject</label>
+            <select id="sbaSubject">
+              <option value="">Select subject</option>
+            </select>
+          </div>
+          <div class="qb-field">
+            <label>SBA Type</label>
+            <select id="sbaType">
+              <option value="">Select Type</option>
+              <option value="sample">Sample SBA</option>
+              <option value="guide">Guide</option>
+              <option value="template">Template</option>
+              <option value="project">Project</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="qb-field">
+            <label>Description (optional)</label>
+            <textarea id="sbaDesc" rows="2" placeholder="e.g. Biology SBA on osmosis..."></textarea>
+          </div>
+          <div class="qb-field">
+            <label>Upload PDF</label>
+            <input type="file" id="sbaFile" accept=".pdf">
+          </div>
+          <button class="qb-save-btn" onclick="uploadSba()">Upload SBA</button>
+        </div>
+      </div>
+      <div class="settings-card" style="margin-top:1.5rem;">
+        <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--light-gray);"><h3 style="font-size:1rem;font-weight:800;">My Uploaded SBAs</h3></div>
+        <div id="mySbasList" style="padding:1rem 1.5rem;"></div>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="toast"></div>
+  <script>
+    const raw = sessionStorage.getItem('sb_logged_in_user');
+    if (!raw) window.location.href = 'login.html';
+    const currentUser = JSON.parse(raw);
+    const accountBtn = document.getElementById('accountBtn');
+    if (accountBtn) { accountBtn.innerHTML = '<a href="dashboard.html" style="display:flex;align-items:center;gap:0.4rem;color:inherit;text-decoration:none;"><i class="fas fa-user-circle"></i> ' + currentUser.name.split(' ')[0] + '</a>'; }
+    
+    function uploadSba() {
+      const subject = document.getElementById('sbaSubject').value;
+      const type = document.getElementById('sbaType').value;
+      const desc = document.getElementById('sbaDesc').value.trim();
+      const file = document.getElementById('sbaFile').files[0];
+      if (!subject) { showToast('Select a subject'); return; }
+      if (!type) { showToast('Select an SBA type'); return; }
+      if (!file) { showToast('Select a PDF file'); return; }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const sba = { id: Date.now(), subject, type, desc, fileName: file.name, fileData: e.target.result, uploadedBy: currentUser.id, uploadedByName: currentUser.name, uploadedAt: new Date().toLocaleDateString() };
+        const existing = JSON.parse(localStorage.getItem('sb_user_sbas') || '[]'); existing.push(sba); localStorage.setItem('sb_user_sbas', JSON.stringify(existing));
+        showToast('SBA uploaded!');
+        document.getElementById('sbaSubject').value = ''; document.getElementById('sbaType').value = ''; document.getElementById('sbaDesc').value = ''; document.getElementById('sbaFile').value = ''; renderMySbas();
+      };
+      reader.readAsDataURL(file);
+    }
+    
+    function deleteMySba(id) { const existing = JSON.parse(localStorage.getItem('sb_user_sbas') || '[]'); localStorage.setItem('sb_user_sbas', JSON.stringify(existing.filter(s => s.id !== id))); renderMySbas(); showToast('SBA deleted'); }
+    
+    function renderMySbas() {
+      const all = JSON.parse(localStorage.getItem('sb_user_sbas') || '[]');
+      const mine = all.filter(s => s.uploadedBy === currentUser.id);
+      const el = document.getElementById('mySbasList');
+      if (!mine.length) { el.innerHTML = '<p style="color:var(--gray);font-size:0.88rem;">No SBAs uploaded yet.</p>'; return; }
+      el.innerHTML = mine.map(s => '<div class="quiz-item"><div><div class="quiz-item-name">' + s.subject + ' · ' + s.type + '</div><div class="quiz-item-meta">' + s.fileName + ' · ' + s.uploadedAt + '</div></div><div class="quiz-item-actions"><button class="quiz-item-btn" style="background:var(--primary);color:#fff;" onclick="window.open(\'' + s.fileData + '\')">View</button><button class="quiz-item-btn" style="background:#fef2f2;color:#ef4444;" onclick="deleteMySba(' + s.id + ')">Delete</button></div></div>').join('');
+    }
+    
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+    
+    // Populate subject dropdown dynamically
+    function populateSubjectDropdown() {
+      const subjects = JSON.parse(localStorage.getItem('sb_subjects') || '[]');
+      const options = '<option value="">Select subject</option>' + subjects.map(s => '<option value="' + s.id + '">' + s.name + '</option>').join('');
+      document.getElementById('sbaSubject').innerHTML = options;
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => { populateSubjectDropdown(); renderMySbas(); });
+  </script>
+</body>
+</html>
+

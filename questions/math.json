@@ -1,0 +1,56 @@
+{
+  "subject": "Mathematics",
+  "topic": "General Math",
+  "questions": [
+    {
+      "question": "Solve for x: 2x + 5 = 15",
+      "options": ["5", "10", "7.5", "4"],
+      "answer": "5"
+    },
+    {
+      "question": "What is the square root of 144?",
+      "options": ["11", "12", "13", "14"],
+      "answer": "12"
+    },
+    {
+      "question": "Find the area of a rectangle with length 8 and width 5.",
+      "options": ["40", "26", "13", "80"],
+      "answer": "40"
+    },
+    {
+      "question": "What is 15% of 200?",
+      "options": ["25", "30", "35", "40"],
+      "answer": "30"
+    },
+    {
+      "question": "Simplify: 3(x + 4) - 2(x - 1)",
+      "options": ["x + 14", "5x + 10", "x + 10", "5x + 14"],
+      "answer": "x + 14"
+    },
+    {
+      "question": "What is the perimeter of a square with side length 9?",
+      "options": ["36", "81", "18", "72"],
+      "answer": "36"
+    },
+    {
+      "question": "Solve: 3x - 7 = 2x + 5",
+      "options": ["12", "-12", "2", "7"],
+      "answer": "12"
+    },
+    {
+      "question": "What is the value of 2³?",
+      "options": ["6", "8", "9", "12"],
+      "answer": "8"
+    },
+    {
+      "question": "Find the missing number: 2, 4, 8, 16, ?",
+      "options": ["24", "32", "20", "28"],
+      "answer": "32"
+    },
+    {
+      "question": "What is 25% of 80?",
+      "options": ["15", "20", "25", "30"],
+      "answer": "20"
+    }
+  ]
+}

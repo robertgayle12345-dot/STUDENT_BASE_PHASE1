@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile · StudentBase</title>
+  <!-- Google Fonts - Inter only -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Site Styles -->
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    /* Mobile scroll fix */
+    html, body {
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Dashboard-specific styles using site CSS variables */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gradient-light);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+
+    /* ===== PROFILE SECTION ===== */
+    .profile-section {
+      background: #fff;
+      padding: 1.5rem 1.25rem 1.25rem;
+      border-bottom: 1px solid #e8eaf0;
+    }
+
+    .profile-top-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Avatar with gradient ring (Instagram stories style) */
+    .avatar-ring {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #003366, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Inline stats to the right of avatar */
+    .stats-inline {
+      display: flex;
+      gap: 1.5rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .profile-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-bio {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Full-width grey Edit Profile button */
+    .edit-btn {
+      width: 100%;
+      padding: 0.55rem 1rem;
+      background: #f1f3f8;
+      border: 1px solid #dde1ea;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+    }
+
+    .edit-btn:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    /* ===== SUBJECTS SECTION ===== */
+    .subjects-section {
+      padding: 1.25rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
+    .section-action {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #003366;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .section-action:hover {
+      color: #0ea5e9;
+    }
+
+    /* Subject grid - 3 columns always */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    /* Subject cards with gradient backgrounds */
+    .subject-card {
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: transform 0.18s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .subject-card i {
+      font-size: 1.35rem;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .subject-card span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+    }
+
+    /* Empty state with dashed border and plus icon */
+    .subject-empty {
+      border-radius: 14px;
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      border: 2px dashed #cbd5e1;
+      background: transparent;
+      transition: all 0.18s;
+    }
+
+    .subject-empty:hover {
+      border-color: #003366;
+      background: rgba(0, 51, 102, 0.03);
+    }
+
+    .subject-empty i {
+      font-size: 1.35rem;
+      color: #94a3b8;
+    }
+
+    .subject-empty span {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* ===== SETTINGS DRAWER ===== */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 200;
+    }
+
+    .drawer-overlay.open {
+      display: block;
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 85vw);
+      height: 100%;
+      background: #fff;
+      z-index: 201;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .settings-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem;
+      border-bottom: 1px solid #e8eaf0;
+    }
+
+    .drawer-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f3f8;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .drawer-close:hover {
+      background: #e2e8f0;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.75rem 0;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      transition: background 0.15s;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+    }
+
+    .drawer-item:hover {
+      background: #f8fafc;
+    }
+
+    /* Icon box on left of drawer items */
+    .di-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f1f3f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    .drawer-item.danger {
+      color: #ef4444;
+    }
+
+    .drawer-item.danger .di-icon {
+      background: #fef2f2;
+      color: #ef4444;
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: #f1f3f8;
+      margin: 0.5rem 1.25rem;
+    }
+
+    /* Change password section inside drawer */
+    .pw-section {
+      display: none;
+      padding: 0.75rem 1.25rem 1rem;
+      border-top: 1px solid #f1f3f8;
+    }
+
+    .pw-section h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .pw-input:focus {
+      border-color: #003366;
+    }
+
+    .pw-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .pw-cancel {
+      flex: 1;
+      padding: 0.65rem;
+      background: #f1f3f8;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .pw-cancel:hover {
+      background: #e2e8f0;
+    }
+
+    .pw-save {
+      flex: 1;
+      padding: 0.65rem;
+      background: #003366;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .pw-save:hover {
+      background: #0ea5e9;
+    }
+
+    /* ===== EDIT PROFILE MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 400;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      border-radius: 20px 20px 0 0;
+      overflow-y: auto;
+      animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e8eaf0;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .modal-topbar h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-cancel-btn {
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      color: #64748b;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .modal-cancel-btn:hover {
+      color: #0f172a;
+    }
+
+    .modal-save-btn {
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #003366;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .modal-save-btn:hover {
+      color: #0ea5e9;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    /* Avatar upload area in modal */
+    .avatar-upload-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .change-photo-btn {
+      background: none;
+      border: none;
+      color: #003366;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .change-photo-btn:hover {
+      color: #0ea5e9;
+    }
+
+    /* Form fields in modal */
+    .field-group {
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #e8eaf0;
+      padding-bottom: 1rem;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: transparent;
+      resize: none;
+    }
+
+    .username-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .username-at {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .bio-count {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: right;
+      margin-top: 0.25rem;
+    }
+
+    /* Subject picker inside modal */
+    .subjects-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .subjects-section-sub {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+
+    .subject-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .picker-cell {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      border-radius: 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .picker-cell i {
+      font-size: 1.3rem;
+      color: #94a3b8;
+    }
+
+    .picker-cell span {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .picker-cell.selected {
+      background: rgba(0, 51, 102, 0.08);
+      border-color: #003366;
+    }
+
+    .picker-cell.selected i {
+      color: #003366;
+    }
+
+    .picker-cell.selected span {
+      color: #003366;
+    }
+
+    .picker-cell:hover:not(.selected) {
+      background: #f1f3f8;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #0f172a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 500;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .profile-top-row {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .stats-inline {
+        width: 100%;
+        justify-content: space-around;
+      }
+
+      .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+    }
+
+    /* ===== PROFILE CARD (NEW STYLES) ===== */
+    .profile-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .profile-card:hover {
+      border-color: var(--accent-orange);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Settings gear */
+    .prof-settings-btn {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--light);
+      border: none;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--gray);
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .prof-settings-btn:hover {
+      background: var(--accent-orange);
+      color: var(--white);
+    }
+
+    /* Top row: avatar + info side by side */
+    .prof-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    /* Avatar - small */
+    .prof-avatar {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--white);
+      border: 3px solid var(--accent-orange);
+    }
+
+    /* Info side */
+    .prof-info { flex: 1; }
+
+    .prof-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .prof-username {
+      font-size: 0.82rem;
+      color: var(--gray);
+      margin-bottom: 0.3rem;
+    }
+
+    .prof-bio {
+      font-size: 0.85rem;
+      color: var(--dark);
+      line-height: 1.4;
+      margin-bottom: 0.6rem;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+
+    /* Stats inline - compact */
+    .prof-stats {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    .prof-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .prof-stat span {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .prof-stat label {
+      font-size: 0.65rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Edit profile button - orange pill, site style */
+    .btn-edit-prof {
+      padding: 0.45rem 1.25rem;
+      background: var(--accent-orange);
+      color: var(--white);
+      border: none;
+      border-radius: var(--border-radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-edit-prof:hover {
+      background: #ff8533;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* Subjects wrapper */
+    .subjects-wrapper {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .subjects-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+    .subjects-head span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gray);
+    }
+    .subjects-head button {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Subject grid - compact 3 col */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .subject-cell {
+      padding: 0.85rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: default;
+      border: 1px solid var(--light-gray);
+    }
+    .subject-cell:hover {
+      background: var(--light);
+    }
+    .subject-cell i {
+      font-size: 1.3rem;
+    }
+    .subject-cell span {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Settings sheet - proper bottom sheet */
+    .settings-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      z-index: 300;
+      transition: transform 0.3s ease;
+      padding-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .settings-sheet.open {
+      transform: translateX(-50%) translateY(0);
+    }
+    .sheet-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 299;
+    }
+    .sheet-overlay.open {
+      display: block;
+    }
+    .sheet-option {
+      display: flex; align-items: center; gap: 0.85rem;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; border: none; background: none;
+      width: 100%; text-align: left;
+      font-family: 'Inter', sans-serif;
+      color: var(--dark); transition: background 0.15s;
+    }
+    .sheet-option:hover { background: var(--light); }
+    .sheet-option.danger { color: #ef4444; }
+    .sheet-handle {
+      width: 36px; height: 4px;
+      background: var(--light-gray);
+      border-radius: 2px;
+      margin: 0.75rem auto 1rem;
+    }
+    .change-pw-section { display: none; padding: 0 1.5rem 1rem; }
+    .change-pw-section h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--dark); }
+    .change-pw-section input {
+      width: 100%; padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--light-gray);
+      border-radius: var(--border-radius-sm);
+      font-size: 0.88rem; margin-bottom: 0.6rem;
+      font-family: 'Inter', sans-serif; outline: none;
+    }
+    .change-pw-section input:focus { border-color: var(--primary); }
+    .pw-btns { display: flex; gap: 0.6rem; }
+    .pw-cancel-btn {
+      flex: 1; padding: 0.6rem; background: var(--light);
+      border: none; border-radius: var(--border-radius-sm);
+      font-size: 0.85rem; font-weight: 600; color: var(--gray); cursor: pointer;
+    }
+    .pw-save-btn {
+      flex: 1; padding: 0.6rem; background: var(--primary);
+      border: none; border-radius: var(--border-radius-sm);
+      font-size: 0.85rem; font-weight: 600; color: var(--white); cursor: pointer;
+    }
+    .pw-save-btn:hover { background: var(--accent-orange); }
+    
+    /* Settings sheet section labels */
+    .sheet-section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gray);
+      padding: 0.75rem 1.5rem 0.25rem;
+    }
+
+    /* ===== DASHBOARD ACTIONS ===== */
+    .dashboard-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .action-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .action-card:hover {
+      border-color: var(--accent-orange);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .action-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .action-info { flex: 1; }
+    .action-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .action-sub {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 0.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+<a href="index.html" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+<li><a href="index.html" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><!-- ===== PROFILE CARD ===== -->
+  <div class="profile-card">
+    <!-- Settings gear -->
+    <button class="prof-settings-btn" onclick="openSettings()">
+      <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Row 1: Avatar + Name/Username/Stats -->
+    <div style="display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:1rem;">
+
+      <!-- Avatar -->
+      <div id="profileAvatar" style="
+        width:80px;height:80px;min-width:80px;
+        border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        font-size:1.6rem;font-weight:800;color:#fff;
+        overflow:hidden;
+      "></div>
+
+      <!-- Name + Username + Stats -->
+      <div style="flex:1;min-width:0;">
+        <div id="profileName" style="font-size:1.1rem;font-weight:800;color:var(--dark);line-height:1.2;"></div>
+        <div id="profileUsername" style="font-size:0.8rem;color:var(--gray);margin-bottom:0.65rem;"></div>
+
+        <!-- Stats row -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <span id="statSubjects" style="font-size:1rem;font-weight:800;color:var(--primary);">0</span>
+            <label style="font-size:0.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.4px;">Subjects</label>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <span id="statQuizzes" style="font-size:1rem;font-weight:800;color:var(--primary);">0</span>
+            <label style="font-size:0.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.4px;">Quizzes</label>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <span id="statPapers" style="font-size:1rem;font-weight:800;color:var(--primary);">0</span>
+            <label style="font-size:0.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.4px;">Papers</label>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <span id="statSbas" style="font-size:1rem;font-weight:800;color:var(--primary);">0</span>
+            <label style="font-size:0.6rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.4px;">SBAs</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Bio (full width, below avatar row) -->
+    <div id="profileBio" style="
+      font-size:0.85rem;color:var(--gray);line-height:1.6;
+      margin-bottom:0.85rem;
+      word-break:break-word;overflow-wrap:break-word;
+      display:none;
+    "></div>
+
+    <!-- Row 3: Edit Profile button (full width) -->
+    <button onclick="openEditModal()" style="
+      width:100%;padding:0.6rem;
+      background:var(--light);
+      border:1.5px solid var(--light-gray);
+      border-radius:10px;
+      font-size:0.88rem;font-weight:700;
+      color:var(--dark);
+      cursor:pointer;
+      font-family:'Inter',sans-serif;
+      display:flex;align-items:center;justify-content:center;gap:0.5rem;
+      transition:all 0.2s;
+    "
+    onmouseover="this.style.background='var(--light-gray)'"
+    onmouseout="this.style.background='var(--light)'">
+      <i class="fas fa-pen" style="font-size:0.8rem;"></i> Edit Profile
+    </button>
+  </div>
+
+  <!-- ===== SUBJECTS SECTION ===== -->
+  <div class="subjects-wrapper">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+      <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--gray);">My Subjects</span>
+      <button onclick="openEditModal()" style="font-size:0.8rem;font-weight:700;color:var(--accent-orange);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;">+ Edit</button>
+    </div>
+    <div id="subjectGrid" style="
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:0.6rem;
+      width:100%;
+    "></div>
+  </div>
+
+<!-- ===== DASHBOARD ACTIONS ===== -->
+  <div class="dashboard-actions" id="mainContent">
+<div class="action-card" onclick="window.location.href='create-quiz.html'">
+      <div class="action-icon" style="background:rgba(0,51,102,0.1);color:var(--primary);">
+        <i class="fas fa-pen"></i>
+      </div>
+      <div class="action-info">
+        <div class="action-title">Create a Quiz</div>
+        <div class="action-sub">Build your own practice quiz</div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--gray);font-size:0.85rem;"></i>
+    </div>
+
+    <div class="action-card" onclick="window.location.href='favourites.html'">
+      <div class="action-icon" style="background:rgba(239,68,68,0.1);color:#ef4444;">
+        <i class="fas fa-heart"></i>
+      </div>
+      <div class="action-info">
+        <div class="action-title">Favourite Quizzes</div>
+        <div class="action-sub">Quizzes you saved from community</div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--gray);font-size:0.85rem;"></i>
+    </div>
+
+    <div class="action-card" onclick="window.location.href='upload-paper.html'">
+      <div class="action-icon" style="background:rgba(255,102,0,0.1);color:var(--accent-orange);">
+        <i class="fas fa-file-upload"></i>
+      </div>
+      <div class="action-info">
+        <div class="action-title">Upload Past Paper</div>
+        <div class="action-sub">Share a past exam paper</div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--gray);font-size:0.85rem;"></i>
+    </div>
+
+    <div class="action-card" onclick="window.location.href='upload-sba.html'">
+      <div class="action-icon" style="background:rgba(50,205,50,0.1);color:#32cd32;">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div class="action-info">
+        <div class="action-title">Upload SBA</div>
+        <div class="action-sub">Add to the SBA library</div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--gray);font-size:0.85rem;"></i>
+    </div>
+  </div>
+
+  <!-- ===== PRIVACY & SECURITY SECTION ===== -->
+  <div id="privacySection" style="display:none;">
+    <button onclick="showSection('main')" style="
+      display:flex;align-items:center;gap:0.4rem;
+      background:none;border:none;color:#003366;
+      font-size:0.88rem;font-weight:700;cursor:pointer;
+      font-family:'Inter',sans-serif;padding:0;
+      margin-bottom:1.25rem;
+      -webkit-tap-highlight-color:transparent;
+    "><i class="fas fa-arrow-left"></i> Back</button>
+    <div style="background:var(--white);border-radius:var(--border-radius);box-shadow:var(--shadow-sm);padding:1.5rem;margin-bottom:1.5rem;">
+      <h2 style="font-size:1.25rem;font-weight:800;color:var(--dark);margin-bottom:1rem;">Privacy & Security</h2>
+      <p style="font-size:0.9rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;">Your privacy is important to us. StudentBase stores your personal information securely and never shares it with third parties without your consent.</p>
+      <p style="font-size:0.9rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;">You can manage your account settings, change your password, and control your privacy preferences from your profile settings.</p>
+    </div>
+  </div>
+
+  <!-- ===== HELP & SUPPORT SECTION ===== -->
+  <div id="helpSection" style="display:none;">
+    <button onclick="showSection('main')" style="
+      display:flex;align-items:center;gap:0.4rem;
+      background:none;border:none;color:#003366;
+      font-size:0.88rem;font-weight:700;cursor:pointer;
+      font-family:'Inter',sans-serif;padding:0;
+      margin-bottom:1.25rem;
+      -webkit-tap-highlight-color:transparent;
+    "><i class="fas fa-arrow-left"></i> Back</button>
+    <div style="background:var(--white);border-radius:var(--border-radius);box-shadow:var(--shadow-sm);padding:1.5rem;margin-bottom:1.5rem;">
+      <h2 style="font-size:1.25rem;font-weight:800;color:var(--dark);margin-bottom:1rem;">Help & Support</h2>
+      <p style="font-size:0.9rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;">Need help? Find answers to common questions below.</p>
+      <div style="margin-top:1rem;">
+        <p style="font-size:0.9rem;color:var(--dark);font-weight:600;margin-bottom:0.5rem;">How do I add subjects to my profile?</p>
+        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem;">Go to your Profile dashboard and click "Edit Profile". In the subject picker section, select the subjects you're studying.</p>
+        <p style="font-size:0.9rem;color:var(--dark);font-weight:600;margin-bottom:0.5rem;">How do I create a quiz?</p>
+        <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1rem;">Navigate to your dashboard and click "Create a Quiz" under the actions section.</p>
+        <p style="font-size:0.9rem;color:var(--dark);font-weight:600;margin-bottom:0.5rem;">How do I contact support?</p>
+        <p style="font-size:0.85rem;color:var(--gray);">Currently, StudentBase is a self-service platform. For questions or feedback, please reach out through our social media channels or speak with your school administrator.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT STUDENTBASE SECTION ===== -->
+  <div id="aboutSection" style="display:none;">
+    <button onclick="showSection('main')" style="
+      display:flex;align-items:center;gap:0.4rem;
+      background:none;border:none;color:#003366;
+      font-size:0.88rem;font-weight:700;cursor:pointer;
+      font-family:'Inter',sans-serif;padding:0;
+      margin-bottom:1.25rem;
+      -webkit-tap-highlight-color:transparent;
+    "><i class="fas fa-arrow-left"></i> Back</button>
+    <div style="background:var(--white);border-radius:var(--border-radius);box-shadow:var(--shadow-sm);padding:1.5rem;margin-bottom:1.5rem;">
+      <h2 style="font-size:1.25rem;font-weight:800;color:var(--dark);margin-bottom:1rem;">About StudentBase</h2>
+      <p style="font-size:0.9rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;">StudentBase is your all-in-one educational platform designed to help students excel in their studies. We provide access to past papers, SBA resources, practice quizzes, and an AI-powered tutor.</p>
+      <p style="font-size:0.9rem;color:var(--gray);line-height:1.6;margin-bottom:1rem;">Our mission is to make quality educational resources accessible to every student, helping you achieve your academic goals.</p>
+      <p style="font-size:0.85rem;color:var(--gray);">Version 1.0.0</p>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS SHEET ===== -->
+  <div class="sheet-overlay" id="sheetOverlay" onclick="closeSettings()"></div>
+  <div class="settings-sheet" id="settingsSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-section-label">Account</div>
+    <button class="sheet-option" onclick="showChangePassword()">
+      <i class="fas fa-lock"></i> Change Password
+    </button>
+    <button class="sheet-option" onclick="showChangeEmail()">
+      <i class="fas fa-envelope"></i> Change Email
+    </button>
+    <div class="change-pw-section" id="changePwSection">
+      <h3>Change Password</h3>
+      <input type="password" id="sheetCurrentPw" placeholder="Current password">
+      <input type="password" id="sheetNewPw" placeholder="New password">
+      <input type="password" id="sheetConfirmPw" placeholder="Confirm new password">
+      <div class="pw-btns">
+        <button class="pw-cancel-btn" onclick="hideChangePassword()">Cancel</button>
+        <button class="pw-save-btn" onclick="saveNewPassword()">Save</button>
+      </div>
+    </div>
+
+    <div id="changeEmailSection" style="display:none;padding:1rem 0;">
+      <div class="form-group" style="margin-bottom:0.75rem;">
+        <label style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:0.4rem;">Current Password</label>
+        <input type="password" id="emailCurrentPw" placeholder="Enter current password"
+          style="width:100%;padding:0.75rem;border:2px solid #e2e8f0;border-radius:10px;font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;box-sizing:border-box;">
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label style="font-size:0.82rem;font-weight:700;display:block;margin-bottom:0.4rem;">New Email</label>
+        <input type="email" id="newEmail" placeholder="Enter new email"
+          style="width:100%;padding:0.75rem;border:2px solid #e2e8f0;border-radius:10px;font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;box-sizing:border-box;">
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button onclick="hideChangeEmail()" style="flex:1;padding:0.65rem;background:#f1f5f9;color:#475569;border:none;border-radius:50px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Cancel</button>
+        <button onclick="saveNewEmail()" style="flex:2;padding:0.65rem;background:#003366;color:#fff;border:none;border-radius:50px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Update Email</button>
+      </div>
+    </div>
+
+<button class="sheet-option" onclick="showSection('privacy')">
+      <i class="fas fa-shield-alt"></i> Privacy & Security
+    </button>
+
+    <div class="sheet-section-label">More</div>
+    <div id="adminOption" style="display:none;">
+      <button onclick="window.location.href='admin.html'" style="
+        width:100%;padding:0.85rem;background:rgba(255,102,0,0.08);
+        color:#ff6600;border:none;border-radius:12px;
+        font-size:0.9rem;font-weight:700;cursor:pointer;
+        font-family:'Inter',sans-serif;text-align:left;
+        display:flex;align-items:center;gap:0.75rem;
+      ">
+        <i class="fas fa-shield-alt"></i> Admin Panel
+      </button>
+    </div>
+    <button class="sheet-option" onclick="showSection('help')">
+      <i class="fas fa-question-circle"></i> Help & Support
+    </button>
+    <button class="sheet-option" onclick="showSection('about')">
+      <i class="fas fa-info-circle"></i> About StudentBase
+    </button>
+
+    <button class="sheet-option danger" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Log Out
+    </button>
+  </div>
+
+  <!-- ===== EDIT PROFILE MODAL ===== -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-sheet">
+      <div class="modal-topbar">
+        <button class="modal-cancel-btn" onclick="closeEditModal()">Cancel</button>
+        <h2>Edit Profile</h2>
+        <button class="modal-save-btn" onclick="saveProfile()">Save</button>
+      </div>
+      <div class="modal-body">
+        <!-- Avatar -->
+        <div class="avatar-upload-center">
+          <div class="modal-avatar" id="modalAvatar" onclick="document.getElementById('avatarInput').click()"></div>
+          <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+          <button class="change-photo-btn" onclick="document.getElementById('avatarInput').click()">Change Photo</button>
+        </div>
+        
+        <!-- Name -->
+        <div class="field-group">
+          <label>Name</label>
+          <input type="text" id="editName" placeholder="Your name">
+        </div>
+        
+        <!-- Username -->
+        <div class="field-group">
+          <label>Username</label>
+          <div class="username-wrap">
+            <span class="username-at">@</span>
+            <input type="text" id="editUsername" placeholder="username">
+          </div>
+        </div>
+        
+        <!-- Bio -->
+        <div class="field-group">
+          <label>Bio</label>
+          <textarea id="editBio" rows="2" maxlength="150" placeholder="Tell us about yourself" oninput="updateBioCount()"></textarea>
+          <div class="bio-count"><span id="bioCount">0</span>/150</div>
+        </div>
+        
+        <!-- Subjects section -->
+        <div class="subjects-section-title">Subjects</div>
+        <div class="subjects-section-sub">Select the subjects on your profile</div>
+        <div class="subject-picker-grid" id="subjectPickerGrid"></div>
+      </div>
+      <!-- Sticky footer buttons for mobile -->
+      <div style="
+        position:sticky;bottom:0;
+        background:#fff;
+        padding:1rem;
+        border-top:1px solid #e2e8f0;
+        display:flex;gap:0.75rem;
+        margin-top:1rem;
+      ">
+        <button onclick="closeEditModal()" style="
+          flex:1;padding:0.85rem;
+          background:#f1f5f9;color:#0f172a;
+          border:none;border-radius:50px;
+          font-size:0.9rem;font-weight:700;
+          cursor:pointer;font-family:'Inter',sans-serif;
+        ">Cancel</button>
+        <button onclick="saveProfile()" style="
+          flex:2;padding:0.85rem;
+          background:#003366;color:#fff;
+          border:none;border-radius:50px;
+          font-size:0.9rem;font-weight:700;
+          cursor:pointer;font-family:'Inter',sans-serif;
+        ">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Main Script -->
+  <script type="module" src="scripts/main.js"></script>
+
+  <script type="module">
+import { supabase } from './scripts/supabase.js';
+import { requireAuth, logout as authLogout } from './scripts/auth.js';
+
+let currentUser = null;
+let pendingAvatar = null;
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', async () => {
+  currentUser = await requireAuth();
+  if (!currentUser) return;
+
+  await initializeSubjects();
+  renderProfile();
+  renderSubjectGrid();
+  await renderProfileQuizzes();
+
+  // Show admin option if admin
+  const adminOption = document.getElementById('adminOption');
+  if (adminOption) {
+    adminOption.style.display = currentUser.role === 'admin' ? 'flex' : 'none';
+  }
+});
+
+// ===== SUBJECTS =====
+async function initializeSubjects() {
+  const { data: subjects } = await supabase.from('subjects').select('*');
+  if (subjects && subjects.length > 0) {
+    localStorage.setItem('sb_subjects', JSON.stringify(subjects));
+  }
+}
+
+// ===== RENDER PROFILE =====
+function renderProfile() {
+  const avatarEl = document.getElementById('profileAvatar');
+  if (currentUser.avatar_url) {
+    avatarEl.innerHTML = `<img src="${currentUser.avatar_url}" 
+      style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"
+      onerror="this.parentElement.innerHTML='${getInitialsHTML(currentUser.name)}'">` 
+    avatarEl.style.background = 'none'
+    avatarEl.style.border = 'none'
+  } else {
+    avatarEl.innerHTML = ''
+    const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
+    const colors = ['#003366', '#0ea5e9', '#8b5cf6', '#10b981', '#f59e0b']
+    avatarEl.style.background = colors[currentUser.name.charCodeAt(0) % colors.length]
+    avatarEl.textContent = initials
+  }
+
+  document.getElementById('profileName').textContent = currentUser.name
+  document.getElementById('profileUsername').textContent = '@' + (currentUser.username || '')
+
+  const bioEl = document.getElementById('profileBio')
+  bioEl.textContent = currentUser.bio || ''
+  bioEl.style.display = currentUser.bio ? 'block' : 'none'
+
+  document.getElementById('statSubjects').textContent = (currentUser.subjects || []).length
+  loadActivityCounts()
+}
+
+function getInitialsHTML(name) {
+  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
+}
+window.getInitialsHTML = getInitialsHTML
+
+// ===== LOAD ACTIVITY COUNTS =====
+async function loadActivityCounts() {
+  const [quizzesRes, papersRes, sbasRes] = await Promise.all([
+    supabase.from('quizzes').select('id', { count: 'exact' }).eq('created_by', currentUser.id),
+    supabase.from('papers').select('id', { count: 'exact' }).eq('uploaded_by', currentUser.id),
+    supabase.from('sbas').select('id', { count: 'exact' }).eq('uploaded_by', currentUser.id)
+  ]);
+
+  document.getElementById('statQuizzes').textContent = quizzesRes.count || 0;
+  document.getElementById('statPapers').textContent = papersRes.count || 0;
+  document.getElementById('statSbas').textContent = sbasRes.count || 0;
+}
+
+// ===== RENDER SUBJECT GRID =====
+function renderSubjectGrid() {
+  const allSubjects = JSON.parse(localStorage.getItem('sb_subjects') || '[]');
+  const userSubjects = currentUser.subjects || [];
+  const grid = document.getElementById('subjectGrid');
+  const mySubjects = allSubjects.filter(s => userSubjects.includes(s.id));
+
+  if (mySubjects.length === 0) {
+    grid.innerHTML = `
+      <div onclick="openEditModal()" style="
+        grid-column:1/-1;padding:1.5rem;
+        display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+        border:2px dashed #e2e8f0;border-radius:10px;
+        cursor:pointer;color:#94a3b8;
+      ">
+        <i class="fas fa-plus" style="font-size:1.4rem;"></i>
+        <span style="font-size:0.82rem;font-weight:600;">Add subjects to your profile</span>
+      </div>`;
+    return;
+  }
+
+  const colorMap = {
+    science:     { bg: '#eef4ff', icon: '#003366' },
+    humanities:  { bg: '#f3eeff', icon: '#7c3aed' },
+    language:    { bg: '#edfff6', icon: '#059669' },
+    business:    { bg: '#fff7ed', icon: '#d97706' },
+    technical:   { bg: '#fff1f1', icon: '#dc2626' },
+    mathematics: { bg: '#eef4ff', icon: '#003366' },
+    other:       { bg: '#f1f5f9', icon: '#475569' }
+  };
+
+  grid.innerHTML = mySubjects.map(s => {
+    const c = colorMap[s.category] || colorMap.other;
+    return `
+      <div style="
+        background:${c.bg};border-radius:12px;
+        padding:0.85rem 0.4rem;
+        display:flex;flex-direction:column;
+        align-items:center;gap:0.4rem;
+        cursor:default;width:100%;box-sizing:border-box;
+      ">
+        <i class="fas ${s.icon || 'fa-book'}" style="font-size:1.3rem;color:${c.icon};"></i>
+        <span style="font-size:0.6rem;font-weight:700;color:${c.icon};text-align:center;line-height:1.2;">${s.name}</span>
+      </div>`;
+  }).join('');
+}
+
+// ===== EDIT MODAL =====
+function openEditModal() {
+  document.getElementById('editName').value = currentUser.name || '';
+  document.getElementById('editUsername').value = currentUser.username || '';
+  document.getElementById('editBio').value = currentUser.bio || '';
+  updateBioCount();
+
+  const allSubjects = JSON.parse(localStorage.getItem('sb_subjects') || '[]');
+  const userSubjects = currentUser.subjects || [];
+  const grid = document.getElementById('subjectPickerGrid');
+  grid.innerHTML = allSubjects.map(s => `
+    <div class="picker-cell ${userSubjects.includes(s.id) ? 'selected' : ''}"
+         data-key="${s.id}" onclick="togglePickerCell(this)">
+      <i class="fas ${s.icon || 'fa-book'}"></i>
+      <span>${s.name}</span>
+    </div>
+  `).join('');
+
+  renderModalAvatar();
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+  pendingAvatar = null;
+}
+
+function togglePickerCell(el) {
+  el.classList.toggle('selected');
+}
+
+function updateBioCount() {
+  const val = document.getElementById('editBio').value;
+  document.getElementById('bioCount').textContent = val.length + '/150';
+}
+
+function renderModalAvatar() {
+  const el = document.getElementById('modalAvatar');
+  const src = pendingAvatar || currentUser.avatar_url;
+  if (src) {
+    el.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    el.style.background = 'none';
+  } else {
+    const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    const colors = ['#003366', '#0ea5e9', '#8b5cf6', '#10b981', '#f59e0b'];
+    el.style.background = colors[currentUser.name.charCodeAt(0) % colors.length];
+    el.textContent = initials;
+  }
+}
+
+function handleAvatarUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    pendingAvatar = e.target.result;
+    renderModalAvatar();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== SAVE PROFILE =====
+async function saveProfile() {
+  const name     = document.getElementById('editName').value.trim();
+  const username = document.getElementById('editUsername').value.trim().toLowerCase().replace(/\s+/g, '');
+  const bio      = document.getElementById('editBio').value.slice(0, 150);
+
+  if (!name) { showToast('Name cannot be empty'); return; }
+  if (!username) { showToast('Username cannot be empty'); return; }
+
+  // Check username unique
+  const { data: existing } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('username', username)
+    .neq('id', currentUser.id)
+    .single();
+
+  if (existing) { showToast('Username already taken'); return; }
+
+  const selected = [...document.querySelectorAll('#subjectPickerGrid .picker-cell.selected')]
+    .map(el => el.dataset.key);
+
+  const updates = {
+    name,
+    username,
+    bio,
+    subjects: selected,
+    updated_at: new Date().toISOString()
+  };
+
+  // Upload avatar to Supabase Storage if pending
+  if (pendingAvatar) {
+    const blob = await fetch(pendingAvatar).then(r => r.blob())
+    const fileExt = blob.type === 'image/png' ? 'png' : 'jpg'
+    const filePath = `${currentUser.id}/${currentUser.id}.${fileExt}`
+
+    console.log('Uploading avatar to path:', filePath)
+
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('avatars')
+      .upload(filePath, blob, {
+        upsert: true,
+        contentType: blob.type
+      })
+
+    console.log('Upload result:', uploadData, uploadError)
+
+    if (!uploadError) {
+      const { data: urlData } = supabase.storage
+        .from('avatars')
+        .getPublicUrl(filePath)
+      updates.avatar_url = urlData.publicUrl + '?t=' + Date.now()
+      console.log('Avatar URL:', updates.avatar_url)
+    }
+  }
+
+  const { error } = await supabase
+    .from('profiles')
+    .update(updates)
+    .eq('id', currentUser.id);
+
+  if (error) { showToast('Error saving profile'); return; }
+
+  currentUser = { ...currentUser, ...updates };
+  sessionStorage.setItem('sb_logged_in_user', JSON.stringify(currentUser));
+
+  closeEditModal();
+  renderProfile();
+  renderSubjectGrid();
+  showToast('Profile saved');
+}
+
+// ===== MY ACTIVITY =====
+let currentActivityTab = 'quizzes';
+
+async function showActivity(tab) {
+  currentActivityTab = tab;
+
+  document.getElementById('actTabQuizzes').style.background = tab === 'quizzes' ? '#003366' : '#f8fafc';
+  document.getElementById('actTabQuizzes').style.color = tab === 'quizzes' ? '#fff' : '#94a3b8';
+  document.getElementById('actTabSbas').style.background = tab === 'sbas' ? '#003366' : '#f8fafc';
+  document.getElementById('actTabSbas').style.color = tab === 'sbas' ? '#fff' : '#94a3b8';
+
+  const container = document.getElementById('activityList');
+  container.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;">Loading...</p>';
+
+  if (tab === 'quizzes') {
+    const { data: quizzes } = await supabase
+      .from('quizzes')
+      .select('*')
+      .eq('created_by', currentUser.id)
+      .order('created_at', { ascending: false });
+
+    if (!quizzes?.length) {
+      container.innerHTML = `<p style="color:#94a3b8;font-size:0.85rem;padding:0.5rem 0;">No quizzes created yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = quizzes.map(q => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0;border-bottom:1px solid #f1f5f9;">
+        <div>
+          <div style="font-size:0.88rem;font-weight:700;color:#0f172a;">${q.title}</div>
+          <div style="font-size:0.72rem;color:#94a3b8;">${q.subject} · ${q.questions?.length || 0} questions</div>
+        </div>
+        <button onclick="window.location.href='practice/quiz.html?custom=${q.id}'" style="
+          padding:0.35rem 0.75rem;background:#003366;color:#fff;
+          border:none;border-radius:50px;font-size:0.72rem;font-weight:700;
+          cursor:pointer;font-family:'Inter',sans-serif;">Play</button>
+      </div>
+    `).join('');
+
+  } else {
+    const { data: sbas } = await supabase
+      .from('sbas')
+      .select('*')
+      .eq('uploaded_by', currentUser.id)
+      .order('created_at', { ascending: false });
+
+    if (!sbas?.length) {
+      container.innerHTML = `<p style="color:#94a3b8;font-size:0.85rem;padding:0.5rem 0;">No SBAs uploaded yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = sbas.map(s => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0;border-bottom:1px solid #f1f5f9;">
+        <div>
+          <div style="font-size:0.88rem;font-weight:700;color:#0f172a;">${s.title}</div>
+          <div style="font-size:0.72rem;color:#94a3b8;">${s.subject} · ${s.type}</div>
+        </div>
+        <button onclick="window.location.href='view-paper.html?id=${s.id}&source=sba'" style="
+          padding:0.35rem 0.75rem;background:#8b5cf6;color:#fff;
+          border:none;border-radius:50px;font-size:0.72rem;font-weight:700;
+          cursor:pointer;font-family:'Inter',sans-serif;">View</button>
+      </div>
+    `).join('');
+  }
+}
+
+// ===== MY PAPERS =====
+async function renderMyPapers() {}
+
+async function renderProfileQuizzes() {
+  const { data: quizzes } = await supabase
+    .from('quizzes')
+    .select('*')
+    .eq('created_by', currentUser.id)
+    .order('created_at', { ascending: false });
+
+  // Find the quizzes container or create it
+  let container = document.getElementById('profileQuizzesSection');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'profileQuizzesSection';
+    container.style.cssText = `
+      background:#fff;border-radius:16px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.06);
+      padding:1.25rem;margin-bottom:1.5rem;
+    `;
+
+    // Insert after subjects wrapper
+    const subjectsWrapper = document.querySelector('.subjects-wrapper');
+    if (subjectsWrapper && subjectsWrapper.parentNode) {
+      subjectsWrapper.parentNode.insertBefore(container, subjectsWrapper.nextSibling);
+    } else {
+      document.body.appendChild(container);
+    }
+  }
+
+  if (!quizzes || quizzes.length === 0) {
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+        <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;">My Quizzes</span>
+        <button onclick="window.location.href='create-quiz.html'" style="font-size:0.8rem;font-weight:700;color:#ff6600;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;">+ Create</button>
+      </div>
+      <p style="font-size:0.85rem;color:#94a3b8;text-align:center;padding:1rem 0;">No quizzes yet. <a href="create-quiz.html" style="color:#003366;font-weight:700;">Create one</a></p>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+      <span style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;">My Quizzes</span>
+      <button onclick="window.location.href='create-quiz.html'" style="font-size:0.8rem;font-weight:700;color:#ff6600;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;">+ Create</button>
+    </div>
+    ${quizzes.map(q => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0;border-bottom:1px solid #f1f5f9;">
+        <div>
+          <div style="font-size:0.88rem;font-weight:700;color:#0f172a;">${q.title}</div>
+          <div style="font-size:0.72rem;color:#94a3b8;">${q.subject} · ${q.questions?.length || 0} questions</div>
+        </div>
+        <button onclick="window.location.href='practice/quiz.html?custom=${q.id}'" style="
+          padding:0.35rem 0.85rem;background:#003366;color:#fff;
+          border:none;border-radius:50px;font-size:0.75rem;
+          font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+          Play
+        </button>
+      </div>
+    `).join('')}
+  `;
+}
+
+// ===== SETTINGS =====
+function openSettings() {
+  const adminOption = document.getElementById('adminOption');
+  if (adminOption) adminOption.style.display = currentUser.role === 'admin' ? 'flex' : 'none';
+  document.getElementById('settingsSheet').classList.add('open');
+  document.getElementById('sheetOverlay').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsSheet').classList.remove('open');
+  document.getElementById('sheetOverlay').classList.remove('open');
+  hideChangePassword();
+  hideChangeEmail();
+}
+
+function showChangePassword() {
+  document.getElementById('changePwSection').style.display = 'block';
+}
+
+function hideChangePassword() {
+  document.getElementById('changePwSection').style.display = 'none';
+  document.getElementById('sheetCurrentPw').value = '';
+  document.getElementById('sheetNewPw').value = '';
+  document.getElementById('sheetConfirmPw').value = '';
+}
+
+async function saveNewPassword() {
+  const current = document.getElementById('sheetCurrentPw').value
+  const newPw   = document.getElementById('sheetNewPw').value
+  const confirm = document.getElementById('sheetConfirmPw').value
+
+  if (!current) { showToast('Enter your current password'); return }
+  if (!newPw || newPw.length < 6) { showToast('New password must be at least 6 characters'); return }
+  if (newPw !== confirm) { showToast('Passwords do not match'); return }
+  if (current === newPw) { showToast('New password must be different from current'); return }
+
+  // Verify current password
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: currentUser.email,
+    password: current
+  })
+
+  if (signInError) { showToast('Current password is incorrect'); return }
+
+  const { error } = await supabase.auth.updateUser({ password: newPw })
+  if (error) { showToast('Error updating password'); return }
+
+  hideChangePassword()
+  showToast('Password updated successfully!')
+}
+
+async function logout() {
+  await authLogout();
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Expose functions to global scope for onclick handlers
+window.openSettings = openSettings;
+window.closeSettings = closeSettings;
+window.openEditModal = openEditModal;
+window.closeEditModal = closeEditModal;
+window.saveProfile = saveProfile;
+window.showActivity = showActivity;
+window.togglePickerCell = togglePickerCell;
+window.updateBioCount = updateBioCount;
+window.handleAvatarUpload = handleAvatarUpload;
+window.showChangePassword = showChangePassword;
+window.hideChangePassword = hideChangePassword;
+window.saveNewPassword = saveNewPassword;
+window.logout = logout;
+window.renderProfileQuizzes = renderProfileQuizzes;
+
+// Change Email Functions
+function showChangeEmail() {
+  document.getElementById('changeEmailSection').style.display = 'block'
+}
+
+function hideChangeEmail() {
+  document.getElementById('changeEmailSection').style.display = 'none'
+  document.getElementById('emailCurrentPw').value = ''
+  document.getElementById('newEmail').value = ''
+}
+
+async function saveNewEmail() {
+  const password = document.getElementById('emailCurrentPw').value
+  const newEmail = document.getElementById('newEmail').value.trim()
+
+  if (!password) { showToast('Enter your current password'); return }
+  if (!newEmail) { showToast('Enter your new email'); return }
+
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: currentUser.email,
+    password
+  })
+
+  if (signInError) { showToast('Current password is incorrect'); return }
+
+  const { error } = await supabase.auth.updateUser({ email: newEmail })
+  if (error) { showToast('Error updating email'); return }
+
+  hideChangeEmail()
+  showToast('Email updated! Check your inbox to confirm.')
+}
+
+window.showChangeEmail = showChangeEmail
+window.hideChangeEmail = hideChangeEmail
+window.saveNewEmail = saveNewEmail
+
+// ===== SHOW SECTION FUNCTION =====
+function showSection(section) {
+  // Close settings sheet first
+  closeSettings();
+  
+  // Get all sections
+  const mainContent = document.getElementById('mainContent');
+  const privacySection = document.getElementById('privacySection');
+  const helpSection = document.getElementById('helpSection');
+  const aboutSection = document.getElementById('aboutSection');
+  
+  // Hide all sections first
+  if (mainContent) mainContent.style.display = 'none';
+  if (privacySection) privacySection.style.display = 'none';
+  if (helpSection) helpSection.style.display = 'none';
+  if (aboutSection) aboutSection.style.display = 'none';
+  
+  // Show the requested section
+  switch(section) {
+    case 'privacy':
+      if (privacySection) privacySection.style.display = 'block';
+      break;
+    case 'help':
+      if (helpSection) helpSection.style.display = 'block';
+      break;
+    case 'about':
+      if (aboutSection) aboutSection.style.display = 'block';
+      break;
+    case 'main':
+    default:
+      if (mainContent) mainContent.style.display = 'flex';
+      break;
+  }
+}
+
+window.showSection = showSection;
+  </script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

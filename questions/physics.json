@@ -1,0 +1,56 @@
+{
+  "subject": "Physics",
+  "topic": "Physical Science",
+  "questions": [
+    {
+      "question": "What is the unit of force?",
+      "options": ["Joule", "Watt", "Newton", "Pascal"],
+      "answer": "Newton"
+    },
+    {
+      "question": "What is the speed of light approximately?",
+      "options": ["3 × 10^6 m/s", "3 × 10^8 m/s", "3 × 10^10 m/s", "3 × 10^4 m/s"],
+      "answer": "3 × 10^8 m/s"
+    },
+    {
+      "question": "What type of lens is used to correct nearsightedness?",
+      "options": ["Convex", "Concave", "Bifocal", "Plano"],
+      "answer": "Concave"
+    },
+    {
+      "question": "What law states that mass cannot be created or destroyed?",
+      "options": ["Newton's Law", "Ohm's Law", "Law of Conservation of Mass", "Boyle's Law"],
+      "answer": "Law of Conservation of Mass"
+    },
+    {
+      "question": "What is the SI unit of electric current?",
+      "options": ["Volt", "Watt", "Ampere", "Ohm"],
+      "answer": "Ampere"
+    },
+    {
+      "question": "What is kinetic energy?",
+      "options": ["Energy due to position", "Energy due to motion", "Heat energy", "Chemical energy"],
+      "answer": "Energy due to motion"
+    },
+    {
+      "question": "What is the acceleration due to gravity on Earth?",
+      "options": ["5 m/s²", "9.8 m/s²", "12 m/s²", "15 m/s²"],
+      "answer": "9.8 m/s²"
+    },
+    {
+      "question": "What type of force opposes motion?",
+      "options": ["Gravity", "Friction", "Magnetic force", "Electric force"],
+      "answer": "Friction"
+    },
+    {
+      "question": "What is the unit of power?",
+      "options": ["Joule", "Watt", "Newton", "Pascal"],
+      "answer": "Watt"
+    },
+    {
+      "question": "What is potential energy?",
+      "options": ["Energy due to motion", "Energy due to position", "Heat energy", "Light energy"],
+      "answer": "Energy due to position"
+    }
+  ]
+}

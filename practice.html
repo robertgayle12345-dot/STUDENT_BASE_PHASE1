@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Questions · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles/styles.css">
+<link rel="stylesheet" href="styles/mobile.css">
+<style>/* ── Particles ── */
+#particles-practice {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+#particles-practice canvas {
+  display: block;
+  width: 100% !important; height: 100% !important;
+  pointer-events: auto;
+}
+
+/* ── Base ── */
+body {
+  background: #0a0f1e;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Page header ── */
+.page-header {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(140deg, #001a3c 0%, #002f6c 50%, #0a0f1e 100%) !important;
+  padding: 5rem 2rem 4rem !important;
+  text-align: center !important;
+}
+.page-header > *:not(#particles-practice) { position: relative; z-index: 1; }
+.page-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem) !important;
+  font-weight: 800 !important; color: #ffffff !important;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.4) !important;
+  margin-bottom: 0.75rem !important;
+}
+.page-header p { color: rgba(255,255,255,0.7) !important; font-size: 1.05rem !important; }
+
+/* ── Subjects section ── */
+.subjects-section {
+  background: linear-gradient(180deg, #0f172a 0%, #0a0f1e 100%);
+min-height: 60vh;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Search ── */
+#practiceSearch {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1.5px solid rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+
+  border-radius: 50px !important;
+  padding: 0.85rem 1rem 0.85rem 2.75rem !important;
+  font-size: 0.95rem !important;
+  transition: border-color 0.2s !important;
+}
+#practiceSearch::placeholder { color: rgba(255,255,255,0.35) !important; }
+#practiceSearch:focus {
+  border-color: rgba(255,102,0,0.5) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(255,102,0,0.12) !important;
+}
+.fa-search { color: rgba(255,255,255,0.35) !important; }
+
+/* ── Section label ── */
+.subjects-label {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+color: #3b82f6 !important;
+  display: block !important; text-align: center;
+  visibility: visible !important; opacity: 1 !important;
+}
+.subjects-title {
+  font-size: 1.5rem; font-weight: 800;
+  color: #ffffff !important; text-align: center;
+  margin-bottom: 0.35rem;
+  visibility: visible !important; opacity: 1 !important;
+}
+.subjects-sub {
+  font-size: 0.9rem; color: rgba(255,255,255,0.6) !important;
+  text-align: center; margin-bottom: 2rem;
+  visibility: visible !important; opacity: 1 !important;
+}
+
+/* ── Subject grid ── */
+#subjectsGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+  gap: 1.25rem !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+.subject-tile {
+  position: relative;
+  border-radius: 22px;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  aspect-ratio: 1 / 1.1;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  will-change: transform;
+-webkit-backface-visibility: hidden;
+backface-visibility: hidden;
+}
+.subject-tile .tile-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, var(--tile-color, #4da6ff) 0%, transparent 70%);
+  opacity: 0.07;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.subject-tile:hover .tile-bg { opacity: 0.18; }
+.subject-tile.active .tile-bg { opacity: 0.22; }
+.subject-tile .tile-icon-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  padding-top: 1rem;
+}
+.subject-tile .tile-icon-halo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--tile-color, #4da6ff);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+.subject-tile .tile-icon-halo::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--tile-color, #4da6ff);
+  opacity: 0;
+  transition: opacity 0.3s, inset 0.3s;
+}
+.subject-tile:hover .tile-icon-halo {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.09);
+  border-color: var(--tile-color, #4da6ff);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 20px var(--tile-color, #4da6ff);
+}
+.subject-tile:hover .tile-icon-halo::after { opacity: 0.3; inset: -10px; }
+.subject-tile.active .tile-icon-halo {
+  transform: scale(1.1);
+  border-color: var(--tile-color, #4da6ff);
+  box-shadow: 0 0 30px var(--tile-color, #4da6ff);
+}
+.subject-tile .tile-info {
+  position: relative;
+  z-index: 1;
+  padding: 0.85rem 0.9rem 1rem;
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid rgba(255,255,255,0.05);
+
+}
+.subject-tile .tile-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.subject-tile .tile-category {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--tile-color, #4da6ff);
+  opacity: 0.8;
+  display: block;
+}
+
+.subject-tile:hover {
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+}
+
+
+.subject-tile.active {
+  border-color: var(--tile-color, #4da6ff);
+  box-shadow: 0 0 0 2px var(--tile-color, #4da6ff), 0 20px 50px rgba(0,0,0,0.5);
+}
+
+@keyframes tileIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Practice set cards ── */
+.sets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.set-card {
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 1.4rem;
+  cursor: pointer; transition: all 0.22s ease;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.set-card:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,102,0,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+}
+.set-card-title {
+  font-size: 0.98rem; font-weight: 700; color: #ffffff;
+}
+.set-card-meta {
+  display: flex; align-items: center;
+  gap: 0.75rem; flex-wrap: wrap;
+}
+.set-badge {
+  font-size: 0.7rem; font-weight: 700;
+  padding: 0.25rem 0.65rem; border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+.badge-easy { background: rgba(16,185,129,0.15); color: #10b981; }
+.badge-medium { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.badge-hard { background: rgba(239,68,68,0.15); color: #ef4444; }
+.set-meta-item {
+  font-size: 0.75rem; color: rgba(255,255,255,0.45);
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.set-card-footer {
+  margin-top: auto; padding-top: 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.set-start-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: #ff6600; color: #fff;
+  padding: 0.5rem 1.2rem; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: all 0.2s;
+  border: none; cursor: pointer;
+}
+.set-start-btn:hover { background: #e55a00; transform: translateY(-1px); }
+
+.sets-empty {
+  text-align: center; padding: 3rem 1rem;
+  color: rgba(255,255,255,0.35); font-size: 0.9rem;
+}
+.sets-empty i { font-size: 2rem; margin-bottom: 0.75rem; display: block; color: rgba(255,255,255,0.15); }
+
+.sets-loading {
+  text-align: center; padding: 2rem;
+  color: rgba(255,255,255,0.4); font-size: 0.88rem;
+}
+</style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+<li><a href="practice.html" class="active">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><section class="page-header">
+    <div id="particles-practice"></div>
+    <div class="container">
+      <h1>Practice Questions</h1>
+      <p>Access over 500+ practice questions for all CSEC subjects.</p>
+    </div>
+  </section>
+
+<section class="subjects-section">
+  <div class="container" style="max-width:1400px;">
+
+    <!-- Search -->
+    <div style="max-width:520px;margin:0 auto 2rem;padding:0 1rem;">
+      <div style="position:relative;">
+        <input type="text" id="practiceSearch" placeholder="Search subjects..."
+          oninput="filterSubjects(this.value)"
+          style="width:100%;box-sizing:border-box;font-family:'Inter',sans-serif;outline:none;">
+        <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);"></i>
+      </div>
+    </div>
+
+    <!-- Label -->
+    <span class="subjects-label">CSEC Subjects</span>
+    <h2 class="subjects-title">Choose a subject to practice</h2>
+    <p class="subjects-sub">Select any subject to see available practice sets</p>
+
+    <!-- Grid -->
+    <div id="subjectsGrid"></div>
+
+  </div>
+</section>
+
+<!-- Practice Sets Modal Overlay -->
+<div id="setsOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9000;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.5rem;">
+  <div style="background:#0f1a2e;border:1.5px solid rgba(255,255,255,0.12);border-radius:20px;width:100%;max-width:860px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.6);">
+    <!-- Modal header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="display:flex;align-items:center;gap:0.6rem;font-size:1.1rem;font-weight:800;color:#fff;">
+        <i class="fas fa-layer-group" style="color:#ff6600;"></i>
+        <span id="setsPanelSubject">Practice Sets</span>
+      </div>
+      <button onclick="closePanel()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;transition:all 0.2s;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <!-- Modal body -->
+    <div id="setsGrid" style="padding:1.5rem 2rem;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;"></div>
+  </div>
+</div>
+
+  <div id="footer"></div>
+
+<script>
+const MOCK_SUBJECTS = [
+  { id: '1',  name: 'Mathematics',             icon: 'fa-square-root-alt',  category: 'mathematics' },
+  { id: '2',  name: 'English A',               icon: 'fa-book-open',        category: 'language' },
+  { id: '3',  name: 'English B',               icon: 'fa-feather-alt',      category: 'language' },
+  { id: '4',  name: 'Biology',                 icon: 'fa-dna',              category: 'science' },
+  { id: '5',  name: 'Human & Social Biology',  icon: 'fa-heartbeat',        category: 'science' },
+  { id: '6',  name: 'Chemistry',               icon: 'fa-flask',            category: 'science' },
+  { id: '7',  name: 'Physics',                 icon: 'fa-atom',             category: 'science' },
+  { id: '8',  name: 'Integrated Science',      icon: 'fa-microscope',       category: 'science' },
+  { id: '9',  name: 'Agricultural Science',    icon: 'fa-seedling',         category: 'science' },
+  { id: '10', name: 'History',                 icon: 'fa-landmark',         category: 'humanities' },
+  { id: '11', name: 'Geography',               icon: 'fa-globe-americas',   category: 'humanities' },
+  { id: '12', name: 'Social Studies',          icon: 'fa-users',            category: 'humanities' },
+  { id: '13', name: 'Religious Education',     icon: 'fa-place-of-worship', category: 'humanities' },
+  { id: '14', name: 'Visual Arts',             icon: 'fa-palette',          category: 'humanities' },
+  { id: '15', name: 'Music',                   icon: 'fa-music',            category: 'humanities' },
+  { id: '16', name: 'Spanish',                 icon: 'fa-language',         category: 'language' },
+  { id: '17', name: 'French',                  icon: 'fa-comment',          category: 'language' },
+  { id: '18', name: 'Principles of Business',  icon: 'fa-briefcase',        category: 'business' },
+  { id: '19', name: 'Principles of Accounts',  icon: 'fa-calculator',       category: 'business' },
+  { id: '20', name: 'Economics',               icon: 'fa-chart-line',       category: 'business' },
+  { id: '21', name: 'Office Administration',   icon: 'fa-file-alt',         category: 'business' },
+  { id: '22', name: 'Information Technology',  icon: 'fa-laptop-code',      category: 'technical' },
+  { id: '23', name: 'Electronic Technology',   icon: 'fa-microchip',        category: 'technical' },
+  { id: '24', name: 'Technical Drawing',       icon: 'fa-drafting-compass', category: 'technical' },
+  { id: '25', name: 'Food & Nutrition',        icon: 'fa-utensils',         category: 'other' },
+  { id: '26', name: 'Physical Education',      icon: 'fa-running',          category: 'other' }
+];
+
+const MOCK_SETS = {
+  '1': [
+    { id: 's1', title: 'Number Theory Basics', description: 'Covers integers, fractions and number sets', difficulty: 'Easy', question_count: 15, created_at: '2025-01-10' },
+    { id: 's2', title: 'Algebra — Linear Equations', description: 'Solving and graphing linear equations', difficulty: 'Medium', question_count: 20, created_at: '2025-02-14' },
+    { id: 's3', title: 'Geometry & Mensuration', description: 'Area, volume, angles and proofs', difficulty: 'Hard', question_count: 25, created_at: '2025-03-01' }
+  ],
+  '2': [
+    { id: 's4', title: 'Comprehension Skills', description: 'Reading comprehension and inference', difficulty: 'Easy', question_count: 10, created_at: '2025-01-20' },
+    { id: 's5', title: 'Summary Writing', description: 'Practice summarising passages', difficulty: 'Medium', question_count: 8, created_at: '2025-02-05' }
+  ],
+  '3': [
+    { id: 's6', title: 'Cell Biology', description: 'Cell structure, function and division', difficulty: 'Medium', question_count: 18, created_at: '2025-01-15' },
+    { id: 's7', title: 'Genetics & Heredity', description: 'Mendelian genetics and inheritance', difficulty: 'Hard', question_count: 22, created_at: '2025-03-05' }
+  ],
+  '4': [
+    { id: 's8', title: 'Atomic Structure', description: 'Atoms, ions and the periodic table', difficulty: 'Medium', question_count: 16, created_at: '2025-02-01' }
+  ],
+  '5': [
+    { id: 's9', title: 'Mechanics — Forces & Motion', description: 'Newton\'s laws, velocity and acceleration', difficulty: 'Hard', question_count: 20, created_at: '2025-02-20' }
+  ]
+};
+
+const colorMap = {
+  science:     { icon: '#4da6ff' },
+  humanities:  { icon: '#a855f7' },
+  language:    { icon: '#10b981' },
+  business:    { icon: '#f59e0b' },
+  technical:   { icon: '#ef4444' },
+  mathematics: { icon: '#60a5fa' },
+  other:       { icon: '#94a3b8' }
+};
+
+let activeSubjectId = null;
+
+function renderSubjects() {
+  const grid = document.getElementById('subjectsGrid');
+  if (!grid) return;
+  const categoryLabel = {
+    science:'Science', humanities:'Humanities', language:'Language',
+    business:'Business', technical:'Technical', mathematics:'Mathematics', other:'Other'
+  };
+  grid.innerHTML = MOCK_SUBJECTS.map((s, i) => {
+    const c = colorMap[s.category] || colorMap.other;
+    return `<div class="subject-tile" id="tile-${s.id}"
+      style="--tile-color:${c.icon};animation:tileIn 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i*0.04}s both"
+      onclick="openPanel('${s.id}','${s.name.replace(/'/g,"\\'")}')">
+      <div class="tile-bg"></div>
+      <div class="tile-icon-area">
+        <div class="tile-icon-halo"><i class="fas ${s.icon}"></i></div>
+      </div>
+      <div class="tile-info">
+        <span class="tile-name">${s.name}</span>
+        <span class="tile-category">${categoryLabel[s.category]||''}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.openPanel = function(subjectId, subjectName) {
+  if (activeSubjectId === subjectId && document.getElementById('setsOverlay').style.display === 'flex') {
+    closePanel(); return;
+  }
+  activeSubjectId = subjectId;
+
+  document.querySelectorAll('.subject-tile').forEach(t => t.classList.remove('active'));
+  const tile = document.getElementById('tile-' + subjectId);
+  if (tile) tile.classList.add('active');
+
+  document.getElementById('setsPanelSubject').textContent = subjectName + ' — Practice Sets';
+
+  const overlay = document.getElementById('setsOverlay');
+  const grid = document.getElementById('setsGrid');
+  grid.innerHTML = '<div class="sets-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closePanel(); });
+
+  const sets = MOCK_SETS[subjectId];
+  if (!sets || sets.length === 0) {
+    grid.innerHTML = '<div class="sets-empty" style="grid-column:1/-1"><i class="fas fa-inbox"></i>No practice sets yet for this subject.<br>Check back soon!</div>';
+    return;
+  }
+
+  grid.innerHTML = sets.map(set => {
+    const diff = set.difficulty || 'Medium';
+    const diffClass = { Easy: 'badge-easy', Medium: 'badge-medium', Hard: 'badge-hard' }[diff] || 'badge-medium';
+    const date = new Date(set.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return `<div class="set-card">
+      <div class="set-card-title">${set.title}</div>
+      ${set.description ? `<div class="set-meta-item" style="color:rgba(255,255,255,0.5);font-size:0.82rem;">${set.description}</div>` : ''}
+      <div class="set-card-meta">
+        <span class="set-badge ${diffClass}">${diff}</span>
+        <span class="set-meta-item"><i class="fas fa-question-circle"></i> ${set.question_count} questions</span>
+        <span class="set-meta-item"><i class="fas fa-calendar"></i> ${date}</span>
+      </div>
+      <div class="set-card-footer">
+        <button class="set-start-btn" onclick="startSet('${set.id}','${encodeURIComponent(set.title)}')">
+          <i class="fas fa-bolt"></i> Start Practice
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.closePanel = function() {
+  document.getElementById('setsOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+  document.querySelectorAll('.subject-tile').forEach(t => t.classList.remove('active'));
+  activeSubjectId = null;
+}
+
+window.startSet = function(setId, setTitle) {
+  window.location.href = `practice/quiz.html?set=${setId}&name=${setTitle}`;
+}
+
+window.filterSubjects = function(search) {
+  document.querySelectorAll('.subject-tile').forEach(tile => {
+    tile.style.display = tile.textContent.toLowerCase().includes(search.toLowerCase()) ? '' : 'none';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', renderSubjects);
+</script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+<script src="scripts/particles.min.js"></script>
+<script>
+window.addEventListener('load', function() {
+  if (typeof particlesJS === 'undefined') return;
+  // PRACTICE — cyan, electric blue, white
+  particlesJS('particles-practice', {
+    particles: {
+      number: { value: 160, density: { enable: true, value_area: 800 } },
+      color: { value: ['#ffffff', '#00e5ff', '#0066ff', '#00bfff'] },
+      shape: { type: 'circle' },
+      opacity: { value: 1, random: true, anim: { enable: true, speed: 1, opacity_min: 0, sync: false } },
+      size: { value: 3, random: true, anim: { enable: false } },
+      line_linked: { enable: false },
+      move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+    },
+    interactivity: {
+      detect_on: 'canvas',
+      events: { onhover: { enable: true, mode: 'bubble' }, onclick: { enable: true, mode: 'repulse' }, resize: true },
+      modes: {
+        bubble: { distance: 250, size: 0, duration: 2, opacity: 0, speed: 3 },
+        repulse: { distance: 400, duration: 0.4 }
+      }
+    },
+    retina_detect: true
+  });
+});
+</script>
+</body>
+</html>
+

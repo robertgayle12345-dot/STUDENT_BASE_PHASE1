@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="../images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Quiz - Practice · StudentBase</title>
+  <!-- Google Font for a modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Link to main styles -->
+  <link rel="stylesheet" href="../styles/styles.css">
+  <!-- Link to quiz styles -->
+  <link rel="stylesheet" href="../styles/quiz.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="header-logo">
+      <img src="../images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../practice.html" class="active" class="active">Practice</a></li>
+        <li><a href="../past-papers.html">Past Papers</a></li>
+        <li><a href="../sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="../community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="../community.html">Community Hub</a></li>
+            <li><a href="../community.html#quizzes">Quizzes</a></li>
+            <li><a href="../community.html#papers">Past Papers</a></li>
+            <li><a href="../community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="../tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 id="page-title">Practice</h1>
+      <span class="subject-badge" id="subject-title"></span>
+    </div>
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="quiz-section">
+    <div class="container">
+      <!-- Quiz Container -->
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-left">
+<a id="backLink" href="../dashboard.html" class="back-link">← Back</a>
+          </div>
+          <div class="quiz-title" id="quizTitle">Quiz</div>
+          <div class="quiz-right">
+            <div id="exportContainer" style="display:none;margin-top:1.5rem;text-align:center;">
+              <div style="display:inline-block;position:relative;">
+                <button onclick="toggleExportMenu()" style="
+                  padding:0.7rem 1.5rem;
+                  background:#003366;color:#fff;
+                  border:none;border-radius:50px;
+                  font-size:0.9rem;font-weight:700;
+                  cursor:pointer;font-family:'Inter',sans-serif;
+                  display:flex;align-items:center;gap:0.5rem;
+                "><i class="fas fa-download"></i> Export Quiz</button>
+                <div id="exportMenu" style="
+                  display:none;position:absolute;
+                  top:110%;left:50%;transform:translateX(-50%);
+                  background:#fff;border-radius:12px;
+                  box-shadow:0 4px 24px rgba(0,0,0,0.12);
+                  border:1.5px solid #e2e8f0;
+                  min-width:180px;overflow:hidden;z-index:100;
+                ">
+                  <button onclick="exportQuizAsWord()" style="
+                    width:100%;padding:0.8rem 1.25rem;
+                    border:none;background:none;
+                    font-size:0.88rem;font-weight:600;
+                    color:#0f172a;cursor:pointer;
+                    font-family:'Inter',sans-serif;
+                    display:flex;align-items:center;gap:0.6rem;
+                    transition:background 0.15s;
+                  "
+                  onmouseover="this.style.background='#f1f5f9'"
+                  onmouseout="this.style.background='none'">
+                    <i class="fas fa-file-word" style="color:#2563eb;"></i> Download as Word
+                  </button>
+                  <button onclick="exportAsText()" style="
+                    width:100%;padding:0.8rem 1.25rem;
+                    border:none;background:none;
+                    font-size:0.88rem;font-weight:600;
+                    color:#0f172a;cursor:pointer;
+                    font-family:'Inter',sans-serif;
+                    display:flex;align-items:center;gap:0.6rem;
+                    transition:background 0.15s;
+                  "
+                  onmouseover="this.style.background='#f1f5f9'"
+                  onmouseout="this.style.background='none'">
+                    <i class="fas fa-file-alt" style="color:#64748b;"></i> Download as Text
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="question-counter" id="questionCounter"></div>
+          </div>
+        </div>
+        
+        <div class="progress-bar">
+          <div class="progress" id="progressBar"></div>
+        </div>
+        
+        <div id="quiz">
+          <!-- Questions will be rendered here -->
+        </div>
+        
+        <div class="quiz-nav">
+          <button id="prevBtn" class="quiz-btn secondary">Previous</button>
+          <button id="nextBtn" class="quiz-btn">Next</button>
+          <button id="submitBtn" class="quiz-btn submit">Submit</button>
+        </div>
+      </div>
+      
+      <!-- Result display -->
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+<!-- Quiz JavaScript -->
+<script type="module" src="../scripts/quiz.js"></script>
+  
+  <!-- Main JavaScript -->
+  <script src="../scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

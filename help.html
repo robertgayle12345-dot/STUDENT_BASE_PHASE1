@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Support · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gradient-light);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .help-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .help-card:hover {
+      border-color: var(--accent-orange);
+    }
+    .faq-question {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+    .faq-question:hover {
+      background: var(--light);
+    }
+    .faq-question i {
+      transition: transform 0.3s;
+      color: var(--gray);
+    }
+    .faq-question.open i {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 1.5rem;
+      background: var(--light);
+    }
+    .faq-answer.open {
+      max-height: 300px;
+      padding: 1rem 1.5rem;
+    }
+    .faq-answer p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .page-header-custom {
+      padding: 2.5rem 0 1.5rem;
+      text-align: center;
+    }
+    .page-header-custom h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .page-header-custom p {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #0f172a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 500;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><section>
+    <div class="container">
+      <div class="page-header-custom">
+        <h1>Help & Support</h1>
+        <p>Find answers to common questions below.</p>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I add subjects to my profile?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Go to your Profile dashboard and click "Edit Profile". In the subject picker section, select the subjects you're studying. Your selected subjects will appear on your profile and help personalize your learning experience.</p>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I create a quiz?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Navigate to your dashboard and click "Create a Quiz" under the actions section. Enter a quiz title, select a subject, add questions with multiple choice answers, and save it to your quizzes. You can then play your custom quiz anytime!</p>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I upload a past paper?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>From your dashboard, click "Upload Past Paper". You can either paste a link to a PDF (including Google Drive links) or upload a PDF directly. Fill in the subject, year, and title, then save. Your paper will be added to the community library.</p>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I change my password?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>On your dashboard, click the settings icon (gear) in the top right of your profile card. Select "Change Password", enter your current password and your new password, then save. Make sure your password is at least 6 characters long.</p>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Why can't I view some past papers?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Some past papers may be hosted on external websites that don't allow embedding. In such cases, use the "Open" button to view the paper in a new tab. If a paper is not loading, it may have been removed by the uploader.</p>
+        </div>
+      </div>
+
+      <div class="help-card">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I contact support?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Currently, StudentBase is a self-service platform. For questions or feedback, please reach out through our social media channels or speak with your school administrator. We're always working to improve the platform!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="scripts/main.js"></script>
+  <script>
+    function toggleFaq(btn) {
+      btn.classList.toggle('open');
+      const answer = btn.nextElementSibling;
+      answer.classList.toggle('open');
+    }
+  </script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

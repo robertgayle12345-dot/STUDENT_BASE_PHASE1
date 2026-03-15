@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service · StudentBase</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .legal-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .legal-body h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .legal-updated {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .legal-body h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 1.75rem 0 0.5rem;
+    }
+    .legal-body p, .legal-body li {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+    .legal-body ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+    }
+    .legal-body li { margin-bottom: 0.3rem; }
+    .legal-disclaimer {
+      background: rgba(0,51,102,0.06);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><div class="legal-body">
+    <h1>Terms of Service</h1>
+    <p class="legal-updated">Last updated: March 2026</p>
+
+    <div class="legal-disclaimer">
+      StudentBase is not affiliated with or endorsed by the Caribbean Examinations Council (CXC).
+    </div>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By creating an account or using StudentBase you agree to these Terms of Service. If you do not agree do not use the platform. You must be at least 13 years old to register.</p>
+
+    <h2>2. User Accounts</h2>
+    <p>You are responsible for keeping your account credentials secure. You must provide accurate information when registering. We reserve the right to suspend or delete accounts that violate these terms.</p>
+
+    <h2>3. Content You Upload</h2>
+    <p>By uploading content to StudentBase you confirm that you own it or have permission to share it. You grant StudentBase a non-exclusive licence to display your content on the platform. We reserve the right to remove any content that violates our rules without notice.</p>
+
+    <h2>4. Prohibited Content</h2>
+    <p>You must not upload content that is copyrighted without permission, inappropriate, offensive, or unrelated to CSEC study. Violations may result in account suspension.</p>
+
+    <h2>5. Age Requirement</h2>
+    <p>StudentBase is intended for users aged 13 and older. By registering you confirm you meet this requirement. Users under 18 should have parental awareness of their use of this platform.</p>
+
+    <h2>6. Premium and Free Plans</h2>
+    <p>Some features may be limited on the free plan. Premium features will be clearly marked. Pricing will be announced before any paid features are activated.</p>
+
+    <h2>7. Disclaimer</h2>
+    <p>StudentBase provides study resources for educational purposes only. We do not guarantee exam success. Content accuracy is not guaranteed and should be verified with official CXC materials.</p>
+
+    <h2>8. Changes to Terms</h2>
+    <p>We may update these terms at any time. Continued use of the platform after changes means you accept the new terms.</p>
+
+    <h2>9. Contact</h2>
+    <p>For questions about these terms contact us through the platform.</p>
+  </div>
+
+  <div id="footer"></div>
+  <script type="module" src="scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+{
+  "subject": "Information Technology",
+  "topic": "Computer Science",
+  "questions": [
+    {
+      "question": "What does CPU stand for?",
+      "options": ["Central Processing Unit", "Computer Personal Unit", "Central Program Unit", "Computer Processing Unit"],
+      "answer": "Central Processing Unit"
+    },
+    {
+      "question": "What is software?",
+      "options": ["Physical parts of computer", "Programs and applications", "Internet connection", "User manual"],
+      "answer": "Programs and applications"
+    },
+    {
+      "question": "What does RAM stand for?",
+      "options": ["Read Access Memory", "Random Access Memory", "Run Access Memory", "Rapid Access Memory"],
+      "answer": "Random Access Memory"
+    },
+    {
+      "question": "What is a virus in computing?",
+      "options": ["A type of hardware", "Malicious software", "A programming language", "An operating system"],
+      "answer": "Malicious software"
+    },
+    {
+      "question": "What is the internet?",
+      "options": ["A single computer", "A network of connected computers", "A software program", "A type of monitor"],
+      "answer": "A network of connected computers"
+    },
+    {
+      "question": "What is an operating system?",
+      "options": ["Microsoft Word", "System software that manages hardware", "A web browser", "A programming language"],
+      "answer": "System software that manages hardware"
+    },
+    {
+      "question": "What does HTML stand for?",
+      "options": ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyper Transfer Markup Language"],
+      "answer": "Hyper Text Markup Language"
+    },
+    {
+      "question": "What is a database?",
+      "options": ["A type of virus", "Organized collection of data", "A programming language", "A hardware device"],
+      "answer": "Organized collection of data"
+    },
+    {
+      "question": "What is cloud computing?",
+      "options": ["Weather forecasting", "Using internet for computing services", "Local network", "Type of computer"],
+      "answer": "Using internet for computing services"
+    },
+    {
+      "question": "What is cybersecurity?",
+      "options": ["Protecting computers from threats", "Building computers", "Programming", "Designing websites"],
+      "answer": "Protecting computers from threats"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    .premium-hero {
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+    }
+    .premium-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6600, #ff9500);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .premium-hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .premium-hero p {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+    .pricing-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-md);
+      border: 2px solid transparent;
+      max-width: 360px;
+      margin: 0 auto 1.5rem;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--primary);
+    }
+    .pricing-recommended {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .pricing-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-price span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray);
+    }
+    .pricing-period {
+      font-size: 0.82rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .pricing-features li {
+      font-size: 0.88rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pricing-features li i {
+      color: #10b981;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .pricing-features li.disabled {
+      color: var(--gray);
+      text-decoration: line-through;
+    }
+    .pricing-features li.disabled i {
+      color: #cbd5e1;
+    }
+    .pricing-btn {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .pricing-btn.primary {
+      background: var(--primary);
+      color: white;
+    }
+    .pricing-btn.primary:hover {
+      background: #ff6600;
+      transform: translateY(-2px);
+    }
+    .pricing-btn.outline {
+      background: transparent;
+      border: 2px solid var(--light-gray);
+      color: var(--dark);
+    }
+    .coming-soon-banner {
+      background: linear-gradient(135deg, #003366, #0ea5e9);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+    }
+    .coming-soon-banner h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .coming-soon-banner p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Standard header -->  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><main>
+    <div class="premium-hero">
+      <div class="premium-badge">✦ StudentBase Premium</div>
+      <h1>Study without limits</h1>
+      <p>Upgrade to Premium for unlimited quizzes, full access to all resources and more features coming soon.</p>
+    </div>
+
+    <div class="container" style="max-width:800px;">
+
+      <!-- Coming soon banner -->
+      <div class="coming-soon-banner">
+        <h3>🚀 Premium is coming soon</h3>
+        <p>We're still setting things up. Premium subscriptions will be available when the platform officially launches. Everything is free in the meantime!</p>
+        <button onclick="window.location.href='index.html'" style="
+          padding:0.65rem 1.75rem;
+          background:rgba(255,255,255,0.2);
+          border:2px solid rgba(255,255,255,0.4);
+          border-radius:50px;color:white;
+          font-size:0.88rem;font-weight:700;
+          cursor:pointer;font-family:'Inter',sans-serif;
+        ">Back to Home</button>
+      </div>
+
+      <!-- Pricing cards -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:3rem;">
+
+        <!-- Free plan -->
+        <div class="pricing-card">
+          <div class="pricing-name">Free</div>
+          <div class="pricing-price">$0 <span>/mo</span></div>
+          <div class="pricing-period">Forever free</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> 3 quizzes per day</li>
+            <li><i class="fas fa-check"></i> 45 questions per quiz</li>
+            <li><i class="fas fa-check"></i> Access to past papers</li>
+            <li><i class="fas fa-check"></i> Browse SBA library</li>
+            <li class="disabled"><i class="fas fa-times"></i> Upload content</li>
+            <li class="disabled"><i class="fas fa-times"></i> Unlimited quizzes</li>
+          </ul>
+          <button class="pricing-btn outline" disabled>Current Plan</button>
+        </div>
+
+        <!-- Premium plan -->
+        <div class="pricing-card featured">
+          <div class="pricing-recommended">Recommended</div>
+          <div class="pricing-name">Premium</div>
+          <div class="pricing-price">TBA <span>/mo</span></div>
+          <div class="pricing-period">Price announced at launch</div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Unlimited quizzes daily</li>
+            <li><i class="fas fa-check"></i> Unlimited questions</li>
+            <li><i class="fas fa-check"></i> Upload papers & SBAs</li>
+            <li><i class="fas fa-check"></i> Create & share quizzes</li>
+            <li><i class="fas fa-check"></i> No ads</li>
+            <li><i class="fas fa-check"></i> Priority support</li>
+          </ul>
+          <button class="pricing-btn primary" disabled>Coming Soon</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script type="module" src="scripts/premium.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

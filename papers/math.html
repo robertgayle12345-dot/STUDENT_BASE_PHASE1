@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="../images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematics Past Papers · StudentBase</title>
+  <!-- Google Font for a modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="../styles/styles.css">
+  <link rel="stylesheet" href="../styles/mobile.css">
+  <style>
+    /* Page header */
+    .page-header {
+        background: var(--gradient-hero);
+        padding: 3rem 0 2rem;
+        text-align: center;
+        color: var(--white);
+    }
+    
+    .page-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+    
+    .page-header .breadcrumb {
+        font-size: 0.95rem;
+        opacity: 0.85;
+    }
+    
+    .page-header .breadcrumb a {
+        color: var(--white);
+        text-decoration: underline;
+    }
+    
+    .exam-tag {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        padding: 0.3rem 1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 1rem;
+        backdrop-filter: blur(5px);
+    }
+    
+    /* Accordion styles */
+    .accordion-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .accordion-item {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        margin-bottom: 1rem;
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .accordion-item:hover {
+        box-shadow: var(--shadow-md);
+    }
+    
+    .accordion-item.active {
+        border-color: var(--accent-orange);
+    }
+    
+    .accordion-header {
+        padding: 1.5rem 2rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--white);
+        transition: all 0.3s ease;
+    }
+    
+    .accordion-header:hover {
+        background: var(--light-gray);
+    }
+    
+    .accordion-header .year {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .accordion-header .year-badge {
+        font-size: 0.75rem;
+        background: var(--primary);
+        color: var(--white);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+    
+    .accordion-header .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--gray);
+        transition: transform 0.3s ease;
+    }
+    
+    .accordion-item.active .toggle-icon {
+        transform: rotate(180deg);
+        color: var(--accent-orange);
+    }
+    
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .accordion-item.active .accordion-content {
+        max-height: 500px;
+    }
+    
+    .paper-list {
+        padding: 0 2rem 1.5rem;
+        display: grid;
+        gap: 0.75rem;
+    }
+    
+    .paper-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: var(--light-gray);
+        border-radius: var(--border-radius-sm);
+        transition: all 0.3s ease;
+    }
+    
+    .paper-link:hover {
+        background: var(--primary);
+        color: var(--white);
+        transform: translateX(5px);
+    }
+    
+    .paper-link i {
+        width: 24px;
+        text-align: center;
+    }
+    
+    .paper-link .paper-type {
+        font-weight: 600;
+        flex: 1;
+    }
+    
+    .paper-link .download-icon {
+        color: var(--accent-orange);
+    }
+    
+    .paper-link:hover .download-icon {
+        color: var(--white);
+    }
+    
+    /* Back button */
+    .back-section {
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary);
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        background: var(--light-gray);
+        border-radius: var(--border-radius-full);
+        transition: all 0.3s ease;
+    }
+    
+    .back-link:hover {
+        background: var(--primary);
+        color: var(--white);
+    }
+    
+    /* Empty state */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--gray);
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="../index.html" class="header-logo">
+      <img src="../images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../practice.html">Practice</a></li>
+        <li><a href="../past-papers.html">Past Papers</a></li>
+        <li><a href="../sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="../community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="../community.html">Community Hub</a></li>
+            <li><a href="../community.html#quizzes">Quizzes</a></li>
+            <li><a href="../community.html#papers">Past Papers</a></li>
+            <li><a href="../community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="../tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../past-papers.html">Past Papers</a> / Mathematics
+      </div>
+      <h1>Mathematics Past Papers</h1>
+      <span class="exam-tag">CSEC Examination</span>
+    </div>
+  </section>
+
+  <!-- Accordion Papers List -->
+  <section class="accordion-container">
+    
+    <!-- 2024 -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div class="year">
+          <span>2024</span>
+          <span class="year-badge">Latest</span>
+        </div>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="paper-list">
+          <a href="../assets/papers/math/2024/paper1.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 1</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2024/paper2.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 2</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2024/markscheme.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-alt"></i>
+            <span class="paper-type">Mark Scheme</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div class="year">2023</div>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="paper-list">
+          <a href="../assets/papers/math/2023/paper1.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 1</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2023/paper2.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 2</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2023/markscheme.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-alt"></i>
+            <span class="paper-type">Mark Scheme</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div class="year">2022</div>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="paper-list">
+          <a href="../assets/papers/math/2022/paper1.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 1</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2022/paper2.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 2</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2022/markscheme.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-alt"></i>
+            <span class="paper-type">Mark Scheme</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div class="year">2021</div>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="paper-list">
+          <a href="../assets/papers/math/2021/paper1.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 1</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2021/paper2.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 2</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2021/markscheme.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-alt"></i>
+            <span class="paper-type">Mark Scheme</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2020 -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <div class="year">2020</div>
+        <i class="fas fa-chevron-down toggle-icon"></i>
+      </div>
+      <div class="accordion-content">
+        <div class="paper-list">
+          <a href="../assets/papers/math/2020/paper1.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 1</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2020/paper2.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span class="paper-type">Paper 2</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+          <a href="../assets/papers/math/2020/markscheme.pdf" class="paper-link" target="_blank">
+            <i class="fas fa-file-alt"></i>
+            <span class="paper-type">Mark Scheme</span>
+            <i class="fas fa-download download-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Back Link -->
+  <div class="back-section">
+    <a href="../past-papers.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to All Subjects
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- JavaScript for accordion -->
+  <script>
+    // Accordion functionality
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Close all items
+        document.querySelectorAll('.accordion-item').forEach(i => {
+          i.classList.remove('active');
+        });
+        
+        // Toggle current item
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+  <!-- External JavaScript -->
+  <script type="module" src="../scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentBase · Your Caribbean Study Hub</title>
+  <!-- Google Font for a modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    /* Feature Card Styles */
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::after {
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: 0;
+      width: 4px;
+      background: var(--card-accent, var(--primary));
+      border-radius: var(--radius) 0 0 var(--radius);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.3s ease;
+    }
+    .feature-card:hover::after { transform: scaleY(1); }
+    .feature-card:hover {
+      border-color: transparent;
+      transform: translateX(5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .feature-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .feature-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      text-decoration: none;
+    }
+    .feature-link:hover { text-decoration: underline; }
+
+    /* Hero Slideshow Styles */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    #particles-hero {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #particles-hero canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      pointer-events: auto;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .hero-blob-1 {
+      width: 500px; height: 500px;
+      background: #ff6600;
+      top: -100px; right: -100px;
+      animation: blobFloat 12s ease-in-out infinite;
+    }
+    .hero-blob-2 {
+      width: 400px; height: 400px;
+      background: #003366;
+      bottom: -80px; left: -80px;
+      animation: blobFloat 10s ease-in-out infinite reverse;
+    }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, 20px); }
+    }
+
+.slideshow-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 88vh;
+  overflow: hidden;
+}
+.slideshow-wrap::after {
+  content: '';
+  display: block;
+  min-height: 88vh;
+  pointer-events: none;
+}
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background: var(--slide-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 5rem;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+      position: absolute;
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px);
+      position: absolute;
+    }
+
+    /* Grid texture overlay on each slide */
+    .slide::before {
+      content: '';
+      position: absolute; inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      max-width: 750px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* Pill badge */
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-pill i { color: #fbbf24; }
+
+    /* Slide title */
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.45);
+      margin: 0;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.88);
+      max-width: 560px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+      margin: 0;
+    }
+
+    /* CTA buttons */
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-primary {
+      background: #ff6600;
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cta-primary:hover {
+      background: #e55a00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,102,0,0.35);
+    }
+    .cta-secondary {
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cta-secondary:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Dots */
+    .slide-dots {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .slide-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: none; cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .slide-dot.active {
+      background: #ff6600;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Arrows */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .slide-arrow:hover { background: rgba(255,255,255,0.22); }
+    .slide-prev { left: 1.5rem; }
+    .slide-next { right: 1.5rem; }
+
+@media (max-width: 640px) {
+      .slide-arrow { display: none; }
+      .slide { padding: 5rem 1.25rem 4rem; }
+      .hero-title { font-size: 2.2rem; }
+      .hero-sub { font-size: 1rem; }
+    }
+
+    /* Scroll Hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: scrollBounce 2.2s ease-in-out infinite;
+      z-index: 10;
+    }
+
+@keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      padding: 6rem 2rem;
+      background: var(--off-white, #f7f9fc);
+    }
+
+    .how-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ff6600;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: #64748b;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) { .how-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .how-grid { grid-template-columns: 1fr; } }
+
+    .how-card {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      transition: all 0.28s ease;
+      overflow: hidden;
+    }
+
+    .how-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+      border-color: transparent;
+    }
+
+    .how-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(0, 51, 102, 0.06);
+      line-height: 1;
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      letter-spacing: -2px;
+      font-family: inherit;
+    }
+
+    .how-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .how-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .how-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    /* ── WHAT YOU CAN DO ── */
+    .use-section {
+      padding: 6rem 2rem;
+      background: #ffffff;
+    }
+
+    .use-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 640px) { .use-grid { grid-template-columns: 1fr; } }
+
+    .use-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 2rem;
+      background: #f7f9fc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      border-left: 4px solid var(--use-accent, #003366);
+      transition: all 0.25s ease;
+    }
+
+    .use-card:hover {
+      background: #ffffff;
+      transform: translateX(5px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    .use-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .use-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .use-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    .features-section {
+      background: linear-gradient(180deg, #001a3c 0%, #002f6c 35%, #0f172a 100%);
+      padding: 5rem 0 4rem;
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #particles-band {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .features-section .container,
+    .features-section .features-section-header {
+      position: relative;
+      z-index: 1;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.06) !important;
+      border: 1.5px solid rgba(255,255,255,0.1) !important;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.25) !important;
+      backdrop-filter: blur(10px);
+    }
+    .feature-card h3 {
+      color: #ffffff !important;
+    }
+    .feature-card p {
+      color: rgba(255,255,255,0.65) !important;
+    }
+    .feature-card:hover {
+      background: rgba(255,255,255,0.11) !important;
+      border-color: rgba(255,102,0,0.4) !important;
+      transform: translateY(-4px) !important;
+    }
+    .features-section-header {
+      text-align: center;
+      padding: 0 2rem 3rem;
+    }
+    .features-section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff6600;
+      margin-bottom: 0.75rem;
+    }
+    .features-section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+    .features-section-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="header-logo">
+        <img src="images/logo1.png" alt="SB">
+        <span class="header-logo-name">StudentBase</span>
+      </a>
+
+      <!-- Desktop Nav (centred) -->
+      <nav class="navbar" id="navbar">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="practice.html">Practice</a></li>
+          <li><a href="past-papers.html">Past Papers</a></li>
+          <li><a href="sba-library.html">SBA Library</a></li>
+          <li class="nav-dropdown">
+            <a href="community.html" class="nav-dropdown-toggle">
+              Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i>
+            </a>
+            <ul class="nav-dropdown-menu">
+              <li><a href="community.html">Community Hub</a></li>
+              <li><a href="community.html#quizzes">Quizzes</a></li>
+              <li><a href="community.html#papers">Past Papers</a></li>
+              <li><a href="community.html#sbas">SBAs</a></li>
+            </ul>
+          </li>
+          <li><a href="tutor.html">AI Tutor</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <div id="accountBtn" class="account-btn"></div>
+        <!-- Hamburger (mobile only) -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <main>
+  <!-- HERO SECTION WITH SLIDESHOW -->
+  <section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="slideshow-wrap">
+      <div id="particles-hero"></div>
+
+  <div class="slide active" style="--slide-bg:linear-gradient(140deg,#002244 0%,#003d7a 55%,#004e99 100%)">
+    <div class="slide-inner">
+      <div class="hero-pill"><i class="fas fa-star"></i> Your Caribbean Study Hub</div>
+      <h1 class="hero-title">Ace your <span style="color:#ff6600">CXC exams</span></h1>
+      <p class="hero-sub">Practice questions for every subject — built specifically for Caribbean students.</p>
+      <div class="hero-ctas">
+        <a href="practice.html" class="cta-primary"><i class="fas fa-bolt"></i> Start Practicing</a>
+        <a href="tutor.html" class="cta-secondary"><i class="fas fa-graduation-cap"></i> Try AI Tutor</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="--slide-bg:linear-gradient(140deg,#1a0050 0%,#2d0080 50%,#003d7a 100%)">
+    <div class="slide-inner">
+      <div class="hero-pill"><i class="fas fa-robot"></i> AI-Powered</div>
+      <h1 class="hero-title">Your AI tutor <span style="color:#ff6600">is ready</span></h1>
+      <p class="hero-sub">Ask anything about your CXC subjects and get clear, instant answers 24/7.</p>
+      <div class="hero-ctas">
+        <a href="tutor.html" class="cta-primary"><i class="fas fa-graduation-cap"></i> Open AI Tutor</a>
+        <a href="practice.html" class="cta-secondary"><i class="fas fa-book-open"></i> Browse Subjects</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" style="--slide-bg:linear-gradient(140deg,#002244 0%,#003366 40%,#cc4400 100%)">
+    <div class="slide-inner">
+      <div class="hero-pill"><i class="fas fa-file-alt"></i> Resources</div>
+      <h1 class="hero-title">Past papers <span style="color:#ff6600">&amp; SBA help</span></h1>
+      <p class="hero-sub">Everything the examiners actually test — past papers, SBA guides and community resources.</p>
+      <div class="hero-ctas">
+        <a href="past-papers.html" class="cta-primary"><i class="fas fa-file-alt"></i> Browse Papers</a>
+        <a href="sba-library.html" class="cta-secondary"><i class="fas fa-book"></i> SBA Library</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-dots">
+    <button class="slide-dot active" onclick="goToSlide(0)"></button>
+    <button class="slide-dot" onclick="goToSlide(1)"></button>
+    <button class="slide-dot" onclick="goToSlide(2)"></button>
+  </div>
+
+  <button class="slide-arrow slide-prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+  <button class="slide-arrow slide-next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+  <div class="scroll-hint">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+
+</div>
+</section>
+
+
+    <section class="features-section">
+      <div id="particles-band"></div>
+      <div class="features-section-header">
+        <span class="features-section-label">Everything you need</span>
+        <h2 class="features-section-title">Your complete CXC toolkit.</h2>
+        <p class="features-section-sub">One platform. All your CXC subjects.</p>
+      </div>
+      <div class="container">
+        <div class="features-grid">
+
+          <div class="feature-card reveal reveal-delay-1" onclick="window.location.href='practice.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(0,51,102,0.1),rgba(14,165,233,0.1));color:#003366;">
+              <i class="fas fa-brain"></i>
+            </div>
+            <h3>Practice Questions</h3>
+            <p>Quiz yourself on every CXC topic — from multiple choice to short answer. Track your weak spots and improve before exam day.</p>
+            <a href="practice.html" class="feature-link">Start Practicing →</a>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-2" onclick="window.location.href='past-papers.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(255,102,0,0.1),rgba(251,191,36,0.1));color:#ff6600;">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <h3>Past Papers</h3>
+            <p>Access past exam papers and community-uploaded resources for every subject.</p>
+            <a href="past-papers.html" class="feature-link">Browse Papers →</a>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-3" onclick="window.location.href='sba-library.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.1));color:#059669;">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <h3>SBA Library</h3>
+            <p>Find examples, guides and templates to help you complete your School Based Assessments.</p>
+            <a href="sba-library.html" class="feature-link">View Library →</a>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-4" onclick="window.location.href='community.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(236,72,153,0.1));color:#7c3aed;">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community</h3>
+            <p>Share quizzes, upload past papers and connect with other CXC students across the Caribbean.</p>
+            <a href="community.html" class="feature-link">Join Community →</a>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-5" onclick="window.location.href='create-quiz.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(239,68,68,0.1));color:#d97706;">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+            <h3>Create a Quiz</h3>
+            <p>Build your own quiz with manual questions, ChatGPT import or AI generation and publish it to the community.</p>
+            <a href="create-quiz.html" class="feature-link">Create Quiz →</a>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-6" onclick="window.location.href='tutor.html'" style="cursor:pointer;">
+            <div class="feature-icon" style="background:linear-gradient(135deg,rgba(0,51,102,0.12),rgba(14,165,233,0.12));color:#003366;">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>AI Tutor ✦</h3>
+            <p>Chat with your personal CXC tutor, drill topics with AI flashcards or upload a document to get help instantly.</p>
+            <a href="tutor.html" class="feature-link">Open Tutor →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 — CTA Banner -->
+    <section class="cta-band">
+      <div class="cta-band-inner">
+        <div class="cta-band-text">
+          <span class="cta-band-label">Free for Caribbean students</span>
+          <h2 class="cta-band-title">Ready to ace your exams?</h2>
+          <p class="cta-band-sub">Practice questions, past papers, AI tutoring and SBA help — all in one place, completely free.</p>
+        </div>
+        <div class="cta-band-buttons">
+          <a href="login.html" class="cta-band-btn primary">
+            <i class="fas fa-rocket"></i> Get Started Free
+          </a>
+          <a href="practice.html" class="cta-band-btn outline">
+            <i class="fas fa-book-open"></i> Browse Subjects
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer"></div>
+
+  <!-- External JavaScript -->
+  <script type="module" src="scripts/premium.js"></script>
+  <script type="module" src="scripts/main.js"></script>
+
+  <!-- Slideshow JavaScript -->
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    let autoTimer = null;
+
+    function goToSlide(index) {
+      // Exit current
+      slides[currentSlide].classList.remove('active');
+      slides[currentSlide].classList.add('exit');
+      dots[currentSlide].classList.remove('active');
+
+      setTimeout(() => {
+        slides[currentSlide].classList.remove('exit');
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+      }, 700);
+    }
+
+    function changeSlide(dir) {
+      const next = (currentSlide + dir + slides.length) % slides.length;
+      goToSlide(next);
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => changeSlide(1), 6000);
+    }
+
+    // Auto-rotate
+    resetTimer();
+  </script>
+
+  <!-- Header scroll solidification -->
+  <script>
+    // Header solidifies on scroll
+    const hdr = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  </script>
+
+  <!-- Scroll reveal -->
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+  </script>
+<script src="scripts/particles.min.js"></script>
+  <script>
+  window.addEventListener('load', function() {
+    if (typeof particlesJS === 'undefined') return;
+    
+    // Hero particles - cyan, electric blue, white
+    particlesJS('particles-hero', {
+      particles: {
+        number: { value: 160, density: { enable: true, value_area: 800 } },
+        color: { value: ['#ffffff', '#ff6600', '#4da6ff', '#a855f7', '#2d0080'] },
+        shape: { type: 'circle' },
+        opacity: { value: 1, random: true, anim: { enable: true, speed: 1, opacity_min: 0, sync: false } },
+        size: { value: 3, random: true, anim: { enable: false } },
+        line_linked: { enable: false },
+        move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: { onhover: { enable: true, mode: 'bubble' }, onclick: { enable: true, mode: 'repulse' }, resize: true },
+        modes: {
+          bubble: { distance: 250, size: 0, duration: 2, opacity: 0, speed: 3 },
+          repulse: { distance: 400, duration: 0.4 }
+        }
+      },
+      retina_detect: true
+    });
+    
+// Band/Features particles
+    particlesJS('particles-band', {
+  particles: {
+    number: { value: 80, density: { enable: true, value_area: 800 } },
+    color: { value: ['#ff6600', '#ffffff', '#4da6ff', '#a855f7', '#003d7a', '#cc4400', '#2d0080'] },
+    shape: { type: 'circle' },
+    opacity: { value: 0.5, random: false, anim: { enable: false } },
+    size: { value: 5, random: true, anim: { enable: false } },
+    line_linked: { enable: true, distance: 150, color: '#ffffff', opacity: 0.4, width: 1 },
+    move: { enable: true, speed: 6, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+  },
+  interactivity: {
+    detect_on: 'canvas',
+    events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+    modes: {
+      repulse: { distance: 200 },
+      push: { particles_nb: 4 }
+    }
+  },
+  retina_detect: true
+});
+  });
+  </script>
+</body>
+</html>
+

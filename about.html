@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us · StudentBase</title>
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .legal-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .legal-body h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .legal-updated {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .legal-body h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 1.75rem 0 0.5rem;
+    }
+    .legal-body p, .legal-body li {
+      font-size: 0.9rem;
+      color: #475569;
+      line-height: 1.75;
+    }
+    .legal-body ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+    }
+    .legal-body li { margin-bottom: 0.3rem; }
+    .legal-disclaimer {
+      background: rgba(0,51,102,0.06);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- standard header -->  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="active" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active" class="active">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><div class="legal-body">
+    <h1>About Us</h1>
+    <p class="legal-updated">Learn more about StudentBase and our mission</p>
+
+    <h2>Who We Are</h2>
+    <p>StudentBase is an independent study platform designed specifically for Caribbean students preparing for CSEC (Caribbean Secondary Education Certificate) examinations. We believe that quality educational resources should be accessible to every student, regardless of their financial situation.</p>
+
+    <h2>Our Mission</h2>
+    <p>Our mission is simple: to make quality educational resources free and accessible to all CSEC students in the Caribbean. We aim to bridge the gap between students and the study materials they need to succeed in their examinations.</p>
+
+    <h2>What We Offer</h2>
+    <ul>
+      <li><strong>Practice Questions:</strong> Thousands of multiple-choice questions across all major CSEC subjects to help you test your knowledge.</li>
+      <li><strong>Past Papers:</strong> Access to past examination papers for practice and preparation.</li>
+      <li><strong>SBA Library:</strong> Sample SBAs and guides to help you complete your School Based Assessments.</li>
+    </ul>
+
+    <h2>Our Values</h2>
+    <ul>
+      <li><strong>Accessibility:</strong> We believe education should be free for all students.</li>
+      <li><strong>Quality:</strong> We strive to provide accurate and helpful study materials.</li>
+      <li><strong>Community:</strong> We're building a community of students helping each other succeed.</li>
+      <li><strong>Integrity:</strong> We respect intellectual property and encourage proper citation and ethical use of materials.</li>
+    </ul>
+
+    <h2>Contact Us</h2>
+    <p>If you have any questions, suggestions, or concerns, please don't hesitate to reach out to us. We're always happy to hear from students and educators.</p>
+
+    <div class="legal-disclaimer">
+      <i class="fas fa-info-circle"></i> StudentBase is an independent study platform and is not affiliated with or endorsed by the Caribbean Examinations Council (CXC).
+    </div>
+  </div>
+
+  <div id="footer"></div>
+  <script type="module" src="scripts/main.js"></script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

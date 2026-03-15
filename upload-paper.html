@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" as="image" href="images/logo1.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Past Paper · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: var(--gradient-light); color: var(--dark); min-height: 100vh; }
+    .qb-field { margin-bottom: 1.1rem; }
+    .qb-field label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); margin-bottom: 0.4rem; }
+    .qb-field input, .qb-field select, .qb-field textarea { width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 0.92rem; font-family: 'Inter', sans-serif; color: var(--dark); outline: none; transition: border-color 0.2s; }
+    .qb-field input:focus, .qb-field select:focus, .qb-field textarea:focus { border-color: var(--primary); }
+    .qb-save-btn { flex: 1; padding: 0.75rem; background: var(--primary); border: none; border-radius: var(--border-radius-full); font-size: 0.9rem; font-weight: 700; color: var(--white); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 0.5rem; }
+    .qb-save-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .quiz-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--light-gray); }
+    .quiz-item:last-child { border-bottom: none; }
+    .quiz-item-name { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .quiz-item-meta { font-size: 0.75rem; color: var(--gray); margin-top: 0.1rem; }
+    .quiz-item-actions { display: flex; gap: 0.5rem; }
+    .quiz-item-btn { padding: 0.35rem 0.75rem; border-radius: var(--border-radius-full); font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .settings-card { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; overflow: hidden; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(10px); background: #0f172a; color: white; padding: 0.75rem 1.5rem; border-radius: 50px; font-size: 0.9rem; opacity: 0; transition: all 0.3s ease; z-index: 500; font-family: 'Inter', sans-serif; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    
+    /* Tab switcher styles */
+    .upload-tabs {
+      display: flex;
+      background: var(--light);
+      border-radius: 50px;
+      padding: 0.25rem;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+    .upload-tab {
+      padding: 0.55rem 1.25rem;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      color: var(--gray);
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .upload-tab.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-content { display: block; }
+    .tab-content.hidden { display: none; }
+    
+    /* Paper list item styles */
+    .paper-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--light-gray);
+      gap: 1rem;
+    }
+    .paper-list-item:last-child { border-bottom: none; }
+    .paper-list-info { flex: 1; }
+    .paper-list-title { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .paper-list-meta { font-size: 0.75rem; color: var(--gray); margin-top: 0.1rem; }
+    .paper-list-actions { display: flex; gap: 0.5rem; }
+    .btn { padding: 0.35rem 0.75rem; border-radius: var(--border-radius-full); font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-danger { background: #fef2f2; color: #ef4444; }
+  </style>
+</head>
+<body>  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <img src="images/logo1.png" alt="SB">
+      <span class="header-logo-name">StudentBase</span>
+    </a>
+    <nav class="navbar" id="navbar">
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="practice.html">Practice</a></li>
+        <li><a href="past-papers.html" class="active" class="active">Past Papers</a></li>
+        <li><a href="sba-library.html">SBA Library</a></li>
+        <li class="nav-dropdown">
+          <a href="community.html" class="nav-dropdown-toggle">Community <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:3px;"></i></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="community.html">Community Hub</a></li>
+            <li><a href="community.html#quizzes">Quizzes</a></li>
+            <li><a href="community.html#papers">Past Papers</a></li>
+            <li><a href="community.html#sbas">SBAs</a></li>
+          </ul>
+        </li>
+        <li><a href="tutor.html">AI Tutor</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div id="accountBtn" class="account-btn"></div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div><section style="padding: 2rem 0;">
+    <div style="max-width:600px;margin:0 auto;padding:1rem 1.5rem 0;">
+      <button onclick="history.back()" style="
+        background:none;border:none;
+        color:#003366;font-size:0.88rem;
+        font-weight:700;cursor:pointer;
+        font-family:'Inter',sans-serif;
+        display:flex;align-items:center;gap:0.4rem;
+        padding:0;
+      ">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+    </div>
+    <div class="container" style="max-width:700px;">
+      <div class="settings-card">
+        <div style="padding:1.5rem;border-bottom:1px solid var(--light-gray);">
+          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:0.25rem;">Upload Past Paper</h2>
+          <p style="color:var(--gray);font-size:0.88rem;">Share a past exam paper with the community.</p>
+        </div>
+        <div style="padding:1.5rem;">
+          <!-- Tab switcher -->
+          <div class="upload-tabs">
+            <button class="upload-tab active" data-tab="link" onclick="switchTab('link')">
+              <i class="fas fa-link"></i> Paste Link
+            </button>
+            <button class="upload-tab" data-tab="pdf" onclick="switchTab('pdf')">
+              <i class="fas fa-file-pdf"></i> Upload PDF
+            </button>
+          </div>
+
+          <!-- Link tab -->
+          <div class="tab-content" id="tab-link">
+            <div class="qb-field">
+              <label>Subject</label>
+              <select id="linkSubject">
+                <option value="">Select subject</option>
+              </select>
+            </div>
+            <div class="qb-field">
+              <label>Year</label>
+              <input type="number" id="linkYear" placeholder="e.g. 2024" min="2000" max="2099">
+            </div>
+            <div class="qb-field">
+              <label>Title</label>
+              <input type="text" id="linkTitle" placeholder="e.g. CSEC Mathematics Paper 2">
+            </div>
+            <div class="qb-field">
+              <label>Paste URL</label>
+              <input type="url" id="linkUrl" placeholder="https://...">
+              <small style="color:var(--gray);font-size:0.78rem;">
+                Supports direct PDF links and Google Drive share links
+              </small>
+            </div>
+            <button class="qb-save-btn" onclick="savePaperLink()">Save Paper</button>
+          </div>
+
+          <!-- PDF upload tab -->
+          <div class="tab-content hidden" id="tab-pdf">
+            <div class="qb-field">
+              <label>Subject</label>
+              <select id="pdfSubject">
+                <option value="">Select subject</option>
+              </select>
+            </div>
+            <div class="qb-field">
+              <label>Year</label>
+              <input type="number" id="pdfYear" placeholder="e.g. 2024">
+            </div>
+            <div class="qb-field">
+              <label>Title</label>
+              <input type="text" id="pdfTitle" placeholder="e.g. CSEC Mathematics Paper 2">
+            </div>
+            <div class="qb-field">
+              <label>PDF File</label>
+              <input type="file" id="pdfFile" accept=".pdf">
+            </div>
+            <button class="qb-save-btn" onclick="savePaperPdf()">Upload Paper</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-card" style="margin-top:1.5rem;">
+        <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--light-gray);"><h3 style="font-size:1rem;font-weight:800;">My Uploaded Papers</h3></div>
+        <div id="myPapersList" style="padding:1rem 1.5rem;"></div>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="toast"></div>
+
+<!-- Terms Popup Modal -->
+<div id="termsPopup" style="
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.6);z-index:9999;
+  align-items:center;justify-content:center;padding:1rem;
+">
+  <div style="background:#fff;border-radius:20px;padding:2rem;width:100%;max-width:480px;">
+    <h3 style="font-size:1.1rem;font-weight:800;color:#0f172a;margin:0 0 0.75rem;">
+      📋 Community Upload Rules
+    </h3>
+    <p style="font-size:0.85rem;color:#475569;line-height:1.6;margin-bottom:1rem;">
+      Before uploading content to StudentBase please confirm:
+    </p>
+    <ul style="font-size:0.85rem;color:#475569;line-height:1.8;padding-left:1.25rem;margin-bottom:1.25rem;">
+      <li>You own or have permission to share this content</li>
+      <li>The content is relevant to CSEC students</li>
+      <li>You will not upload inappropriate or copyrighted material</li>
+      <li>You understand uploads may be removed by admins</li>
+      <li>You have read our <a href="upload-rules.html" target="_blank" style="color:#003366;font-weight:700;">Upload Rules</a></li>
+    </ul>
+    <div style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:1.5rem;">
+      <input type="checkbox" id="termsPopupCheck" style="margin-top:3px;width:16px;height:16px;flex-shrink:0;">
+      <label for="termsPopupCheck" style="font-size:0.82rem;color:#475569;line-height:1.5;cursor:pointer;">
+        I understand and agree to the upload rules and
+        <a href="terms.html" target="_blank" style="color:#003366;font-weight:700;">Terms of Service</a>
+      </label>
+    </div>
+    <div style="display:flex;gap:0.75rem;">
+      <button onclick="declineTermsPopup()" style="
+        flex:1;padding:0.75rem;background:#f1f5f9;color:#0f172a;
+        border:none;border-radius:50px;font-size:0.88rem;
+        font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+        Cancel
+      </button>
+      <button onclick="acceptTermsPopup()" style="
+        flex:2;padding:0.75rem;background:#003366;color:#fff;
+        border:none;border-radius:50px;font-size:0.88rem;
+        font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">
+        I Agree — Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+    import { supabase } from './scripts/supabase.js';
+    import { requireAuth, updateAccountBtn } from './scripts/auth.js';
+
+    let currentUser = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await updateAccountBtn();
+      currentUser = await requireAuth();
+      if (!currentUser) return;
+      populateSubjectDropdowns();
+      renderMyPapers();
+    });
+
+    // Terms popup — shows once per session
+    function checkUploadTerms() {
+      const accepted = sessionStorage.getItem('sb_upload_terms')
+      if (!accepted) {
+        document.getElementById('termsPopup').style.display = 'flex'
+        return false
+      }
+      return true
+    }
+
+    function acceptTermsPopup() {
+      const checked = document.getElementById('termsPopupCheck').checked
+      if (!checked) { showToast('Please check the box to continue'); return }
+      sessionStorage.setItem('sb_upload_terms', 'accepted')
+      document.getElementById('termsPopup').style.display = 'none'
+    }
+
+    function declineTermsPopup() {
+      document.getElementById('termsPopup').style.display = 'none'
+      history.back()
+    }
+
+    window.acceptTermsPopup = acceptTermsPopup
+    window.declineTermsPopup = declineTermsPopup
+
+    // Show popup on page load if not accepted
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!sessionStorage.getItem('sb_upload_terms')) {
+        document.getElementById('termsPopup').style.display = 'flex'
+      }
+    })
+
+    function switchTab(tab) {
+      document.querySelectorAll('.upload-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+      document.getElementById('tab-link').style.display = tab === 'link' ? 'block' : 'none';
+      document.getElementById('tab-pdf').style.display  = tab === 'pdf'  ? 'block' : 'none';
+    }
+
+    async function populateSubjectDropdowns() {
+      const { data: subjects } = await supabase
+        .from('subjects')
+        .select('*')
+        .order('name')
+
+      const options = '<option value="">Select subject</option>' +
+        (subjects || []).map(s => `<option value="${s.name}">${s.name}</option>`).join('')
+
+      document.querySelectorAll('.subject-select').forEach(sel => sel.innerHTML = options)
+    }
+
+    // ===== SAVE LINK =====
+    async function savePaperLink() {
+      const subject = document.getElementById('linkSubject').value;
+      const year    = document.getElementById('linkYear').value;
+      const title   = document.getElementById('linkTitle').value.trim();
+      let   url     = document.getElementById('linkUrl').value.trim();
+
+      if (!subject || !year || !title || !url) { showToast('Fill in all fields'); return; }
+
+      // Auto-convert Google Drive links
+      const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) url = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+
+      const { error } = await supabase.from('papers').insert({
+        title,
+        subject,
+        year: parseInt(year),
+        type: 'link',
+        url,
+        uploaded_by: currentUser.id,
+        uploaded_by_name: currentUser.name
+      });
+
+      if (error) { showToast('Error saving paper'); return; }
+
+      showToast('Paper saved!');
+      document.getElementById('linkTitle').value = '';
+      document.getElementById('linkUrl').value = '';
+      document.getElementById('linkYear').value = '';
+      renderMyPapers();
+    }
+
+    // ===== SAVE PDF =====
+    async function savePaperPdf() {
+      const subject = document.getElementById('pdfSubject').value;
+      const year    = document.getElementById('pdfYear').value;
+      const title   = document.getElementById('pdfTitle').value.trim();
+      const file    = document.getElementById('pdfFile').files[0];
+
+      if (!subject || !year || !title || !file) { showToast('Fill in all fields'); return; }
+
+      showToast('Uploading...');
+
+      // Upload to Supabase Storage
+      const filePath = `papers/${currentUser.id}/${Date.now()}_${file.name}`;
+      const { error: uploadError } = await supabase.storage
+        .from('papers')
+        .upload(filePath, file, { contentType: 'application/pdf' });
+
+      if (uploadError) { showToast('Upload failed'); return; }
+
+      const { data: urlData } = supabase.storage.from('papers').getPublicUrl(filePath);
+
+      const { error } = await supabase.from('papers').insert({
+        title,
+        subject,
+        year: parseInt(year),
+        type: 'pdf',
+        url: urlData.publicUrl,
+        file_name: file.name,
+        uploaded_by: currentUser.id,
+        uploaded_by_name: currentUser.name
+      });
+
+      if (error) { showToast('Error saving paper'); return; }
+
+      showToast('Paper uploaded!');
+      document.getElementById('pdfTitle').value = '';
+      document.getElementById('pdfFile').value = '';
+      renderMyPapers();
+    }
+
+    // ===== RENDER MY PAPERS =====
+    async function renderMyPapers() {
+      const { data: papers } = await supabase
+        .from('papers')
+        .select('*')
+        .eq('uploaded_by', currentUser.id)
+        .order('created_at', { ascending: false });
+
+      const container = document.getElementById('myPapersList');
+      if (!papers?.length) {
+        container.innerHTML = `<p style="color:#94a3b8;font-size:0.88rem;">No papers saved yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = papers.map(p => `
+        <div class="paper-list-item" style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;border-bottom:1px solid #f1f5f9;">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">${p.title}</div>
+            <div style="font-size:0.78rem;color:#94a3b8;">${p.subject} · ${p.year || '—'} · ${p.type.toUpperCase()}</div>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button onclick="viewPaper('${p.id}')" style="padding:0.35rem 0.75rem;background:#003366;color:#fff;border:none;border-radius:50px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">View</button>
+            <button onclick="deletePaper('${p.id}')" style="padding:0.35rem 0.75rem;background:#fef2f2;color:#ef4444;border:none;border-radius:50px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewPaper(id) {
+      window.location.href = `view-paper.html?id=${id}`;
+    }
+
+    async function deletePaper(id) {
+      const { error } = await supabase.from('papers').delete().eq('id', id);
+      if (error) { showToast('Error deleting paper'); return; }
+      showToast('Paper deleted');
+      renderMyPapers();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Expose functions to global scope
+    window.switchTab = switchTab;
+    window.savePaperLink = savePaperLink;
+    window.savePaperPdf = savePaperPdf;
+    window.viewPaper = viewPaper;
+    window.deletePaper = deletePaper;
+    window.showToast = showToast;
+  </script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+{
+  "subject": "Principles of Accounts",
+  "topic": "Accounting",
+  "questions": [
+    {
+      "question": "What is an asset?",
+      "options": ["Money owed", "Resources owned", "Revenue earned", "Expenses incurred"],
+      "answer": "Resources owned"
+    },
+    {
+      "question": "What is the accounting equation?",
+      "options": ["Assets = Liabilities", "Assets = Liabilities + Capital", "Revenue = Expenses", "Capital = Assets - Liabilities"],
+      "answer": "Assets = Liabilities + Capital"
+    },
+    {
+      "question": "What is depreciation?",
+      "options": ["Increase in asset value", "Decrease in asset value over time", "Payment of debt", "Collection of revenue"],
+      "answer": "Decrease in asset value over time"
+    },
+    {
+      "question": "What is a balance sheet?",
+      "options": ["Statement of income", "Statement of financial position", "Cash flow statement", "Trial balance"],
+      "answer": "Statement of financial position"
+    },
+    {
+      "question": "What is the double entry system?",
+      "options": ["Recording transactions twice", "Every debit has a corresponding credit", "Two sets of books", "Two accounting periods"],
+      "answer": "Every debit has a corresponding credit"
+    },
+    {
+      "question": "What is capital?",
+      "options": ["Money owed to creditors", "Owner's investment in business", "Revenue earned", "Expenses paid"],
+      "answer": "Owner's investment in business"
+    },
+    {
+      "question": "What are liabilities?",
+      "options": ["Resources owned", "Money owed to others", "Profit earned", "Assets sold"],
+      "answer": "Money owed to others"
+    },
+    {
+      "question": "What is revenue?",
+      "options": ["Money spent", "Money earned from sales", "Money borrowed", "Money invested"],
+      "answer": "Money earned from sales"
+    },
+    {
+      "question": "What is an expense?",
+      "options": ["Money earned", "Money spent to run business", "Money borrowed", "Capital invested"],
+      "answer": "Money spent to run business"
+    },
+    {
+      "question": "What is a ledger?",
+      "options": ["Book of original entry", "Book of final entry", "Where transactions are recorded", "Summary of accounts"],
+      "answer": "Where transactions are recorded"
+    }
+  ]
+}

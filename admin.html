@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel · StudentBase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Reset and hide unwanted elements */
+    html, body {
+      all: unset;
+      display: block;
+      font-family: 'Public Sans', sans-serif !important;
+      background: #edf1f7 !important;
+    }
+    *, *::before, *::after { box-sizing: border-box !important; margin: 0; padding: 0; }
+    header:not(.admin-topbar) { display: none !important; }
+    footer { display: none !important; }
+    nav:not(.panel-nav) { display: none !important; }
+    .hamburger, .nav-overlay, .navbar { display: none !important; }
+
+    :root {
+      --primary:#003366;--primary-dark:#002244;--primary-mid:#1a5ea8;
+      --primary-light:#e8f0fb;--accent:#ff6600;--accent-h:#ff8533;
+      --white:#ffffff;--bg:#edf1f7;--card:#ffffff;
+      --text:#1d2630;--text-m:#6e7c8c;--text-l:#aab4be;
+      --border:#e4e9f0;
+      --success:#2ca87f;--success-l:#e6f7f2;
+      --danger:#ef4444;--danger-l:#fef0ee;
+      --warning:#f59e0b;--warning-l:#fff8e6;
+      --purple:#7c3aed;--purple-l:#f3effe;
+      --indigo:#4f46e5;--indigo-l:rgba(79,70,229,0.1);
+      --r:14px;--rs:8px;--rx:6px;--rf:50px;
+      --sh:0 2px 16px rgba(100,120,160,.07);
+      --sh-s:0 1px 8px rgba(100,120,160,.06);
+      --sh-m:0 6px 24px rgba(100,120,160,.13);
+      --sh-l:0 12px 40px rgba(0,0,0,.14);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Public Sans',sans-serif!important;background:#edf1f7!important;color:var(--text);min-height:100vh}
+
+    /* ── OVERLAY ── */
+    .panel-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,40,.45);z-index:200;backdrop-filter:blur(2px)}
+    .panel-overlay.open{display:block}
+
+    /* ── SIDEBAR ── */
+    .slide-panel{
+      position:fixed;top:0;left:0;width:min(260px,88vw);height:100vh;
+      background:#fff;border-right:1px solid var(--border);
+      z-index:201;transform:translateX(-100%);
+      transition:transform .32s cubic-bezier(.4,0,.2,1);
+      display:flex;flex-direction:column;overflow:hidden;
+    }
+    .slide-panel.open{transform:translateX(0);box-shadow:var(--sh-l)}
+    .panel-header{
+      padding:0 1.5rem;min-height:64px;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+    }
+    .panel-brand{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+    .panel-brand-mark{
+      width:34px;height:34px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-mid));
+      border-radius:10px;display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;flex-shrink:0;
+    }
+    .panel-brand-mark::after{content:'';position:absolute;top:-5px;right:-5px;width:16px;height:16px;background:var(--accent);border-radius:50%;opacity:.9}
+    .panel-brand-mark span{font-size:.8rem;font-weight:900;color:#fff;position:relative;z-index:1}
+    .panel-brand-name{font-size:1rem;font-weight:800;color:var(--primary);letter-spacing:-.3px}
+    .panel-brand-tag{font-size:.48rem;font-weight:700;background:var(--accent);color:#fff;padding:.1rem .32rem;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;margin-top:-10px}
+    .panel-close{width:28px;height:28px;border-radius:50%;background:var(--bg);border:none;color:var(--text-m);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;transition:all .18s}
+    .panel-close:hover{background:var(--border)}
+
+    /* Sidebar user card */
+    .panel-user{margin:.85rem 1rem;padding:.8rem 1rem;background:var(--bg);border-radius:var(--rs);display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+    .panel-user-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,51,102,.25)}
+    .panel-user-name{font-size:.86rem;font-weight:700;color:var(--text)}
+    .panel-user-role{font-size:.68rem;color:var(--text-m);margin-top:1px}
+
+    /* Nav */
+    .panel-nav{flex:1;overflow-y:auto;padding:.4rem 0;scrollbar-width:thin}
+    .panel-nav::-webkit-scrollbar{width:3px}
+    .panel-nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+    .nav-label{padding:.9rem 1.5rem .3rem;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:var(--text-l)}
+    .nav-item{
+      display:flex;align-items:center;gap:.72rem;padding:.62rem 1.5rem;
+      color:var(--text-m);font-size:.875rem;font-weight:500;
+      cursor:pointer;border:none;background:none;width:100%;text-align:left;
+      font-family:'Public Sans',sans-serif;border-left:3px solid transparent;transition:all .15s;
+    }
+    .nav-item:hover{color:var(--primary);background:var(--primary-light)}
+    .nav-item.active{color:var(--primary);background:var(--primary-light);border-left-color:var(--accent);font-weight:700}
+    .nav-ic{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;transition:all .15s}
+    .nav-item.active .nav-ic{background:var(--primary);color:#fff}
+    .nav-badge{margin-left:auto;background:var(--primary);color:#fff;padding:.1rem .48rem;border-radius:10px;font-size:.65rem;font-weight:700;min-width:20px;text-align:center}
+    .nav-badge.hot{background:var(--accent)}
+    .panel-footer{padding:1rem 1.25rem;border-top:1px solid var(--border);flex-shrink:0}
+    .panel-logout{width:100%;padding:.62rem 1rem;background:var(--danger-l);border:1px solid rgba(239,68,68,.18);border-radius:var(--rs);color:var(--danger);font-size:.84rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:all .18s}
+    .panel-logout:hover{background:rgba(239,68,68,.15)}
+
+    /* ── TOPBAR ── */
+    .admin-topbar{
+      position:sticky;top:0;z-index:100;background:#fff;
+      height:64px;padding:0 1.5rem;
+      display:flex;align-items:center;justify-content:space-between;
+      border-bottom:1px solid var(--border);box-shadow:var(--sh-s);
+    }
+    .tb-left{display:flex;align-items:center;gap:1rem}
+    .tb-ham{width:36px;height:36px;border-radius:var(--rs);background:var(--bg);border:none;color:var(--text-m);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s}
+    .tb-ham:hover{background:var(--border);color:var(--primary)}
+    .tb-search{position:relative;display:flex;align-items:center}
+    .tb-search i{position:absolute;left:.85rem;color:var(--text-l);font-size:.82rem}
+    .tb-search input{padding:.5rem 1rem .5rem 2.2rem;border:1.5px solid var(--border);border-radius:var(--rf);font-size:.83rem;font-family:'Public Sans',sans-serif;background:var(--bg);outline:none;width:220px;color:var(--text);transition:all .2s}
+    .tb-search input:focus{border-color:var(--primary);background:#fff;width:260px}
+    .tb-search input::placeholder{color:var(--text-l)}
+    .tb-right{display:flex;align-items:center;gap:.6rem}
+    .tb-icon{width:38px;height:38px;border-radius:var(--rs);background:var(--bg);border:none;color:var(--text-m);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .18s;position:relative}
+    .tb-icon:hover{background:var(--primary-light);color:var(--primary)}
+    .tb-icon .dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+    .tb-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,51,102,.2)}
+    .tb-sitebtn{padding:.42rem 1rem;background:var(--primary);color:#fff;border:none;border-radius:var(--rf);font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Public Sans',sans-serif;display:flex;align-items:center;gap:.4rem;transition:all .18s}
+    .tb-sitebtn:hover{background:var(--primary-dark);transform:translateY(-1px)}
+
+    /* ── MAIN ── */
+    .admin-main{padding:1.75rem 1.5rem 3rem;max-width:1240px;margin:0 auto}
+    .page-section{display:none}
+    .page-section.active{display:block;animation:fadeUp .25s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    .page-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+    .page-heading h1{font-size:1.4rem;font-weight:800;color:var(--primary)}
+
+    /* ── HERO BANNER ── */
+    .hero-banner{
+      background:linear-gradient(130deg,#002f6c 0%,#0050a8 45%,#1a75d4 100%);
+      border-radius:var(--r);padding:2rem 2rem 1.8rem;margin-bottom:1.5rem;
+      display:flex;align-items:center;justify-content:space-between;
+      overflow:hidden;position:relative;box-shadow:0 8px 32px rgba(0,51,102,.28);
+    }
+    .hero-banner::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 80% 50%,rgba(255,255,255,.06) 0%,transparent 60%),
+                radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.04) 0%,transparent 50%);
+    }
+    .hero-waves{position:absolute;bottom:0;left:0;right:0;height:60px;opacity:.08}
+    .hero-content{position:relative;z-index:1;max-width:420px}
+    .hero-eyebrow{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.6);margin-bottom:.5rem}
+    .hero-title{font-size:1.65rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:.6rem}
+    .hero-title em{color:#ffb347;font-style:normal}
+    .hero-sub{font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.55;margin-bottom:1.2rem}
+    .hero-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+    .hbtn{padding:.56rem 1.2rem;border-radius:var(--rf);font-size:.82rem;font-weight:700;cursor:pointer;font-family:'Public Sans',sans-serif;border:none;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+    .hbtn-solid{background:#fff;color:var(--primary)}
+    .hbtn-solid:hover{background:#eef2ff;transform:translateY(-1px)}
+    .hbtn-outline{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)}
+    .hbtn-outline:hover{background:rgba(255,255,255,.25)}
+
+    /* ── ROCKET ── */
+    .hero-rocket-wrap{
+      position:relative;z-index:1;flex-shrink:0;
+      width:150px;height:130px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    @media(max-width:600px){.hero-rocket-wrap{width:90px;height:90px}}
+    .rocket-svg{animation:rFloat 3s ease-in-out infinite;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+    @keyframes rFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(-8deg)}}
+    .flame-g{animation:flicker .12s ease-in-out infinite alternate;transform-origin:top center}
+    @keyframes flicker{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.25) scaleX(.86)}}
+    .trail{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:4px;height:44px;background:linear-gradient(to bottom,rgba(255,180,60,.85),transparent);border-radius:2px;animation:trailPulse 1.1s ease-in-out infinite}
+    @keyframes trailPulse{0%,100%{opacity:.8;height:44px}50%{opacity:.25;height:22px}}
+    .star{position:absolute;background:rgba(255,255,255,.75);border-radius:50%;animation:twinkle 2s ease-in-out infinite}
+    .s1{width:3px;height:3px;top:14px;right:16px;animation-delay:0s}
+    .s2{width:2px;height:2px;top:42px;right:38px;animation-delay:.7s}
+    .s3{width:4px;height:4px;top:22px;left:18px;animation-delay:1.3s}
+    .s4{width:2px;height:2px;bottom:40px;left:30px;animation-delay:.4s}
+    @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.4)}}
+
+    /* ── STATS GRID ── */
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .stat-card{
+      background:var(--card);border-radius:var(--r);padding:1.25rem;
+      box-shadow:var(--sh);border:1px solid var(--border);
+      transition:all .25s ease;position:relative;overflow:hidden;
+    }
+    .stat-card:hover{box-shadow:var(--sh-m);transform:translateY(-3px);border-color:transparent}
+    .stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sc,var(--primary));border-radius:var(--r) var(--r) 0 0}
+    .stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+    .stat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+    .stat-lbl{font-size:.75rem;color:var(--text-m);font-weight:600;text-align:right}
+    .stat-bars{display:flex;align-items:flex-end;gap:3px;height:36px;margin:.4rem 0}
+    .sbar{flex:1;border-radius:3px 3px 0 0;min-width:4px;transition:opacity .2s}
+    .stat-card:hover .sbar{opacity:.75}
+    .stat-bot{display:flex;align-items:center;justify-content:space-between}
+    .stat-val{font-size:1.65rem;font-weight:900;color:var(--text);line-height:1}
+    .stat-chip{font-size:.7rem;font-weight:700;display:flex;align-items:center;gap:.2rem;color:var(--success);background:var(--success-l);padding:.18rem .5rem;border-radius:20px}
+
+    /* ── GRID LAYOUTS ── */
+    .col2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+    .col3{display:grid;grid-template-columns:2fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+    @media(max-width:860px){.col2,.col3{grid-template-columns:1fr}}
+
+    /* ── CARD ── */
+    .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s}
+    .card:hover{box-shadow:var(--sh-m)}
+    .card-head{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+    .card-head h2{font-size:.92rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem}
+    .card-head h2 i{color:var(--accent)}
+    .card-body{padding:1.25rem 1.5rem}
+
+    /* ── QUICK ACTIONS ── */
+    .qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+    .qa-btn{padding:.9rem 1rem;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-size:.83rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif;display:flex;align-items:center;gap:.55rem;transition:all .18s}
+    .qa-btn i{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+    .qa-btn:hover{border-color:var(--primary);background:var(--primary-light);color:var(--primary);transform:translateY(-1px)}
+    .qa-btn:hover i{background:var(--primary)!important;color:#fff!important}
+
+    /* ── ACTIVITY ── */
+    .act-feed{max-height:300px;overflow-y:auto}
+    .act-item{display:flex;align-items:flex-start;gap:.8rem;padding:.82rem 0;border-bottom:1px solid var(--border)}
+    .act-item:last-child{border-bottom:none}
+    .act-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+    .act-dot.add{background:var(--success-l);color:var(--success)}
+    .act-dot.edit{background:var(--primary-light);color:var(--primary)}
+    .act-dot.delete{background:var(--danger-l);color:var(--danger)}
+    .act-text{font-size:.83rem;color:var(--text);line-height:1.4}
+    .act-time{font-size:.72rem;color:var(--text-m);margin-top:.15rem}
+
+    /* ── HEALTH ── */
+    .health-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+    .h-item{padding:.85rem 1rem;border-radius:var(--rs);border:1px solid var(--border);display:flex;align-items:center;gap:.6rem;background:var(--bg)}
+    .h-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+    .h-dot.ok{background:var(--success);box-shadow:0 0 0 3px rgba(44,168,127,.2);animation:hPulse 2s infinite}
+    .h-dot.warn{background:var(--warning)}
+    .h-dot.err{background:var(--danger)}
+    @keyframes hPulse{0%,100%{box-shadow:0 0 0 3px rgba(44,168,127,.2)}50%{box-shadow:0 0 0 6px rgba(44,168,127,.06)}}
+    .h-label{font-size:.78rem;font-weight:600;color:var(--text)}
+    .h-status{font-size:.68rem;color:var(--text-m)}
+
+    /* ── SUBJECT BREAKDOWN ── */
+    .sb-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.85rem}
+    .sb-row:last-child{margin-bottom:0}
+    .sb-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+    .sb-name{font-size:.82rem;font-weight:600;color:var(--text);min-width:92px}
+    .sb-track{flex:1;height:7px;background:var(--bg);border-radius:10px;overflow:hidden}
+    .sb-fill{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+    .sb-count{font-size:.75rem;font-weight:700;color:var(--text-m);min-width:26px;text-align:right}
+
+    /* ── RECENT USERS ── */
+    .ru-item{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--border)}
+    .ru-item:last-child{border-bottom:none}
+    .ru-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0}
+    .ru-name{font-size:.84rem;font-weight:600;color:var(--text)}
+    .ru-time{font-size:.7rem;color:var(--text-m)}
+
+    /* ── ANNOUNCEMENTS ── */
+    .ann-item{padding:.85rem;margin-bottom:.65rem;background:var(--bg);border-radius:var(--rs);border-left:3px solid var(--primary);font-size:.83rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+    .ann-title-row{font-weight:700;font-size:.82rem;margin-bottom:.2rem}
+    .ann-del{background:none;border:none;color:var(--danger);cursor:pointer;font-size:.75rem;opacity:.55;padding:0;flex-shrink:0}
+    .ann-del:hover{opacity:1}
+
+    /* ── FEEDBACK ── */
+    .fb-item{padding:1rem;background:var(--bg);border-radius:var(--rs);border-left:3px solid var(--primary);margin-bottom:.75rem}
+
+    /* ── TABLE ── */
+    .tbl-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.82rem 1.1rem;text-align:left;border-bottom:1px solid var(--border)}
+    th{background:var(--bg);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text-m);white-space:nowrap}
+    td{font-size:.85rem;color:var(--text)}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:#fafbfd}
+    .act-btns{display:flex;gap:.35rem}
+    .act-btn{width:30px;height:30px;border:none;border-radius:var(--rx);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.76rem;transition:all .18s}
+    .act-btn.edit{background:var(--primary-light);color:var(--primary)}
+    .act-btn.edit:hover{background:var(--primary);color:#fff}
+    .act-btn.del{background:var(--danger-l);color:var(--danger)}
+    .act-btn.del:hover{background:var(--danger);color:#fff}
+
+    /* ── BADGES ── */
+    .badge{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:20px;font-size:.69rem;font-weight:700}
+    .b-blue{background:var(--primary-light);color:var(--primary)}
+    .b-orange{background:rgba(255,102,0,.1);color:var(--accent)}
+    .b-green{background:var(--success-l);color:var(--success)}
+    .b-purple{background:var(--purple-l);color:var(--purple)}
+    .b-red{background:var(--danger-l);color:var(--danger)}
+    .b-gold{background:var(--warning-l);color:var(--warning)}
+    .b-teal{background:rgba(0,191,255,.1);color:#00a8d4}
+    .year-badge{background:var(--primary);color:#fff;display:inline-block;padding:.18rem .6rem;border-radius:20px;font-size:.69rem;font-weight:700}
+
+    /* ── BUTTONS ── */
+    .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.52rem 1.1rem;border-radius:var(--rf);font-size:.83rem;font-weight:700;cursor:pointer;border:none;font-family:'Public Sans',sans-serif;transition:all .18s}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .btn-accent{background:var(--accent);color:#fff}
+    .btn-accent:hover{background:var(--accent-h);transform:translateY(-1px)}
+    .btn-danger{background:var(--danger);color:#fff}
+    .btn-danger:hover{background:#dc2626}
+    .btn-ghost{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+    .btn-ghost:hover{background:var(--border)}
+    .btn-sm{padding:.36rem .8rem;font-size:.76rem}
+
+    /* ── FILTERS ── */
+    .filters{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+    .srch{position:relative;flex:1;min-width:175px}
+    .srch i{position:absolute;left:.82rem;top:50%;transform:translateY(-50%);color:var(--text-l);font-size:.8rem}
+    .srch input{width:100%;padding:.56rem 1rem .56rem 2.2rem;border:1.5px solid var(--border);border-radius:var(--rf);font-size:.84rem;font-family:'Public Sans',sans-serif;outline:none;transition:border-color .2s;background:var(--card)}
+    .srch input:focus{border-color:var(--primary)}
+    .fsel{padding:.56rem 1rem;border:1.5px solid var(--border);border-radius:var(--rf);font-size:.82rem;font-family:'Public Sans',sans-serif;background:var(--card);outline:none;cursor:pointer}
+    .fsel:focus{border-color:var(--primary)}
+
+    /* ── FORMS ── */
+    .fg{margin-bottom:1.05rem}
+    .fg label{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-m);margin-bottom:.38rem}
+    .fg input,.fg select,.fg textarea{width:100%;padding:.66rem .9rem;border:1.5px solid var(--border);border-radius:var(--rs);font-size:.88rem;font-family:'Public Sans',sans-serif;color:var(--text);outline:none;transition:border-color .2s}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--primary)}
+    .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+
+    /* Answer options */
+    .ans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1rem}
+    .ans-opt{display:flex;align-items:center;gap:.55rem;padding:.6rem .75rem;background:var(--bg);border-radius:var(--rs);border:2px solid transparent;transition:border-color .2s}
+    .ans-opt:has(input[type="radio"]:checked){border-color:var(--success);background:var(--success-l)}
+    .ans-opt input[type="radio"]{accent-color:var(--success);width:15px;height:15px}
+    .opt-lbl{font-weight:800;color:var(--primary);font-size:.82rem;min-width:15px}
+    .ans-opt input[type="text"]{flex:1;border:none;background:transparent;font-size:.85rem;font-family:'Public Sans',sans-serif;outline:none;color:var(--text)}
+
+    /* Type toggle */
+    .type-tog{display:flex;gap:.3rem;background:var(--bg);padding:.22rem;border-radius:var(--rs);width:fit-content}
+    .tt-btn{padding:.4rem .85rem;border:none;background:transparent;border-radius:var(--rx);font-size:.78rem;font-weight:600;cursor:pointer;color:var(--text-m);font-family:'Public Sans',sans-serif;transition:all .18s}
+    .tt-btn.active{background:var(--card);color:var(--primary);box-shadow:var(--sh-s)}
+
+    /* ── SETTINGS ── */
+    .sc{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);overflow:hidden;margin-bottom:1.25rem;max-width:580px;transition:box-shadow .2s}
+    .sc:hover{box-shadow:var(--sh-m)}
+    .sc-head{padding:.9rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.55rem;background:var(--bg)}
+    .sc-head h3{font-size:.9rem;font-weight:700;color:var(--text)}
+    .sc-body{padding:1.5rem}
+    .danger-zone{border-color:rgba(239,68,68,.25)!important}
+    .danger-zone .sc-head{background:var(--danger-l)}
+    .danger-zone .sc-head h3{color:var(--danger)}
+
+    /* ── MODAL ── */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:400;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:var(--card);border-radius:var(--r);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;animation:popIn .22s ease;box-shadow:var(--sh-l)}
+    @keyframes popIn{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:5}
+    .modal-head h2{font-size:1rem;font-weight:700;color:var(--text)}
+    .modal-x{width:28px;height:28px;border-radius:50%;background:var(--bg);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-m);transition:all .18s}
+    .modal-x:hover{background:var(--danger);color:#fff}
+    .modal-bod{padding:1.5rem}
+    .modal-foot{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.65rem;justify-content:flex-end}
+
+    /* ── TOAST ── */
+    .toast-wrap{position:fixed;top:1.25rem;right:1.25rem;z-index:999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
+    .toast{background:var(--card);padding:.8rem 1.2rem;border-radius:var(--rs);box-shadow:var(--sh-l);display:flex;align-items:center;gap:.65rem;min-width:240px;animation:toastIn .3s ease;border-left:4px solid var(--primary);font-size:.85rem;font-weight:500;pointer-events:all}
+    @keyframes toastIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+    .toast.success{border-left-color:var(--success)}.toast.success i{color:var(--success)}
+    .toast.error{border-left-color:var(--danger)}.toast.error i{color:var(--danger)}
+    .toast.warning{border-left-color:var(--warning)}.toast.warning i{color:var(--warning)}
+
+    /* ── CONFIRM ── */
+    .confirm-body{text-align:center;padding:2rem 1.5rem}
+    .confirm-body i{font-size:2.4rem;color:var(--warning);margin-bottom:.9rem;display:block}
+    .confirm-body h3{font-size:1.05rem;font-weight:800;margin-bottom:.4rem}
+    .confirm-body p{color:var(--text-m);font-size:.85rem;margin-bottom:1.4rem}
+    .confirm-btns{display:flex;gap:.7rem;justify-content:center}
+
+    /* ── MISC ── */
+    .info-banner{background:#eef2ff;border:1px solid #c7d2fe;border-radius:var(--rs);padding:.7rem 1rem;font-size:.83rem;color:#4338ca;margin-bottom:1.2rem}
+    .empty-state{text-align:center;padding:2.5rem 1rem;color:var(--text-m)}
+    .empty-state i{font-size:2rem;opacity:.3;margin-bottom:.7rem;display:block}
+    .empty-state p{font-size:.86rem}
+    .res-link{display:inline-flex;align-items:center;gap:.35rem;padding:.26rem .65rem;background:var(--bg);border-radius:var(--rx);font-size:.77rem;color:var(--primary);text-decoration:none}
+    .res-link:hover{background:var(--border)}
+    .res-link i{color:var(--accent)}
+
+    @media(max-width:768px){
+      .admin-main{padding:1.1rem .9rem 3rem}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .ans-grid{grid-template-columns:1fr}
+      .qa-grid{grid-template-columns:1fr 1fr}
+      .hero-rocket-wrap{width:90px;height:80px}
+      .hero-title{font-size:1.2rem}
+      .tb-search{display:none}
+      .health-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+
+<!-- SIDEBAR -->
+<aside class="slide-panel" id="slidePanel">
+  <div class="panel-header">
+    <a class="panel-brand" href="index.html">
+      <div class="panel-brand-mark"><span>SB</span></div>
+      <span class="panel-brand-name">StudentBase</span>
+      <span class="panel-brand-tag">Admin</span>
+    </a>
+    <button class="panel-close" onclick="closePanel()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="panel-user">
+    <div class="panel-user-av" id="panelAv">A</div>
+    <div>
+      <div class="panel-user-name" id="panelName">Administrator</div>
+      <div class="panel-user-role">System Administrator</div>
+    </div>
+  </div>
+  <nav class="panel-nav">
+    <p class="nav-label">Overview</p>
+    <button class="nav-item active" data-page="dashboard" onclick="showSection('dashboard')"><span class="nav-ic"><i class="fas fa-gauge-high"></i></span>Dashboard</button>
+    <p class="nav-label">Content</p>
+    <button class="nav-item" data-page="subjects" onclick="showSection('subjects')"><span class="nav-ic"><i class="fas fa-layer-group"></i></span>Subjects<span class="nav-badge" id="subBadge">0</span></button>
+    <button class="nav-item" data-page="questions" onclick="showSection('questions')"><span class="nav-ic"><i class="fas fa-circle-question"></i></span>Questions<span class="nav-badge" id="qBadge">0</span></button>
+    <button class="nav-item" data-page="papers" onclick="showSection('papers')"><span class="nav-ic"><i class="fas fa-file-pdf"></i></span>Past Papers<span class="nav-badge" id="pBadge">0</span></button>
+    <button class="nav-item" data-page="sba" onclick="showSection('sba')"><span class="nav-ic"><i class="fas fa-book"></i></span>SBA Library<span class="nav-badge" id="sbaBadge">0</span></button>
+    <p class="nav-label">People</p>
+    <button class="nav-item" data-page="users" onclick="showSection('users')"><span class="nav-ic"><i class="fas fa-users"></i></span>Students<span class="nav-badge" id="uBadge">0</span></button>
+    <p class="nav-label">Platform</p>
+    <button class="nav-item" data-page="announcements" onclick="showSection('announcements')"><span class="nav-ic"><i class="fas fa-bullhorn"></i></span>Announcements<span class="nav-badge hot" id="annBadge">0</span></button>
+    <button class="nav-item" data-page="feedback" onclick="showSection('feedback')"><span class="nav-ic"><i class="fas fa-comment-dots"></i></span>Feedback</button>
+    <button class="nav-item" data-page="settings" onclick="showSection('settings')"><span class="nav-ic"><i class="fas fa-gear"></i></span>Settings</button>
+  </nav>
+  <div class="panel-footer">
+    <button class="panel-logout" onclick="adminLogout()"><i class="fas fa-right-from-bracket"></i>Sign Out</button>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<header class="admin-topbar">
+  <div class="tb-left">
+    <button class="tb-ham" onclick="togglePanel()"><i class="fas fa-bars"></i></button>
+    <div class="tb-search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search… (Ctrl+K)" id="globalSearch" onkeyup="handleGlobalSearch(event)">
+    </div>
+  </div>
+  <div class="tb-right">
+    <button class="tb-icon" onclick="showSection('announcements')" title="Announcements"><i class="fas fa-bell"></i><span class="dot"></span></button>
+    <button class="tb-icon" onclick="showSection('feedback')" title="Feedback inbox"><i class="fas fa-inbox"></i></button>
+    <button class="tb-sitebtn" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i>Back to Site</button>
+    <div class="tb-avatar" id="tbAv" onclick="showSection('settings')" title="Profile">A</div>
+</header>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- MAIN -->
+<main class="admin-main">
+
+<!-- ══ DASHBOARD ══ -->
+<section class="page-section active" id="page-dashboard">
+
+  <!-- Hero -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <p class="hero-eyebrow"><i class="fas fa-star" style="color:#ffb347;margin-right:4px"></i>StudentBase Admin Panel</p>
+      <h1 class="hero-title">Welcome back, <em id="heroName">Admin</em>!</h1>
+      <p class="hero-sub">Manage CSEC content, broadcast announcements, and monitor your platform — all in one place.</p>
+      <div class="hero-btns">
+        <button class="hbtn hbtn-solid" onclick="setTimeout(()=>{showSection('questions');setTimeout(()=>openModal('questionModal'),100)},0)"><i class="fas fa-plus"></i>Add Question</button>
+        <button class="hbtn hbtn-outline" onclick="showSection('announcements')"><i class="fas fa-bullhorn"></i>Broadcast</button>
+      </div>
+    </div>
+    <div class="hero-rocket-wrap">
+      <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div><div class="star s4"></div>
+      <div class="trail"></div>
+      <svg class="rocket-svg" width="96" height="116" viewBox="0 0 96 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="48" cy="56" rx="18" ry="32" fill="url(#rBody)"/>
+        <path d="M48 10C38 28 29 42 29 56L67 56C67 42 58 28 48 10Z" fill="url(#rNose)"/>
+        <circle cx="48" cy="51" r="8.5" fill="white" opacity=".92"/>
+        <circle cx="48" cy="51" r="5.5" fill="url(#rWin)"/>
+        <circle cx="46" cy="49" r="1.5" fill="rgba(255,255,255,.75)"/>
+        <path d="M29 72L19 90L29 82Z" fill="url(#rFin)"/>
+        <path d="M67 72L77 90L67 82Z" fill="url(#rFin)"/>
+        <ellipse cx="48" cy="88" rx="14" ry="5" fill="#b8c2d0"/>
+        <g class="flame-g">
+          <ellipse cx="48" cy="97" rx="9" ry="13" fill="url(#fOut)"/>
+          <ellipse cx="48" cy="96" rx="5.5" ry="10" fill="url(#fIn)"/>
+          <ellipse cx="48" cy="94" rx="2.5" ry="5.5" fill="white" opacity=".8"/>
+        </g>
+        <defs>
+          <linearGradient id="rBody" x1="29" y1="24" x2="67" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#e8edf8"/><stop offset="1" stop-color="#c5cfe0"/></linearGradient>
+          <linearGradient id="rNose" x1="48" y1="10" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6600"/><stop offset="1" stop-color="#ff9940"/></linearGradient>
+          <radialGradient id="rWin" cx="50%" cy="35%" r="55%"><stop stop-color="#7ec8f5"/><stop offset="1" stop-color="#2980b9"/></radialGradient>
+          <linearGradient id="rFin" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#ff6600"/><stop offset="1" stop-color="#cc4400"/></linearGradient>
+          <linearGradient id="fOut" x1="48" y1="88" x2="48" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#ff6600" stop-opacity=".9"/><stop offset="1" stop-color="#ffcc00" stop-opacity="0"/></linearGradient>
+          <linearGradient id="fIn" x1="48" y1="88" x2="48" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#ffdd00"/><stop offset="1" stop-color="#ff8800" stop-opacity="0"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <!-- decorative waves -->
+    <svg class="hero-waves" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 L0 60Z" fill="white"/></svg>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card" style="--sc:#003366"><div class="stat-top"><div class="stat-icon" style="background:var(--primary-light);color:var(--primary)"><i class="fas fa-question-circle"></i></div><span class="stat-lbl">Questions</span></div><div class="stat-bars" id="sc1"></div><div class="stat-bot"><div class="stat-val" id="totalQuestions">0</div><div class="stat-chip"><i class="fas fa-arrow-up" style="font-size:.55rem"></i>Live</div></div></div>
+    <div class="stat-card" style="--sc:#ff6600"><div class="stat-top"><div class="stat-icon" style="background:rgba(255,102,0,.1);color:var(--accent)"><i class="fas fa-file-pdf"></i></div><span class="stat-lbl">Past Papers</span></div><div class="stat-bars" id="sc2"></div><div class="stat-bot"><div class="stat-val" id="totalPapers">0</div><div class="stat-chip"><i class="fas fa-arrow-up" style="font-size:.55rem"></i>Live</div></div></div>
+    <div class="stat-card" style="--sc:#2ca87f"><div class="stat-top"><div class="stat-icon" style="background:var(--success-l);color:var(--success)"><i class="fas fa-book"></i></div><span class="stat-lbl">SBA Resources</span></div><div class="stat-bars" id="sc3"></div><div class="stat-bot"><div class="stat-val" id="totalSBA">0</div><div class="stat-chip"><i class="fas fa-arrow-up" style="font-size:.55rem"></i>Live</div></div></div>
+    <div class="stat-card" style="--sc:#7c3aed"><div class="stat-top"><div class="stat-icon" style="background:var(--purple-l);color:var(--purple)"><i class="fas fa-users"></i></div><span class="stat-lbl">Students</span></div><div class="stat-bars" id="sc4"></div><div class="stat-bot"><div class="stat-val" id="totalUsers">0</div><div class="stat-chip"><i class="fas fa-arrow-up" style="font-size:.55rem"></i>Live</div></div></div>
+    <div class="stat-card" style="--sc:#4f46e5"><div class="stat-top"><div class="stat-icon" style="background:var(--indigo-l);color:var(--indigo)"><i class="fas fa-book-open"></i></div><span class="stat-lbl">Subjects</span></div><div class="stat-bars" id="sc5"></div><div class="stat-bot"><div class="stat-val" id="totalSubjects">0</div><div class="stat-chip"><i class="fas fa-check" style="font-size:.55rem"></i>Active</div></div></div>
+  </div>
+
+  <!-- Row 1 -->
+  <div class="col2">
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-bolt"></i>Quick Actions</h2></div>
+      <div class="card-body">
+        <div class="qa-grid">
+          <button class="qa-btn" onclick="setTimeout(()=>{showSection('questions');setTimeout(()=>openModal('questionModal'),100)},0)"><i style="background:var(--primary-light);color:var(--primary)" class="fas fa-plus"></i>Add Question</button>
+          <button class="qa-btn" onclick="setTimeout(()=>{showSection('papers');setTimeout(()=>openModal('paperModal'),100)},0)"><i style="background:rgba(255,102,0,.12);color:var(--accent)" class="fas fa-file-pdf"></i>Add Paper</button>
+          <button class="qa-btn" onclick="setTimeout(()=>{showSection('sba');setTimeout(()=>openModal('sbaModal'),100)},0)"><i style="background:var(--success-l);color:var(--success)" class="fas fa-book"></i>Add SBA</button>
+          <button class="qa-btn" onclick="setTimeout(()=>{showSection('subjects');setTimeout(()=>openModal('subjectModal'),100)},0)"><i style="background:var(--purple-l);color:var(--purple)" class="fas fa-layer-group"></i>Add Subject</button>
+          <button class="qa-btn" onclick="showSection('users')"><i style="background:var(--indigo-l);color:var(--indigo)" class="fas fa-users"></i>Manage Users</button>
+          <button class="qa-btn" onclick="showSection('announcements')"><i style="background:var(--warning-l);color:var(--warning)" class="fas fa-bullhorn"></i>Broadcast</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-heart-pulse"></i>Platform Health</h2></div>
+      <div class="card-body"><div class="health-grid">
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">Supabase DB</div><div class="h-status">Connected</div></div></div>
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">Quiz Worker</div><div class="h-status">Online</div></div></div>
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">Tutor Worker</div><div class="h-status">Online</div></div></div>
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">Auth Service</div><div class="h-status">Running</div></div></div>
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">File Storage</div><div class="h-status">Available</div></div></div>
+        <div class="h-item"><div class="h-dot ok"></div><div><div class="h-label">Cloudflare CDN</div><div class="h-status">Live</div></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="col3">
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-clock-rotate-left"></i>Recent Activity</h2><button class="btn btn-ghost btn-sm" onclick="clearActivityLog()"><i class="fas fa-trash"></i>Clear</button></div>
+      <div style="padding:0 1.5rem 1rem"><div class="act-feed" id="activityList"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-user-plus"></i>New Students</h2></div>
+      <div class="card-body" style="padding:.5rem 1.25rem 1.1rem"><div id="recentUsersList"><div class="empty-state"><i class="fas fa-users"></i><p>Loading…</p></div></div></div>
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="card">
+    <div class="card-head"><h2><i class="fas fa-chart-bar"></i>Content by Subject</h2></div>
+    <div class="card-body"><div id="subjectBreakdown" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.5rem 2rem"></div></div>
+  </div>
+
+</section>
+
+<!-- ══ QUESTIONS ══ -->
+<section class="page-section" id="page-questions">
+  <div class="page-heading"><h1>Practice Questions</h1><div style="display:flex;gap:.65rem"><button onclick="openPasteImport()" class="btn btn-ghost"><i class="fas fa-paste"></i>Import from AI</button><button class="btn btn-accent" onclick="openModal('questionModal')"><i class="fas fa-plus"></i>Add Question</button></div></div>
+  <div class="card">
+    <div class="card-head"><div class="filters"><div class="srch"><i class="fas fa-search"></i><input type="text" id="questionSearch" placeholder="Search questions…" oninput="filterQuestions()"></div><select class="fsel" id="questionFilter" onchange="filterQuestions()"><option value="">All Subjects</option></select></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Subject</th><th>Question</th><th>Answer</th><th>Actions</th></tr></thead><tbody id="questionsTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ══ PAPERS ══ -->
+<section class="page-section" id="page-papers">
+  <div class="page-heading"><h1>Past Papers</h1><button class="btn btn-accent" onclick="openModal('paperModal')"><i class="fas fa-plus"></i>Add Paper</button></div>
+  <div class="card">
+    <div class="card-head"><div class="filters"><div class="srch"><i class="fas fa-search"></i><input type="text" id="paperSearch" placeholder="Search papers…" oninput="filterPapers()"></div><select class="fsel" id="paperSubjectFilter" onchange="filterPapers()"><option value="">All Subjects</option></select><select class="fsel" id="paperYearFilter" onchange="filterPapers()"><option value="">All Years</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Subject</th><th>Title</th><th>Year</th><th>Type</th><th>Link</th><th>Actions</th></tr></thead><tbody id="papersTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ══ SBA ══ -->
+<section class="page-section" id="page-sba">
+  <div class="page-heading"><h1>SBA Library</h1><button class="btn btn-accent" onclick="openModal('sbaModal')"><i class="fas fa-plus"></i>Add SBA Resource</button></div>
+  <div class="card">
+    <div class="card-head"><div class="filters"><div class="srch"><i class="fas fa-search"></i><input type="text" id="sbaSearch" placeholder="Search SBA…" oninput="filterSBA()"></div><select class="fsel" id="sbaSubjectFilter" onchange="filterSBA()"><option value="">All Subjects</option></select><select class="fsel" id="sbaTypeFilter" onchange="filterSBA()"><option value="">All Types</option><option value="sample">Sample SBA</option><option value="guide">Guide</option><option value="template">Template</option><option value="rubric">Rubric</option></select></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Subject</th><th>Title</th><th>Type</th><th>Link</th><th>Actions</th></tr></thead><tbody id="sbaTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ══ USERS ══ -->
+<section class="page-section" id="page-users">
+  <div class="page-heading"><h1>Students &amp; Users</h1><div id="addUserBtnContainer" style="display:none"><button onclick="document.getElementById('addUserModal').style.display='flex'" class="btn btn-primary"><i class="fas fa-user-plus"></i>Add User</button></div></div>
+  <div class="card">
+    <div class="card-head"><div class="filters"><div class="srch"><i class="fas fa-search"></i><input type="text" id="userSearch" placeholder="Search users…" oninput="filterUsers()"></div></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ══ SUBJECTS ══ -->
+<section class="page-section" id="page-subjects">
+  <div class="page-heading"><h1>Subjects</h1><button class="btn btn-accent" onclick="openModal('subjectModal')"><i class="fas fa-plus"></i>Add Subject</button></div>
+  <div class="info-banner"><i class="fas fa-info-circle"></i> Subjects added here appear in every dropdown across the platform automatically.</div>
+  <div class="card">
+    <div class="card-head"><div class="filters"><div class="srch"><i class="fas fa-search"></i><input type="text" id="subjectSearch" placeholder="Search subjects…" oninput="filterSubjects()"></div><select class="fsel" id="subjectCatFilter" onchange="filterSubjects()"><option value="">All Categories</option><option value="science">Science</option><option value="humanities">Humanities</option><option value="technical">Technical</option><option value="language">Language</option><option value="business">Business</option><option value="mathematics">Mathematics</option><option value="other">Other</option></select></div></div>
+    <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Key</th><th>Icon</th><th>Category</th><th>Actions</th></tr></thead><tbody id="subjectsTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ══ ANNOUNCEMENTS ══ -->
+<section class="page-section" id="page-announcements">
+  <div class="page-heading"><h1>Announcements</h1></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem" class="ann-grid">
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-bullhorn"></i>Broadcast Message</h2></div>
+      <div class="card-body">
+        <p style="font-size:.82rem;color:var(--text-m);margin-bottom:.85rem">Post a platform-wide announcement visible to all students.</p>
+        <div class="fg"><label>Title</label><input type="text" id="annTitle" placeholder="e.g. New CSEC papers added!"></div>
+        <div class="fg"><label>Message</label><textarea id="annMessage" rows="4" placeholder="Write your message…" style="width:100%;padding:.8rem;border:1.5px solid var(--border);border-radius:var(--rs);font-family:'Public Sans',sans-serif;font-size:.86rem;resize:vertical;outline:none"></textarea></div>
+        <div class="fg"><label>Type</label><select id="annType"><option value="info">📢 Info</option><option value="update">🆕 Update</option><option value="maintenance">🔧 Maintenance</option><option value="exam">📝 Exam Alert</option></select></div>
+        <button class="btn btn-accent" onclick="postAnnouncement()"><i class="fas fa-paper-plane"></i>Post Announcement</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2><i class="fas fa-list"></i>Posted</h2><button class="btn btn-ghost btn-sm" onclick="clearAnnouncements()"><i class="fas fa-trash"></i>Clear All</button></div>
+      <div class="card-body"><div id="announcementList" style="max-height:340px;overflow-y:auto"><div class="empty-state"><i class="fas fa-bullhorn"></i><p>No announcements yet</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEEDBACK ══ -->
+<section class="page-section" id="page-feedback">
+  <div class="page-heading"><h1>Feedback Inbox</h1><button class="btn btn-ghost" onclick="loadFeedback()"><i class="fas fa-rotate-right"></i>Refresh</button></div>
+  <div class="card">
+    <div class="card-head"><h2><i class="fas fa-comment-dots"></i>Student Feedback</h2></div>
+    <div class="card-body"><div id="feedbackList"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading…</p></div></div></div>
+  </div>
+</section>
+
+<!-- ══ SETTINGS ══ -->
+<section class="page-section" id="page-settings">
+  <div class="page-heading"><h1>Admin Settings</h1></div>
+  <div class="sc"><div class="sc-head"><i class="fas fa-user-shield" style="color:var(--primary)"></i><h3>My Profile</h3></div><div class="sc-body"><div class="fg"><label>Display Name</label><input type="text" id="settingsName" placeholder="Your name"></div><div class="fg"><label>Email</label><input type="email" id="settingsEmail"></div><button class="btn btn-primary" onclick="saveAdminProfile()"><i class="fas fa-save"></i>Save Profile</button></div></div>
+  <div class="sc"><div class="sc-head"><i class="fas fa-lock" style="color:var(--accent)"></i><h3>Change Password</h3></div><div class="sc-body"><div class="fg"><label>New Password</label><input type="password" id="settingsNewPw" placeholder="New password (6+ chars)"></div><div class="fg"><label>Confirm Password</label><input type="password" id="settingsConfirmPw" placeholder="Confirm new password"></div><button class="btn btn-accent" onclick="saveAdminPassword()"><i class="fas fa-save"></i>Update Password</button></div></div>
+  <div class="sc danger-zone"><div class="sc-head"><i class="fas fa-triangle-exclamation" style="color:var(--danger)"></i><h3>Danger Zone</h3></div><div class="sc-body"><p style="font-size:.85rem;color:var(--text-m);margin-bottom:1rem">Permanently delete all questions, papers, and SBA resources. Cannot be undone.</p><button class="btn btn-danger" onclick="confirmClearAllData()"><i class="fas fa-trash"></i>Clear All Content</button></div></div>
+</section>
+
+</main>
+
+<!-- MODALS -->
+<!-- Question -->
+<div class="modal-overlay" id="questionModal"><div class="modal-box">
+  <div class="modal-head"><h2 id="questionModalTitle">Add Question</h2><button class="modal-x" onclick="closeModal('questionModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><input type="hidden" id="questionId"><div class="fg"><label>Subject</label><select id="questionSubject"><option value="">Select Subject</option></select></div><div class="fg"><label>Question Text</label><textarea id="questionText" rows="3" placeholder="Enter your question…"></textarea></div><div class="fg"><label>Answer Options — select the correct one</label><div class="ans-grid"><div class="ans-opt"><input type="radio" name="correctAnswer" value="A"><span class="opt-lbl">A</span><input type="text" id="optionA" placeholder="Option A"></div><div class="ans-opt"><input type="radio" name="correctAnswer" value="B"><span class="opt-lbl">B</span><input type="text" id="optionB" placeholder="Option B"></div><div class="ans-opt"><input type="radio" name="correctAnswer" value="C"><span class="opt-lbl">C</span><input type="text" id="optionC" placeholder="Option C"></div><div class="ans-opt"><input type="radio" name="correctAnswer" value="D"><span class="opt-lbl">D</span><input type="text" id="optionD" placeholder="Option D"></div></div></div><div class="fg"><label>Explanation (optional)</label><textarea id="questionExplanation" rows="2" placeholder="Explain the correct answer…"></textarea></div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('questionModal')">Cancel</button><button class="btn btn-accent" onclick="saveQuestion()"><i class="fas fa-save"></i>Save</button></div>
+</div></div>
+
+<!-- Paper -->
+<div class="modal-overlay" id="paperModal"><div class="modal-box">
+  <div class="modal-head"><h2 id="paperModalTitle">Add Past Paper</h2><button class="modal-x" onclick="closeModal('paperModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><input type="hidden" id="paperId"><div class="form-row"><div class="fg"><label>Subject</label><select id="paperSubject"><option value="">Select Subject</option></select></div><div class="fg"><label>Year</label><select id="paperYear"><option value="">Select Year</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div></div><div class="fg"><label>Title</label><input type="text" id="paperTitle" placeholder="e.g. CSEC Mathematics Paper 2"></div><div class="fg"><label>Resource Type</label><div class="type-tog"><button type="button" class="tt-btn active" data-type="link" onclick="selectPaperType('link')"><i class="fas fa-link"></i> Link</button><button type="button" class="tt-btn" data-type="pdf" onclick="selectPaperType('pdf')"><i class="fas fa-file-pdf"></i> PDF</button></div></div><div class="fg" id="paperLinkGroup"><label>URL</label><input type="url" id="paperUrl" placeholder="https://…"></div><div class="fg" id="paperFileGroup" style="display:none"><label>Upload PDF</label><input type="file" id="paperFile" accept=".pdf"></div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('paperModal')">Cancel</button><button class="btn btn-accent" onclick="savePaper()"><i class="fas fa-save"></i>Save</button></div>
+</div></div>
+
+<!-- SBA -->
+<div class="modal-overlay" id="sbaModal"><div class="modal-box">
+  <div class="modal-head"><h2 id="sbaModalTitle">Add SBA Resource</h2><button class="modal-x" onclick="closeModal('sbaModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><input type="hidden" id="sbaId"><div class="form-row"><div class="fg"><label>Subject</label><select id="sbaSubject"><option value="">Select Subject</option></select></div><div class="fg"><label>Type</label><select id="sbaType"><option value="">Select Type</option><option value="sample">Sample SBA</option><option value="guide">Guide</option><option value="template">Template</option><option value="rubric">Rubric</option></select></div></div><div class="fg"><label>Title</label><input type="text" id="sbaTitle" placeholder="e.g. Biology SBA Guide"></div><div class="fg"><label>Resource Type</label><div class="type-tog"><button type="button" class="tt-btn active" data-type="link" onclick="selectSBAType('link')"><i class="fas fa-link"></i> Link</button><button type="button" class="tt-btn" data-type="pdf" onclick="selectSBAType('pdf')"><i class="fas fa-file-pdf"></i> PDF</button></div></div><div class="fg" id="sbaLinkGroup"><label>URL</label><input type="url" id="sbaUrl" placeholder="https://…"></div><div class="fg" id="sbaFileGroup" style="display:none"><label>Upload PDF</label><input type="file" id="sbaFile" accept=".pdf"></div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('sbaModal')">Cancel</button><button class="btn btn-accent" onclick="saveSBA()"><i class="fas fa-save"></i>Save</button></div>
+</div></div>
+
+<!-- Subject -->
+<div class="modal-overlay" id="subjectModal"><div class="modal-box">
+  <div class="modal-head"><h2 id="subjectModalTitle">Add Subject</h2><button class="modal-x" onclick="closeModal('subjectModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><div class="info-banner"><i class="fas fa-info-circle"></i> Once saved, appears in every dropdown automatically.</div><input type="hidden" id="subjectId"><div class="fg"><label>Subject Name</label><input type="text" id="subjectName" placeholder="e.g. Electrical Technology"></div><div class="fg"><label>Short Key (lowercase, no spaces)</label><input type="text" id="subjectKey" placeholder="e.g. electrical"></div><div class="fg"><label>Font Awesome Icon</label><input type="text" id="subjectIcon" placeholder="e.g. fa-bolt"></div><div class="fg"><label>Category</label><select id="subjectCategory"><option value="science">Science</option><option value="humanities">Humanities</option><option value="technical">Technical</option><option value="language">Language</option><option value="business">Business</option><option value="mathematics">Mathematics</option><option value="other">Other</option></select></div><div class="fg"><label>Description</label><input type="text" id="subjectDesc" placeholder="Short description"></div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('subjectModal')">Cancel</button><button class="btn btn-accent" onclick="saveSubject()"><i class="fas fa-save"></i>Save</button></div>
+</div></div>
+
+<!-- Confirm -->
+<div class="modal-overlay" id="confirmModal"><div class="modal-box" style="max-width:370px">
+  <div class="modal-bod"><div class="confirm-body"><i class="fas fa-exclamation-triangle"></i><h3>Are you sure?</h3><p id="confirmMessage">This cannot be undone.</p><div class="confirm-btns"><button class="btn btn-ghost" onclick="closeModal('confirmModal')">Cancel</button><button class="btn btn-danger" id="confirmDeleteBtn"><i class="fas fa-trash"></i>Delete</button></div></div></div>
+</div></div>
+
+<!-- Add User -->
+<div class="modal-overlay" id="addUserModal"><div class="modal-box">
+  <div class="modal-head"><h2>Add New User</h2><button class="modal-x" onclick="closeModal('addUserModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><div class="fg"><label>Full Name</label><input type="text" id="newUserName" placeholder="Enter full name"></div><div class="fg"><label>Email Address</label><input type="email" id="newUserEmail" placeholder="Enter email address"></div><div class="fg"><label>Password</label><input type="password" id="newUserPassword" placeholder="Enter password (6+ characters)"></div><div class="fg"><label>Role</label><select id="newUserRole"><option value="user">User</option><option value="admin">Admin</option></select></div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('addUserModal')">Cancel</button><button class="btn btn-accent" onclick="createNewUser()"><i class="fas fa-plus"></i>Create User</button></div>
+</div></div>
+
+<!-- Paste Import -->
+<div class="modal-overlay" id="pasteImportModal"><div class="modal-box" style="max-width:650px">
+  <div class="modal-head"><h2><i class="fas fa-robot" style="color:var(--accent);margin-right:.4rem"></i>Import Questions from AI</h2><button class="modal-x" onclick="closeModal('pasteImportModal')"><i class="fas fa-times"></i></button></div>
+  <div class="modal-bod"><div class="fg"><label>Select Subject</label><select id="importSubject"><option value="">Select Subject</option></select></div><div class="fg"><label>Paste Questions</label><textarea id="pasteContent" rows="12" placeholder="Paste your ChatGPT/AI questions here…&#10;&#10;Q1: Question text&#10;A. Option&#10;B. Option ✓&#10;C. Option&#10;D. Option"></textarea></div><div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:.8rem;font-size:.8rem;color:#c2410c"><strong><i class="fas fa-info-circle"></i> Auto-detects</strong> correct answer marked with ✓ or *</div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('pasteImportModal')">Cancel</button><button class="btn btn-accent" onclick="processPastedQuestions()"><i class="fas fa-magic"></i>Import Questions</button></div>
+</div></div>
+
+<script type="module">
+import { supabase } from './scripts/supabase.js'
+import { updateAccountBtn } from './scripts/auth.js'
+
+let currentUser = null
+const AC = ['#003366','#ff6600','#2ca87f','#7c3aed','#4f46e5','#f59e0b','#ef4444','#0891b2']
+
+// AUTH
+document.addEventListener('DOMContentLoaded', async () => {
+  await updateAccountBtn()
+  const { data:{ session } } = await supabase.auth.getSession()
+  if (!session) { window.location.href='login.html'; return }
+  const { data:profile } = await supabase.from('profiles').select('*').eq('id',session.user.id).single()
+  if (!profile||profile.role!=='admin') { window.location.href='dashboard.html'; return }
+  currentUser = { ...profile, email:session.user.email }
+  const n = currentUser.name||'Admin', init = n.charAt(0).toUpperCase()
+  document.getElementById('heroName').textContent = n
+  document.getElementById('panelName').textContent = n
+  document.getElementById('panelAv').textContent = init
+  document.getElementById('tbAv').textContent = init
+  if (currentUser.username==='cxi3administrator') {
+    const b=document.getElementById('addUserBtnContainer'); if(b) b.style.display='flex'
+  }
+  window.currentUser = currentUser
+})
+
+// STORAGE
+const KEYS={questions:'sb_questions',papers:'sb_papers',sba:'sb_sba',users:'sb_users',activity:'sb_activity',subjects:'sb_subjects',announcements:'sb_announcements'}
+const gd=k=>JSON.parse(localStorage.getItem(k)||'[]')
+const sd=(k,d)=>localStorage.setItem(k,JSON.stringify(d))
+
+function initData(){
+  if(!localStorage.getItem(KEYS.questions))sd(KEYS.questions,[])
+  if(!localStorage.getItem(KEYS.papers))sd(KEYS.papers,[])
+  if(!localStorage.getItem(KEYS.sba))sd(KEYS.sba,[])
+  if(!localStorage.getItem(KEYS.activity))sd(KEYS.activity,[])
+  if(!localStorage.getItem(KEYS.announcements))sd(KEYS.announcements,[])
+  if(!localStorage.getItem(KEYS.subjects))sd(KEYS.subjects,[
+    {id:'sub_math',name:'Mathematics',key:'math',icon:'fa-calculator',category:'mathematics',description:'Algebra, geometry, trigonometry.'},
+    {id:'sub_english',name:'English',key:'english',icon:'fa-book',category:'humanities',description:'Grammar, comprehension, vocabulary.'},
+    {id:'sub_biology',name:'Biology',key:'biology',icon:'fa-dna',category:'science',description:'Cell biology, genetics, ecology.'},
+    {id:'sub_chemistry',name:'Chemistry',key:'chemistry',icon:'fa-atom',category:'science',description:'Atomic structure, reactions.'},
+    {id:'sub_physics',name:'Physics',key:'physics',icon:'fa-rocket',category:'science',description:'Mechanics, waves, electricity.'},
+    {id:'sub_social',name:'Social Studies',key:'social',icon:'fa-globe-americas',category:'humanities',description:'Caribbean history, citizenship.'},
+    {id:'sub_spanish',name:'Spanish',key:'spanish',icon:'fa-comments',category:'language',description:'Vocabulary, grammar, conversation.'},
+    {id:'sub_history',name:'History',key:'history',icon:'fa-landmark',category:'humanities',description:'Caribbean and world history.'},
+    {id:'sub_geography',name:'Geography',key:'geography',icon:'fa-map-marked-alt',category:'science',description:'Physical and human geography.'},
+    {id:'sub_accounts',name:'Principles of Accounts',key:'accounts',icon:'fa-file-invoice',category:'business',description:'Accounting and bookkeeping.'},
+    {id:'sub_business',name:'Principles of Business',key:'business',icon:'fa-briefcase',category:'business',description:'Business concepts, marketing.'},
+    {id:'sub_it',name:'Information Technology',key:'it',icon:'fa-laptop',category:'technical',description:'Hardware, software, networking.'}
+  ])
+}
+
+// PANEL
+function openPanel(){document.getElementById('slidePanel').classList.add('open');document.getElementById('panelOverlay').classList.add('open')}
+function closePanel(){document.getElementById('slidePanel').classList.remove('open');document.getElementById('panelOverlay').classList.remove('open')}
+function togglePanel(){document.getElementById('slidePanel').classList.toggle('open');document.getElementById('panelOverlay').classList.toggle('open')}
+
+// NAV
+function showSection(name){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'))
+  const t=document.getElementById('page-'+name);if(t)t.classList.add('active')
+  document.querySelectorAll('.nav-item').forEach(l=>l.classList.remove('active'))
+  const l=document.querySelector(`.nav-item[data-page="${name}"]`);if(l)l.classList.add('active')
+  closePanel()
+  if(name==='dashboard'){updateStats();renderActivity();renderRecentUsers();renderSubjectBreakdown()}
+  if(name==='questions')renderQuestions()
+  if(name==='papers')renderPapers()
+  if(name==='sba')renderSBA()
+  if(name==='users')renderUsers()
+  if(name==='subjects')renderSubjects()
+  if(name==='announcements')renderAnnouncements()
+  if(name==='feedback')loadFeedback()
+  if(name==='settings')loadSettingsForm()
+}
+
+// MODALS
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open')
+  const r={
+    questionModal:()=>{['questionId','questionText','optionA','optionB','optionC','optionD','questionExplanation'].forEach(f=>{const e=document.getElementById(f);if(e)e.value=''});document.getElementById('questionSubject').value='';document.querySelectorAll('input[name="correctAnswer"]').forEach(r=>r.checked=false);document.getElementById('questionModalTitle').textContent='Add Question'},
+    paperModal:()=>{['paperId','paperTitle','paperUrl'].forEach(f=>{const e=document.getElementById(f);if(e)e.value=''});document.getElementById('paperSubject').value='';document.getElementById('paperYear').value='';document.getElementById('paperModalTitle').textContent='Add Past Paper';selectPaperType('link')},
+    sbaModal:()=>{['sbaId','sbaTitle','sbaUrl'].forEach(f=>{const e=document.getElementById(f);if(e)e.value=''});document.getElementById('sbaSubject').value='';document.getElementById('sbaType').value='';document.getElementById('sbaModalTitle').textContent='Add SBA Resource';selectSBAType('link')},
+    subjectModal:()=>{['subjectId','subjectName','subjectKey','subjectIcon','subjectDesc'].forEach(f=>{const e=document.getElementById(f);if(e)e.value=''});document.getElementById('subjectCategory').value='science';document.getElementById('subjectModalTitle').textContent='Add Subject'}
+  }
+  if(r[id])r[id]()
+}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}))
+
+// GLOBAL SEARCH
+function handleGlobalSearch(e){
+  const q=e.target.value.toLowerCase();if(!q)return
+  if(q.includes('question')||q.includes('quiz'))showSection('questions')
+  else if(q.includes('paper'))showSection('papers')
+  else if(q.includes('sba'))showSection('sba')
+  else if(q.includes('user')||q.includes('student'))showSection('users')
+  else if(q.includes('subject'))showSection('subjects')
+  else if(q.includes('announ')||q.includes('broadcast'))showSection('announcements')
+  else if(q.includes('feedback'))showSection('feedback')
+  else if(q.includes('setting'))showSection('settings')
+}
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();document.getElementById('globalSearch')?.focus()}})
+
+// TOAST
+function showToast(msg,type='success'){
+  const icons={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-circle'}
+  const t=document.createElement('div');t.className='toast '+type
+  t.innerHTML=`<i class="fas ${icons[type]}"></i> ${msg}`
+  document.getElementById('toastWrap').appendChild(t)
+  setTimeout(()=>t.remove(),3200)
+}
+
+// ACTIVITY
+function addActivity(action,item,detail=''){
+  const a=gd(KEYS.activity);a.unshift({id:Date.now(),action,item,detail,time:new Date().toISOString()})
+  if(a.length>50)a.pop();sd(KEYS.activity,a);renderActivity();updateStats()
+}
+function renderActivity(){
+  const a=gd(KEYS.activity).slice(0,10),el=document.getElementById('activityList');if(!el)return
+  if(!a.length){el.innerHTML='<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No activity yet</p></div>';return}
+  el.innerHTML=a.map(x=>{
+    const c=x.action==='add'?'add':x.action==='edit'?'edit':'delete'
+    const i=x.action==='add'?'fa-plus':x.action==='edit'?'fa-pen':'fa-trash'
+    return `<div class="act-item"><div class="act-dot ${c}"><i class="fas ${i}"></i></div><div><div class="act-text"><strong>${x.action}</strong> ${x.item}${x.detail?' · '+x.detail:''}</div><div class="act-time">${new Date(x.time).toLocaleString()}</div></div></div>`
+  }).join('')
+}
+function clearActivityLog(){sd(KEYS.activity,[]);renderActivity();showToast('Activity log cleared')}
+
+// STATS + CHARTS
+function makeBars(id,color,heights){
+  const el=document.getElementById(id);if(!el)return;el.innerHTML=''
+  heights.forEach(h=>{const b=document.createElement('div');b.className='sbar';b.style.height=h+'%';b.style.background=color;el.appendChild(b)})
+}
+async function updateStats(){
+  const [qR,pR,sR,uR,subR]=await Promise.all([
+    supabase.from('questions').select('id',{count:'exact',head:true}),
+    supabase.from('papers').select('id',{count:'exact',head:true}),
+    supabase.from('sbas').select('id',{count:'exact',head:true}),
+    supabase.from('profiles').select('id',{count:'exact',head:true}),
+    supabase.from('subjects').select('id',{count:'exact',head:true})
+  ])
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v}
+  const q=qR.count||0,p=pR.count||0,s=sR.count||0,u=uR.count||0,sub=subR.count||0
+  set('totalQuestions',q);set('totalPapers',p);set('totalSBA',s);set('totalUsers',u);set('totalSubjects',sub)
+  set('qBadge',q);set('pBadge',p);set('sbaBadge',s);set('uBadge',u);set('subBadge',sub)
+}
+function initCharts(){
+  makeBars('sc1','#003366',[30,50,40,70,55,80,60,90,65,75])
+  makeBars('sc2','#ff6600',[40,60,50,80,65,70,85,60,75,90])
+  makeBars('sc3','#2ca87f',[50,70,60,80,75,90,65,85,70,80])
+  makeBars('sc4','#7c3aed',[60,45,70,55,80,65,50,75,60,85])
+  makeBars('sc5','#4f46e5',[35,55,45,75,60,85,55,80,65,70])
+}
+
+// RECENT USERS
+async function renderRecentUsers(){
+  const el=document.getElementById('recentUsersList');if(!el)return
+  const{data}=await supabase.from('profiles').select('*').order('created_at',{ascending:false}).limit(5)
+  if(!data||!data.length){el.innerHTML='<div class="empty-state"><i class="fas fa-users"></i><p>No users yet</p></div>';return}
+  el.innerHTML=data.map((u,i)=>{
+    const c=AC[i%AC.length],joined=u.created_at?new Date(u.created_at).toLocaleDateString():'—'
+    const init=(u.name||u.username||'?').charAt(0).toUpperCase()
+    return `<div class="ru-item"><div class="ru-av" style="background:${c}">${init}</div><div><div class="ru-name">${u.name||u.username||'Unknown'}</div><div class="ru-time">Joined ${joined}</div></div><div style="margin-left:auto"><span class="badge ${u.role==='admin'?'b-orange':'b-blue'}">${u.role||'user'}</span></div></div>`
+  }).join('')
+}
+
+// SUBJECT BREAKDOWN
+function renderSubjectBreakdown(){
+  const el=document.getElementById('subjectBreakdown');if(!el)return
+  const subjects=gd(KEYS.subjects),questions=gd(KEYS.questions)
+  const counts=subjects.map(s=>({...s,count:questions.filter(q=>q.subject===s.key).length}))
+  const max=Math.max(...counts.map(c=>c.count),1)
+  el.innerHTML=counts.map((s,i)=>`
+    <div class="sb-row">
+      <div class="sb-icon" style="background:${AC[i%AC.length]}18;color:${AC[i%AC.length]}"><i class="fas ${s.icon}"></i></div>
+      <span class="sb-name">${s.name}</span>
+      <div class="sb-track"><div class="sb-fill" style="width:${Math.round(s.count/max*100)}%;background:${AC[i%AC.length]}"></div></div>
+      <span class="sb-count">${s.count}</span>
+    </div>`).join('')
+}
+
+// ANNOUNCEMENTS
+function postAnnouncement(){
+  const title=document.getElementById('annTitle').value.trim(),msg=document.getElementById('annMessage').value.trim(),type=document.getElementById('annType').value
+  if(!msg){showToast('Write a message first','error');return}
+  const a=gd(KEYS.announcements);a.unshift({id:Date.now(),title:title||'Announcement',message:msg,type,time:new Date().toISOString()})
+  sd(KEYS.announcements,a);document.getElementById('annTitle').value='';document.getElementById('annMessage').value=''
+  renderAnnouncements();updateAnnBadge();addActivity('add','Announcement',title||msg.slice(0,30));showToast('Announcement posted!')
+}
+function renderAnnouncements(){
+  const el=document.getElementById('announcementList');if(!el)return
+  const a=gd(KEYS.announcements);const em={info:'📢',update:'🆕',maintenance:'🔧',exam:'📝'}
+  if(!a.length){el.innerHTML='<div class="empty-state"><i class="fas fa-bullhorn"></i><p>No announcements yet</p></div>';return}
+  el.innerHTML=a.map(x=>`<div class="ann-item"><div style="flex:1"><div class="ann-title-row">${em[x.type]||'📢'} ${x.title}</div><p style="line-height:1.45;margin-bottom:.3rem">${x.message}</p><time style="font-size:.7rem;color:var(--text-m)">${new Date(x.time).toLocaleString()}</time></div><button class="ann-del" onclick="deleteAnnouncement(${x.id})"><i class="fas fa-times"></i></button></div>`).join('')
+}
+function deleteAnnouncement(id){sd(KEYS.announcements,gd(KEYS.announcements).filter(a=>a.id!==id));renderAnnouncements();updateAnnBadge()}
+function clearAnnouncements(){sd(KEYS.announcements,[]);renderAnnouncements();updateAnnBadge();showToast('Cleared')}
+function updateAnnBadge(){const el=document.getElementById('annBadge');if(el)el.textContent=gd(KEYS.announcements).length}
+window.deleteAnnouncement=deleteAnnouncement;window.clearAnnouncements=clearAnnouncements
+
+// FEEDBACK
+async function loadFeedback(){
+  const el=document.getElementById('feedbackList');if(!el)return
+  el.innerHTML='<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading…</p></div>'
+  try{
+    const{data,error}=await supabase.from('feedback').select('*').order('created_at',{ascending:false}).limit(50)
+    if(error||!data||!data.length){el.innerHTML='<div class="empty-state"><i class="fas fa-inbox"></i><p>No feedback submissions yet</p></div>';return}
+    el.innerHTML=data.map(f=>`<div class="fb-item"><div style="display:flex;justify-content:space-between;margin-bottom:.4rem"><span style="font-weight:700;font-size:.84rem">${f.name||'Anonymous'}</span><span style="font-size:.72rem;color:var(--text-m)">${f.created_at?new Date(f.created_at).toLocaleDateString():''}</span></div><p style="font-size:.84rem;line-height:1.5">${f.message||f.feedback||''}</p>${f.email?`<div style="font-size:.72rem;color:var(--text-m);margin-top:.3rem">${f.email}</div>`:''}</div>`).join('')
+  }catch(e){el.innerHTML='<div class="empty-state"><i class="fas fa-inbox"></i><p>No feedback table found in Supabase yet</p></div>'}
+}
+window.loadFeedback=loadFeedback
+
+// SUBJECT DROPDOWNS
+function populateSubjectDropdowns(){
+  const s=gd(KEYS.subjects),opts=s.map(x=>`<option value="${x.key}">${x.name}</option>`).join('')
+  ;['questionSubject','paperSubject','sbaSubject','questionFilter','paperSubjectFilter','sbaSubjectFilter','importSubject'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;el.innerHTML=el.options[0].outerHTML+opts
+  })
+}
+
+// QUESTIONS
+function renderQuestions(list){
+  const q=list||gd(KEYS.questions),tb=document.getElementById('questionsTable')
+  if(!q.length){tb.innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-question-circle"></i><p>No questions yet.</p></div></td></tr>';return}
+  tb.innerHTML=q.map((x,i)=>`<tr><td style="color:var(--text-m);font-weight:600">${i+1}</td><td><span class="badge b-blue">${x.subject}</span></td><td>${x.question.length>60?x.question.slice(0,60)+'…':x.question}</td><td><span class="badge b-green">${x.correctAnswer}</span></td><td><div class="act-btns"><button class="act-btn edit" onclick="editQuestion(${x.id})"><i class="fas fa-pen"></i></button><button class="act-btn del" onclick="confirmDelete('question',${x.id})"><i class="fas fa-trash"></i></button></div></td></tr>`).join('')
+}
+function filterQuestions(){let q=gd(KEYS.questions);const s=document.getElementById('questionSearch')?.value.toLowerCase(),f=document.getElementById('questionFilter')?.value;if(f)q=q.filter(x=>x.subject===f);if(s)q=q.filter(x=>x.question.toLowerCase().includes(s));renderQuestions(q)}
+function saveQuestion(){
+  const id=document.getElementById('questionId').value,subject=document.getElementById('questionSubject').value,question=document.getElementById('questionText').value.trim(),optA=document.getElementById('optionA').value.trim(),optB=document.getElementById('optionB').value.trim(),optC=document.getElementById('optionC').value.trim(),optD=document.getElementById('optionD').value.trim(),correct=document.querySelector('input[name="correctAnswer"]:checked'),expl=document.getElementById('questionExplanation').value.trim()
+  if(!subject||!question||!optA||!optB||!optC||!optD||!correct){showToast('Please fill in all required fields','error');return}
+  const qs=gd(KEYS.questions),entry={subject,question,optionA:optA,optionB:optB,optionC:optC,optionD:optD,correctAnswer:correct.value,explanation:expl}
+  if(id){const idx=qs.findIndex(q=>q.id==id);if(idx>-1){qs[idx]=Object.assign({},qs[idx],entry);addActivity('edit','Question',subject)}}
+  else{qs.push(Object.assign({id:Date.now()},entry));addActivity('add','Question',subject)}
+  sd(KEYS.questions,qs);closeModal('questionModal');renderQuestions();updateStats();showToast(id?'Question updated!':'Question added!')
+}
+function editQuestion(id){const q=gd(KEYS.questions).find(x=>x.id===id);if(!q)return;document.getElementById('questionId').value=q.id;document.getElementById('questionSubject').value=q.subject;document.getElementById('questionText').value=q.question;['A','B','C','D'].forEach(l=>{document.getElementById('option'+l).value=q['option'+l]});document.getElementById('questionExplanation').value=q.explanation||'';const r=document.querySelector(`input[name="correctAnswer"][value="${q.correctAnswer}"]`);if(r)r.checked=true;document.getElementById('questionModalTitle').textContent='Edit Question';openModal('questionModal')}
+
+// PAPERS
+let cPT='link'
+function selectPaperType(t){cPT=t;document.querySelectorAll('#paperModal .tt-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===t));document.getElementById('paperLinkGroup').style.display=t==='link'?'block':'none';document.getElementById('paperFileGroup').style.display=t==='pdf'?'block':'none'}
+async function renderPapers(list){
+  let p=list;if(!p){const{data}=await supabase.from('papers').select('*').order('year',{ascending:false});p=data||[]}
+  const tb=document.getElementById('papersTable')
+  if(!p.length){tb.innerHTML='<tr><td colspan="7"><div class="empty-state"><i class="fas fa-file-pdf"></i><p>No past papers yet.</p></div></td></tr>';return}
+  tb.innerHTML=p.map((x,i)=>`<tr><td style="color:var(--text-m);font-weight:600">${i+1}</td><td><span class="badge b-blue">${x.subject}</span></td><td>${x.title.length>40?x.title.slice(0,40)+'…':x.title}</td><td><span class="year-badge">${x.year}</span></td><td><span class="badge b-orange">${(x.resource_type||'link').toUpperCase()}</span></td><td>${x.url?`<a href="${x.url}" target="_blank" class="res-link"><i class="fas fa-external-link-alt"></i>View</a>`:'—'}</td><td><div class="act-btns"><button class="act-btn edit" onclick="editPaper(${x.id})"><i class="fas fa-pen"></i></button><button class="act-btn del" onclick="confirmDelete('paper',${x.id})"><i class="fas fa-trash"></i></button></div></td></tr>`).join('')
+}
+async function filterPapers(){const s=document.getElementById('paperSearch')?.value.toLowerCase(),sf=document.getElementById('paperSubjectFilter')?.value,yf=document.getElementById('paperYearFilter')?.value;const{data}=await supabase.from('papers').select('*').order('year',{ascending:false});let p=data||[];if(sf)p=p.filter(x=>x.subject===sf);if(yf)p=p.filter(x=>x.year===yf);if(s)p=p.filter(x=>(x.title||'').toLowerCase().includes(s));renderPapers(p)}
+async function savePaper(){
+  const id=document.getElementById('paperId').value,subject=document.getElementById('paperSubject').value,year=document.getElementById('paperYear').value,title=document.getElementById('paperTitle').value.trim(),url=document.getElementById('paperUrl').value.trim()
+  if(!subject||!year||!title){showToast('Fill in all required fields','error');return}
+  const entry={subject,year,title,url,resource_type:cPT}
+  if(id){const{error}=await supabase.from('papers').update(entry).eq('id',id);if(error){showToast('Error updating','error');return};addActivity('edit','Paper',subject+' '+year)}
+  else{const{error}=await supabase.from('papers').insert(entry);if(error){showToast('Error: '+error.message,'error');return};addActivity('add','Paper',subject+' '+year)}
+  closeModal('paperModal');renderPapers();updateStats();showToast(id?'Paper updated!':'Paper added!')
+}
+async function editPaper(id){const{data:p}=await supabase.from('papers').select('*').eq('id',id).single();if(!p)return;document.getElementById('paperId').value=p.id;document.getElementById('paperSubject').value=p.subject;document.getElementById('paperYear').value=p.year;document.getElementById('paperTitle').value=p.title;document.getElementById('paperUrl').value=p.url||'';selectPaperType(p.resource_type||'link');document.getElementById('paperModalTitle').textContent='Edit Paper';openModal('paperModal')}
+
+// SBA
+let cST='link'
+function selectSBAType(t){cST=t;document.querySelectorAll('#sbaModal .tt-btn').forEach(b=>b.classList.toggle('active',b.dataset.type===t));document.getElementById('sbaLinkGroup').style.display=t==='link'?'block':'none';document.getElementById('sbaFileGroup').style.display=t==='pdf'?'block':'none'}
+function renderSBA(list){
+  const s=list||gd(KEYS.sba),tb=document.getElementById('sbaTable')
+  if(!s.length){tb.innerHTML='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-book"></i><p>No SBA resources yet.</p></div></td></tr>';return}
+  const tc={sample:'b-green',guide:'b-purple',template:'b-gold',rubric:'b-teal'}
+  tb.innerHTML=s.map((x,i)=>`<tr><td style="color:var(--text-m);font-weight:600">${i+1}</td><td><span class="badge b-blue">${x.subject}</span></td><td>${x.title.length>40?x.title.slice(0,40)+'…':x.title}</td><td><span class="badge ${tc[x.type]||'b-blue'}">${x.type}</span></td><td>${x.url?`<a href="${x.url}" target="_blank" class="res-link"><i class="fas fa-external-link-alt"></i>View</a>`:'—'}</td><td><div class="act-btns"><button class="act-btn edit" onclick="editSBA(${x.id})"><i class="fas fa-pen"></i></button><button class="act-btn del" onclick="confirmDelete('sba',${x.id})"><i class="fas fa-trash"></i></button></div></td></tr>`).join('')
+}
+function filterSBA(){let s=gd(KEYS.sba);const sr=document.getElementById('sbaSearch')?.value.toLowerCase(),sf=document.getElementById('sbaSubjectFilter')?.value,tf=document.getElementById('sbaTypeFilter')?.value;if(sf)s=s.filter(x=>x.subject===sf);if(tf)s=s.filter(x=>x.type===tf);if(sr)s=s.filter(x=>x.title.toLowerCase().includes(sr));renderSBA(s)}
+function saveSBA(){
+  const id=document.getElementById('sbaId').value,subject=document.getElementById('sbaSubject').value,type=document.getElementById('sbaType').value,title=document.getElementById('sbaTitle').value.trim(),url=document.getElementById('sbaUrl').value.trim()
+  if(!subject||!type||!title){showToast('Fill in all required fields','error');return}
+  const s=gd(KEYS.sba),entry={subject,type,title,url,resourceType:cST}
+  if(id){const idx=s.findIndex(x=>x.id==id);if(idx>-1){s[idx]=Object.assign({},s[idx],entry);addActivity('edit','SBA',subject)}}
+  else{s.push(Object.assign({id:Date.now()},entry));addActivity('add','SBA',subject)}
+  sd(KEYS.sba,s);closeModal('sbaModal');renderSBA();updateStats();showToast(id?'SBA updated!':'SBA added!')
+}
+function editSBA(id){const s=gd(KEYS.sba).find(x=>x.id===id);if(!s)return;document.getElementById('sbaId').value=s.id;document.getElementById('sbaSubject').value=s.subject;document.getElementById('sbaType').value=s.type;document.getElementById('sbaTitle').value=s.title;document.getElementById('sbaUrl').value=s.url||'';selectSBAType(s.resourceType||'link');document.getElementById('sbaModalTitle').textContent='Edit SBA Resource';openModal('sbaModal')}
+
+// USERS
+async function toggleUserRole(id,role){
+  if(currentUser?.username!=='cxi3administrator'){showToast('Only master admin can change roles');return}
+  const{data:t}=await supabase.from('profiles').select('username').eq('id',id).single()
+  if(t?.username==='cxi3administrator'){showToast('Cannot modify master admin');return}
+  const nr=role==='admin'?'user':'admin'
+  await supabase.from('profiles').update({role:nr}).eq('id',id);showToast(`Role → ${nr}`);renderUsers()
+}
+async function deleteUser(id){
+  if(currentUser?.username!=='cxi3administrator'){showToast('Only master admin can delete users');return}
+  const{data:t}=await supabase.from('profiles').select('username').eq('id',id).single()
+  if(t?.username==='cxi3administrator'){showToast('Cannot delete master admin');return}
+  if(!confirm('Delete this user? Cannot be undone.'))return
+  await supabase.from('profiles').delete().eq('id',id);showToast('User deleted');renderUsers()
+}
+async function renderUsers(list){
+  const users=list||(await supabase.from('profiles').select('*').order('created_at',{ascending:false})).data||[]
+  const tb=document.getElementById('usersTable')
+  if(!users.length){tb.innerHTML='<tr><td colspan="5"><div class="empty-state"><i class="fas fa-users"></i><p>No users yet.</p></div></td></tr>';return}
+  tb.innerHTML=users.map((u,i)=>{
+    const a=u.username==='cxi3administrator'?'<span style="font-size:.72rem;color:var(--accent);font-weight:700">⭐ Master Admin</span>':currentUser?.username==='cxi3administrator'?`<button onclick="toggleUserRole('${u.id}','${u.role||'user'}')" style="padding:.26rem .6rem;background:var(--warning-l);color:var(--warning);border:none;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer;margin-right:.3rem">${u.role==='admin'?'Remove Admin':'Make Admin'}</button><button onclick="deleteUser('${u.id}')" style="padding:.26rem .6rem;background:var(--danger-l);color:var(--danger);border:none;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer">Delete</button>`:'<span style="font-size:.72rem;color:var(--text-l)">No access</span>'
+    return `<tr><td style="color:var(--text-m);font-weight:600">${i+1}</td><td><div style="display:flex;align-items:center;gap:.55rem"><div style="width:28px;height:28px;border-radius:50%;background:${AC[i%AC.length]};color:#fff;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center">${(u.name||'?').charAt(0).toUpperCase()}</div>${u.name||'Unknown'}</div></td><td style="color:var(--text-m)">${u.username?'@'+u.username:'—'}</td><td><span class="badge ${u.role==='admin'?'b-orange':'b-blue'}">${u.role||'user'}</span></td><td>${a}</td></tr>`
+  }).join('')
+}
+function filterUsers(){const s=document.getElementById('userSearch')?.value.toLowerCase();renderUsers()}
+async function createNewUser(){
+  if(currentUser?.username!=='cxi3administrator'){showToast('Only master admin can create users');return}
+  const name=document.getElementById('newUserName').value.trim(),email=document.getElementById('newUserEmail').value.trim(),password=document.getElementById('newUserPassword').value,role=document.getElementById('newUserRole').value
+  if(!name||!email||!password){showToast('Fill in all fields');return};if(password.length<6){showToast('Password must be 6+ chars');return}
+  const{data,error}=await supabase.auth.signUp({email,password,options:{data:{name,username:name.toLowerCase().replace(/\s+/g,'_')+'_'+Math.random().toString(36).slice(2,6),role}}})
+  if(error){showToast('Error: '+error.message);return}
+  if(role==='admin'&&data.user)await supabase.from('profiles').update({role:'admin'}).eq('id',data.user.id)
+  showToast('User created!');document.getElementById('addUserModal').style.display='none';['newUserName','newUserEmail','newUserPassword'].forEach(id=>document.getElementById(id).value='');renderUsers()
+}
+window.createNewUser=createNewUser
+
+// SUBJECTS
+function renderSubjects(list){
+  const s=list||gd(KEYS.subjects),tb=document.getElementById('subjectsTable')
+  if(!s.length){tb.innerHTML='<tr><td colspan="6"><div class="empty-state"><i class="fas fa-book-open"></i><p>No subjects yet.</p></div></td></tr>';return}
+  tb.innerHTML=s.map((x,i)=>`<tr><td style="color:var(--text-m);font-weight:600">${i+1}</td><td><strong>${x.name}</strong></td><td><code style="font-size:.77rem;background:var(--bg);padding:.18rem .4rem;border-radius:4px">${x.key}</code></td><td><i class="fas ${x.icon}" style="color:var(--primary)"></i></td><td><span class="badge b-purple">${x.category}</span></td><td><div class="act-btns"><button class="act-btn edit" onclick="editSubject('${x.id}')"><i class="fas fa-pen"></i></button><button class="act-btn del" onclick="confirmDelete('subject','${x.id}')"><i class="fas fa-trash"></i></button></div></td></tr>`).join('')
+}
+function filterSubjects(){let s=gd(KEYS.subjects);const sr=document.getElementById('subjectSearch')?.value.toLowerCase(),cf=document.getElementById('subjectCatFilter')?.value;if(cf)s=s.filter(x=>x.category===cf);if(sr)s=s.filter(x=>x.name.toLowerCase().includes(sr));renderSubjects(s)}
+function saveSubject(){
+  const id=document.getElementById('subjectId').value,name=document.getElementById('subjectName').value.trim(),key=document.getElementById('subjectKey').value.trim().toLowerCase().replace(/\s+/g,''),icon=document.getElementById('subjectIcon').value.trim(),cat=document.getElementById('subjectCategory').value,desc=document.getElementById('subjectDesc').value.trim()
+  if(!name||!key){showToast('Name and key required','error');return}
+  const s=gd(KEYS.subjects),entry={name,key,icon:icon||'fa-book',category:cat,description:desc}
+  if(id){const idx=s.findIndex(x=>x.id===id);if(idx>-1){s[idx]=Object.assign({},s[idx],entry);addActivity('edit','Subject',name)}}
+  else{s.push(Object.assign({id:'sub_'+key+'_'+Date.now()},entry));addActivity('add','Subject',name)}
+  sd(KEYS.subjects,s);closeModal('subjectModal');renderSubjects();populateSubjectDropdowns();updateStats();showToast(id?'Subject updated!':'Subject added!')
+}
+function editSubject(id){const s=gd(KEYS.subjects).find(x=>x.id===id);if(!s)return;document.getElementById('subjectId').value=s.id;document.getElementById('subjectName').value=s.name;document.getElementById('subjectKey').value=s.key;document.getElementById('subjectIcon').value=s.icon;document.getElementById('subjectCategory').value=s.category;document.getElementById('subjectDesc').value=s.description||'';document.getElementById('subjectModalTitle').textContent='Edit Subject';openModal('subjectModal')}
+
+// DELETE
+function confirmDelete(type,id){
+  const msgs={question:'Delete this question?',paper:'Delete this past paper?',sba:'Delete this SBA resource?',subject:'Delete this subject? It will be removed from all dropdowns.',user:'Delete this user account?'}
+  document.getElementById('confirmMessage').textContent=(msgs[type]||'Are you sure?')+' Cannot be undone.'
+  document.getElementById('confirmDeleteBtn').onclick=()=>{deleteItem(type,id);closeModal('confirmModal')}
+  openModal('confirmModal')
+}
+function deleteItem(type,id){
+  const km={question:'questions',paper:'papers',sba:'sba',subject:'subjects',user:'users'}
+  sd(KEYS[km[type]],gd(KEYS[km[type]]).filter(x=>x.id!=id));addActivity('delete',type.charAt(0).toUpperCase()+type.slice(1))
+  const r={question:renderQuestions,paper:renderPapers,sba:renderSBA,subject:()=>{renderSubjects();populateSubjectDropdowns()},user:renderUsers}
+  if(r[type])r[type]();updateStats();showToast('Deleted successfully')
+}
+
+// SETTINGS
+function loadSettingsForm(){document.getElementById('settingsName').value=currentUser?.name||'';document.getElementById('settingsEmail').value=currentUser?.email||''}
+function saveAdminProfile(){
+  const name=document.getElementById('settingsName').value.trim()
+  if(!name){showToast('Name cannot be empty','error');return}
+  currentUser.name=name;currentUser.email=document.getElementById('settingsEmail').value.trim()
+  document.getElementById('heroName').textContent=name;document.getElementById('panelName').textContent=name
+  const init=name.charAt(0).toUpperCase();document.getElementById('panelAv').textContent=init;document.getElementById('tbAv').textContent=init
+  showToast('Profile saved!')
+}
+function saveAdminPassword(){
+  const nw=document.getElementById('settingsNewPw').value,conf=document.getElementById('settingsConfirmPw').value
+  if(nw.length<6){showToast('Password must be 6+ chars','error');return}
+  if(nw!==conf){showToast('Passwords do not match','error');return}
+  supabase.auth.updateUser({password:nw}).then(({error})=>{if(error){showToast('Error: '+error.message,'error');return};['settingsNewPw','settingsConfirmPw'].forEach(id=>document.getElementById(id).value='');showToast('Password updated!')})
+}
+function confirmClearAllData(){
+  document.getElementById('confirmMessage').textContent='Permanently delete ALL questions, papers, and SBA resources?'
+  document.getElementById('confirmDeleteBtn').onclick=()=>{sd(KEYS.questions,[]);sd(KEYS.papers,[]);sd(KEYS.sba,[]);sd(KEYS.activity,[]);closeModal('confirmModal');renderQuestions();renderPapers();renderSBA();renderActivity();updateStats();showToast('All content cleared','warning')}
+  openModal('confirmModal')
+}
+function adminLogout(){supabase.auth.signOut();window.location.href='login.html'}
+
+// PASTE IMPORT
+function openPasteImport(){populateSubjectDropdowns();document.getElementById('pasteContent').value='';openModal('pasteImportModal')}
+function processPastedQuestions(){
+  const subject=document.getElementById('importSubject').value,content=document.getElementById('pasteContent').value.trim()
+  if(!subject){showToast('Select a subject','error');return};if(!content){showToast('Paste questions first','error');return}
+  const questions=parsePasted(content)
+  if(!questions.length){showToast('No valid questions found.','error');return}
+  sd(KEYS.questions,gd(KEYS.questions).concat(questions.map(q=>Object.assign({id:Date.now()+Math.random()},q,{subject}))))
+  closeModal('pasteImportModal');renderQuestions();updateStats();addActivity('add',questions.length+' Questions',subject);showToast('Imported '+questions.length+' questions!')
+}
+function parsePasted(text){
+  const qs=[],lines=text.split('\n').map(l=>l.trim()).filter(l=>l)
+  let cQ=null,opts=[]
+  for(const line of lines){
+    const cl=line.replace(/^[QqNn]?\d+[.):\s]*/,'').trim()
+    if(/^[A-D][\.\)]/.test(cl)||/^[A-D]\s/.test(cl)){const m=cl.match(/^([A-D])[\.\)]\s*(.+)/);if(m){let t=m[2].trim();const c=/(\*|✓|correct|answer)/i.test(t);t=t.replace(/(\*|✓|correct|answer)/gi,'').trim();opts.push({letter:m[1],text:t,correct:c})}}
+    else if(cl.length>0&&opts.length>0){if(cQ){let c=opts.find(o=>o.correct);if(!c&&opts.length){c=opts[0];c.correct=true}if(c)qs.push({question:cQ,optionA:opts[0]?.text||'',optionB:opts[1]?.text||'',optionC:opts[2]?.text||'',optionD:opts[3]?.text||'',correctAnswer:c.letter,explanation:''})};cQ=cl;opts=[]}
+    else if(cl.length>0&&!cQ)cQ=cl
+  }
+  if(cQ&&opts.length){let c=opts.find(o=>o.correct);if(!c&&opts.length){c=opts[0];c.correct=true}if(c)qs.push({question:cQ,optionA:opts[0]?.text||'',optionB:opts[1]?.text||'',optionC:opts[2]?.text||'',optionD:opts[3]?.text||'',correctAnswer:c.letter,explanation:''})}
+  return qs
+}
+window.openPasteImport=openPasteImport;window.processPastedQuestions=processPastedQuestions
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  initData();populateSubjectDropdowns();updateStats();renderActivity()
+  renderRecentUsers();renderSubjectBreakdown();updateAnnBadge();initCharts()
+})
+
+// EXPOSE
+Object.assign(window,{openPanel,closePanel,togglePanel,showSection,openModal,closeModal,showToast,addActivity,renderActivity,clearActivityLog,updateStats,populateSubjectDropdowns,renderQuestions,filterQuestions,saveQuestion,editQuestion,selectPaperType,renderPapers,filterPapers,savePaper,editPaper,selectSBAType,renderSBA,filterSBA,saveSBA,editSBA,renderUsers,filterUsers,renderSubjects,filterSubjects,saveSubject,editSubject,confirmDelete,deleteItem,loadSettingsForm,saveAdminProfile,saveAdminPassword,confirmClearAllData,adminLogout,toggleUserRole,deleteUser,postAnnouncement,renderAnnouncements,handleGlobalSearch})
+</script>
+<script>
+  const hdr = document.getElementById('siteHeader');
+  if (hdr) {
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

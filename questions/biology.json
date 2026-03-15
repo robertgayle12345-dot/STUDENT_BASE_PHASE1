@@ -1,0 +1,56 @@
+{
+  "subject": "Biology",
+  "topic": "Life Science",
+  "questions": [
+    {
+      "question": "What is the powerhouse of the cell?",
+      "options": ["Nucleus", "Mitochondria", "Ribosome", "Golgi apparatus"],
+      "answer": "Mitochondria"
+    },
+    {
+      "question": "What is the process by which plants make food?",
+      "options": ["Respiration", "Photosynthesis", "Fermentation", "Transpiration"],
+      "answer": "Photosynthesis"
+    },
+    {
+      "question": "What is the basic unit of life?",
+      "options": ["Atom", "Molecule", "Cell", "Tissue"],
+      "answer": "Cell"
+    },
+    {
+      "question": "What type of cell division produces gametes?",
+      "options": ["Mitosis", "Meiosis", "Binary fission", "Budding"],
+      "answer": "Meiosis"
+    },
+    {
+      "question": "What is the function of red blood cells?",
+      "options": ["Fight infection", "Carry oxygen", "Clot blood", "Produce hormones"],
+      "answer": "Carry oxygen"
+    },
+    {
+      "question": "What is DNA's full name?",
+      "options": ["Deoxyribonucleic acid", "Dinitrogen monoxide", "Dynamic nuclear analysis", "Dual nucleotide action"],
+      "answer": "Deoxyribonucleic acid"
+    },
+    {
+      "question": "Which organelle is responsible for protein synthesis?",
+      "options": ["Ribosome", "Lysosome", "Vacuole", "Chloroplast"],
+      "answer": "Ribosome"
+    },
+    {
+      "question": "What is the largest organ in the human body?",
+      "options": ["Heart", "Liver", "Skin", "Lungs"],
+      "answer": "Skin"
+    },
+    {
+      "question": "What gas do plants absorb during photosynthesis?",
+      "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+      "answer": "Carbon dioxide"
+    },
+    {
+      "question": "What is the function of the nucleus?",
+      "options": ["Energy production", "Controls cell activities", "Protein synthesis", "Waste removal"],
+      "answer": "Controls cell activities"
+    }
+  ]
+}
